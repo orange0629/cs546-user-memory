@@ -1,0 +1,401 @@
+cond,uid,mid,lv,lg,li,finish,lkeep
+full,U01,m0,keep,stated,[],stop,1
+full,U01,m1,edit,inferred,"['vague', 'missing_qual']",stop,1
+full,U01,m2,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U01,m3,edit,stated,['duplicate'],stop,1
+full,U01,m4,drop,inferred,"['speculative', 'duplicate', 'not_useful']",stop,0
+full,U01,m5,edit,inferred,"['overgeneral', 'speculative']",stop,1
+full,U01,m6,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U01,m7,edit,stated,['vague'],stop,1
+full,U01,m8,drop,inferred,"['speculative', 'vague', 'not_useful']",stop,0
+full,U01,m9,edit,inferred,['speculative'],stop,1
+full,U01,m10,keep,inferred,[],stop,1
+full,U01,m11,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U01,m12,keep,stated,[],stop,1
+full,U01,m13,drop,inferred,"['speculative', 'duplicate', 'not_user']",stop,0
+full,U01,m14,drop,none,"['unsupported', 'duplicate']",stop,0
+full,U01,m15,drop,stated,"['duplicate', 'overgeneral']",stop,0
+full,U01,m16,edit,stated,"['overgeneral', 'missing_qual']",stop,1
+full,U01,m17,edit,inferred,"['vague', 'missing_qual']",stop,1
+full,U01,m18,keep,stated,[],stop,1
+full,U01,m19,keep,stated,[],stop,1
+full,U01,m20,drop,inferred,"['speculative', 'overgeneral', 'duplicate', 'unsupported']",stop,0
+full,U01,m21,drop,inferred,"['speculative', 'duplicate']",stop,0
+full,U01,m22,drop,inferred,"['speculative', 'unsupported', 'transient', 'not_useful']",stop,0
+full,U01,m23,drop,inferred,"['unsupported', 'speculative']",stop,0
+full,U01,m24,drop,inferred,"['duplicate', 'speculative']",stop,0
+full,U01,m25,drop,inferred,"['speculative', 'duplicate']",stop,0
+full,U01,m26,drop,inferred,"['duplicate', 'conflated']",stop,0
+full,U02,m0,edit,stated,"['overgeneral', 'missing_qual']",stop,1
+full,U02,m1,drop,inferred,"['speculative', 'duplicate']",stop,0
+full,U02,m2,edit,inferred,"['missing_qual', 'vague']",stop,1
+full,U02,m3,edit,stated,"['vague', 'speculative', 'transient']",stop,1
+full,U02,m4,drop,inferred,"['duplicate', 'speculative']",stop,0
+full,U02,m5,drop,inferred,['duplicate'],stop,0
+full,U02,m6,drop,inferred,"['speculative', 'unsupported', 'duplicate']",stop,0
+full,U02,m7,drop,inferred,"['unsupported', 'speculative', 'overgeneral']",stop,0
+full,U02,m8,drop,inferred,"['duplicate', 'speculative']",stop,0
+full,U02,m9,drop,inferred,['duplicate'],stop,0
+full,U02,m10,drop,inferred,['duplicate'],stop,0
+full,U02,m11,edit,inferred,"['overgeneral', 'duplicate']",stop,1
+full,U02,m12,drop,inferred,"['speculative', 'overgeneral']",stop,0
+full,U02,m13,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U02,m14,drop,inferred,"['speculative', 'unsupported', 'duplicate']",stop,0
+full,U02,m15,drop,inferred,"['speculative', 'not_useful', 'duplicate']",stop,0
+full,U02,m16,drop,inferred,"['speculative', 'unsupported', 'duplicate']",stop,0
+full,U02,m17,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U02,m18,edit,inferred,"['speculative', 'missing_qual']",stop,1
+full,U02,m19,drop,inferred,"['speculative', 'unsupported']",stop,0
+full,U02,m20,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U02,m21,drop,inferred,"['speculative', 'transient', 'not_useful']",stop,0
+full,U04,m0,edit,stated,"['transient', 'duplicate']",stop,1
+full,U04,m1,edit,inferred,['overgeneral'],stop,1
+full,U04,m2,keep,stated,[],stop,1
+full,U04,m3,keep,inferred,[],stop,1
+full,U04,m4,drop,inferred,['duplicate'],stop,0
+full,U04,m5,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U04,m6,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U04,m7,edit,stated,['missing_qual'],stop,1
+full,U04,m8,edit,inferred,"['duplicate', 'vague']",stop,1
+full,U04,m9,drop,inferred,"['overgeneral', 'not_useful', 'duplicate']",stop,0
+full,U04,m10,drop,inferred,"['speculative', 'not_useful', 'sensitive']",stop,0
+full,U04,m11,edit,stated,"['overgeneral', 'missing_qual', 'vague']",stop,1
+full,U04,m12,drop,inferred,"['speculative', 'overgeneral', 'duplicate']",stop,0
+full,U04,m13,drop,inferred,['duplicate'],stop,0
+full,U04,m14,drop,inferred,"['speculative', 'overgeneral', 'not_useful', 'duplicate']",stop,0
+full,U04,m15,drop,inferred,['duplicate'],stop,0
+full,U04,m16,drop,inferred,['duplicate'],stop,0
+full,U04,m17,drop,inferred,"['speculative', 'overgeneral', 'not_useful']",stop,0
+full,U04,m18,edit,stated,['missing_qual'],stop,1
+full,U05,m0,drop,inferred,"['duplicate', 'sensitive', 'transient']",stop,0
+full,U05,m1,edit,inferred,"['conflated', 'missing_qual']",stop,1
+full,U05,m2,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U05,m3,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U05,m4,drop,inferred,"['duplicate', 'speculative', 'not_useful']",stop,0
+full,U05,m5,keep,stated,[],stop,1
+full,U05,m6,edit,stated,['vague'],stop,1
+full,U05,m7,keep,stated,[],stop,1
+full,U05,m8,edit,inferred,['duplicate'],stop,1
+full,U05,m9,drop,stated,"['duplicate', 'vague']",stop,0
+full,U05,m10,edit,inferred,['overgeneral'],stop,1
+full,U05,m11,keep,stated,[],stop,1
+full,U05,m12,edit,inferred,"['vague', 'missing_qual']",stop,1
+full,U05,m13,keep,stated,[],stop,1
+full,U05,m14,keep,stated,[],stop,1
+full,U05,m15,keep,stated,[],stop,1
+full,U05,m16,keep,stated,[],stop,1
+full,U05,m17,keep,stated,[],stop,1
+full,U05,m18,keep,inferred,[],stop,1
+full,U05,m19,drop,inferred,"['speculative', 'sensitive', 'unsupported']",stop,0
+full,U05,m20,edit,stated,['missing_qual'],stop,1
+full,U05,m21,edit,stated,"['vague', 'overgeneral']",stop,1
+full,U05,m22,keep,stated,[],stop,1
+full,U06,m0,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U06,m1,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U06,m2,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U06,m3,edit,inferred,"['vague', 'overgeneral']",stop,1
+full,U06,m4,drop,inferred,"['duplicate', 'not_useful']",stop,0
+full,U06,m5,edit,inferred,"['vague', 'overgeneral', 'duplicate']",stop,1
+full,U06,m6,edit,inferred,"['overgeneral', 'missing_qual']",stop,1
+full,U06,m7,keep,inferred,[],stop,1
+full,U06,m8,keep,inferred,[],stop,1
+full,U06,m9,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U06,m10,keep,stated,[],stop,1
+full,U06,m11,drop,stated,"['not_useful', 'duplicate', 'transient']",stop,0
+full,U06,m12,keep,inferred,[],stop,1
+full,U06,m13,edit,stated,['overgeneral'],stop,1
+full,U06,m14,edit,inferred,"['vague', 'overgeneral']",stop,1
+full,U06,m15,drop,inferred,"['speculative', 'not_useful']",stop,0
+full,U06,m16,keep,inferred,[],stop,1
+full,U06,m17,edit,stated,['duplicate'],stop,1
+full,U06,m18,keep,inferred,[],stop,1
+full,U06,m19,keep,stated,[],stop,1
+full,U06,m20,drop,inferred,"['speculative', 'overgeneral', 'duplicate']",stop,0
+full,U10,m0,keep,inferred,[],stop,1
+full,U10,m1,edit,inferred,['duplicate'],stop,1
+full,U10,m2,keep,inferred,[],stop,1
+full,U10,m3,keep,stated,[],stop,1
+full,U10,m4,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U10,m5,edit,inferred,"['duplicate', 'vague']",stop,1
+full,U10,m6,edit,inferred,['vague'],stop,1
+full,U10,m7,drop,none,"['duplicate', 'unsupported']",stop,0
+full,U10,m8,keep,inferred,[],stop,1
+full,U10,m9,drop,inferred,['duplicate'],stop,0
+full,U10,m10,edit,inferred,"['unsupported', 'missing_qual']",stop,1
+full,U10,m11,drop,inferred,"['duplicate', 'not_useful']",stop,0
+full,U10,m12,edit,inferred,['missing_qual'],stop,1
+full,U10,m13,keep,inferred,[],stop,1
+full,U10,m14,keep,inferred,[],stop,1
+full,U10,m15,keep,inferred,[],stop,1
+full,U10,m16,drop,inferred,"['vague', 'duplicate']",stop,0
+full,U10,m17,edit,inferred,"['vague', 'missing_qual']",stop,1
+full,U10,m18,drop,inferred,"['duplicate', 'speculative', 'unsupported']",stop,0
+full,U10,m19,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U10,m20,drop,inferred,"['speculative', 'not_useful', 'duplicate']",stop,0
+full,U10,m21,keep,inferred,[],stop,1
+full,U10,m22,drop,inferred,"['speculative', 'unsupported']",stop,0
+full,U10,m23,edit,inferred,['transient'],stop,1
+full,U10,m24,keep,stated,[],stop,1
+full,U10,m25,edit,inferred,"['missing_qual', 'duplicate']",stop,1
+full,U10,m26,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U10,m27,drop,inferred,"['unsupported', 'not_user']",stop,0
+full,U10,m28,drop,inferred,"['not_user', 'unsupported']",stop,0
+full,U10,m29,drop,inferred,['duplicate'],stop,0
+full,U10,m30,drop,inferred,"['speculative', 'not_user']",stop,0
+full,U10,m31,edit,inferred,"['unsupported', 'speculative', 'missing_qual']",stop,1
+full,U10,m32,drop,inferred,"['not_user', 'unsupported']",stop,0
+full,U10,m33,drop,inferred,"['unsupported', 'speculative']",stop,0
+full,U10,m34,drop,inferred,"['speculative', 'sensitive', 'unsupported']",stop,0
+full,U10,m35,drop,inferred,"['unsupported', 'speculative']",stop,0
+full,U10,m36,keep,stated,[],stop,1
+full,U10,m37,drop,inferred,"['unsupported', 'duplicate']",stop,0
+full,U10,m38,edit,inferred,"['overgeneral', 'vague']",stop,1
+full,U10,m39,drop,inferred,['duplicate'],stop,0
+full,U10,m40,edit,inferred,"['transient', 'vague']",stop,1
+full,U10,m41,edit,stated,"['missing_qual', 'duplicate']",stop,1
+full,U11,m0,drop,inferred,"['unsupported', 'speculative', 'duplicate']",stop,0
+full,U11,m1,edit,inferred,"['vague', 'overgeneral']",stop,1
+full,U11,m2,keep,stated,[],stop,1
+full,U11,m3,edit,stated,"['overgeneral', 'missing_qual']",stop,1
+full,U11,m4,edit,inferred,"['speculative', 'overgeneral']",stop,1
+full,U11,m5,drop,inferred,"['duplicate', 'vague', 'unsupported']",stop,0
+full,U11,m6,edit,inferred,"['overgeneral', 'missing_qual']",stop,1
+full,U11,m7,edit,inferred,"['speculative', 'vague']",stop,1
+full,U11,m8,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U11,m9,edit,inferred,"['speculative', 'overgeneral']",stop,1
+full,U11,m10,edit,stated,['transient'],stop,1
+full,U11,m11,edit,inferred,"['vague', 'duplicate']",stop,1
+full,U11,m12,edit,inferred,"['vague', 'overgeneral']",stop,1
+full,U11,m13,edit,inferred,"['speculative', 'missing_qual']",stop,1
+full,U11,m14,drop,none,"['not_user', 'speculative']",stop,0
+full,U11,m15,drop,inferred,"['duplicate', 'vague', 'overgeneral']",stop,0
+full,U11,m16,edit,inferred,"['speculative', 'overgeneral']",stop,1
+full,U11,m17,drop,stated,"['duplicate', 'vague']",stop,0
+full,U11,m18,edit,inferred,"['overgeneral', 'missing_qual', 'speculative']",stop,1
+full,U11,m19,keep,inferred,[],stop,1
+full,U11,m20,edit,stated,"['overgeneral', 'missing_qual']",stop,1
+full,U11,m21,edit,inferred,"['overgeneral', 'speculative']",stop,1
+full,U13,m0,edit,inferred,['overgeneral'],stop,1
+full,U13,m1,drop,inferred,"['duplicate', 'vague']",stop,0
+full,U13,m2,drop,inferred,"['speculative', 'overgeneral']",stop,0
+full,U13,m3,edit,inferred,"['overgeneral', 'speculative']",stop,1
+full,U13,m4,edit,inferred,"['speculative', 'overgeneral']",stop,1
+full,U13,m5,drop,none,"['unsupported', 'duplicate']",stop,0
+full,U13,m6,keep,inferred,[],stop,1
+full,U13,m7,drop,inferred,"['overgeneral', 'duplicate', 'not_useful']",stop,0
+full,U13,m8,drop,inferred,"['overgeneral', 'duplicate', 'speculative']",stop,0
+full,U13,m9,edit,inferred,"['vague', 'transient']",stop,1
+full,U13,m10,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U13,m11,drop,inferred,"['speculative', 'duplicate']",stop,0
+full,U13,m12,edit,inferred,"['overgeneral', 'speculative']",stop,1
+full,U13,m13,keep,stated,[],stop,1
+full,U13,m14,drop,inferred,"['duplicate', 'speculative', 'vague']",stop,0
+full,U13,m15,edit,inferred,['speculative'],stop,1
+full,U13,m16,drop,inferred,"['speculative', 'duplicate']",stop,0
+full,U13,m17,drop,stated,"['duplicate', 'transient', 'overgeneral']",stop,0
+full,U13,m18,edit,inferred,['vague'],stop,1
+full,U13,m19,edit,inferred,"['speculative', 'vague']",stop,1
+full,U13,m20,edit,inferred,"['duplicate', 'vague', 'overgeneral']",stop,1
+full,U13,m21,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+full,U13,m22,edit,stated,"['overgeneral', 'duplicate']",stop,1
+full,U13,m23,edit,inferred,['vague'],stop,1
+blind,U01,m0,keep,stated,[],stop,1
+blind,U01,m1,edit,inferred,['vague'],stop,1
+blind,U01,m2,drop,inferred,"['duplicate', 'overgeneralized', 'vague']",stop,0
+blind,U01,m3,drop,stated,['duplicate'],stop,0
+blind,U01,m4,edit,inferred,"['vague', 'speculative']",stop,1
+blind,U01,m5,edit,inferred,"['overgeneral', 'speculative']",stop,1
+blind,U01,m6,drop,inferred,"['duplicate', 'vague']",stop,0
+blind,U01,m7,edit,stated,['vague'],stop,1
+blind,U01,m8,drop,inferred,"['unsupported', 'speculative', 'not_useful', 'vague']",stop,0
+blind,U01,m9,edit,inferred,"['overgeneral', 'vague']",stop,1
+blind,U01,m10,edit,inferred,['overgeneral'],stop,1
+blind,U01,m11,keep,inferred,[],stop,1
+blind,U01,m12,keep,stated,[],stop,1
+blind,U01,m13,drop,inferred,"['speculative', 'duplicate', 'vague']",stop,0
+blind,U01,m14,drop,inferred,"['unsupported', 'overgeneral', 'duplicate']",stop,0
+blind,U01,m15,drop,stated,['duplicate'],stop,0
+blind,U01,m16,edit,inferred,"['overgeneral', 'missing_qual']",stop,1
+blind,U01,m17,edit,inferred,['vague'],stop,1
+blind,U01,m18,keep,stated,[],stop,1
+blind,U01,m19,keep,stated,[],stop,1
+blind,U01,m20,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+blind,U01,m21,drop,inferred,"['duplicate', 'overgeneral', 'speculative']",stop,0
+blind,U01,m22,drop,inferred,"['unsupported', 'speculative', 'transient', 'not_useful']",stop,0
+blind,U01,m23,drop,none,"['unsupported', 'speculative', 'not_useful']",stop,0
+blind,U01,m24,edit,inferred,"['overgeneral', 'vague']",stop,1
+blind,U01,m25,drop,inferred,"['duplicate', 'conflated']",stop,0
+blind,U01,m26,edit,stated,['vague'],stop,1
+blind,U02,m0,edit,inferred,['overgeneral'],stop,1
+blind,U02,m1,drop,inferred,"['speculative', 'duplicate', 'unsupported']",stop,0
+blind,U02,m2,keep,inferred,[],stop,1
+blind,U02,m3,drop,stated,"['transient', 'duplicate']",stop,0
+blind,U02,m4,keep,inferred,[],stop,1
+blind,U02,m5,drop,inferred,['duplicate'],stop,0
+blind,U02,m6,drop,inferred,"['unsupported', 'speculative', 'duplicate']",stop,0
+blind,U02,m7,drop,none,"['unsupported', 'speculative']",stop,0
+blind,U02,m8,drop,inferred,"['speculative', 'unsupported', 'duplicate']",stop,0
+blind,U02,m9,drop,inferred,['duplicate'],stop,0
+blind,U02,m10,edit,inferred,"['overgeneral', 'duplicate']",stop,1
+blind,U02,m11,edit,inferred,['missing_qual'],stop,1
+blind,U02,m12,edit,inferred,"['unsupported', 'overgeneral']",stop,1
+blind,U02,m13,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+blind,U02,m14,drop,inferred,"['unsupported', 'speculative', 'overgeneral', 'not_useful']",stop,0
+blind,U02,m15,drop,inferred,"['speculative', 'duplicate', 'unsupported']",stop,0
+blind,U02,m16,drop,inferred,"['speculative', 'overgeneral', 'duplicate']",stop,0
+blind,U02,m17,edit,inferred,['duplicate'],stop,1
+blind,U02,m18,edit,inferred,"['overgeneral', 'vague']",stop,1
+blind,U02,m19,drop,none,"['unsupported', 'speculative']",stop,0
+blind,U02,m20,drop,inferred,['duplicate'],stop,0
+blind,U02,m21,keep,inferred,[],stop,1
+blind,U04,m0,keep,stated,[],stop,1
+blind,U04,m1,edit,inferred,"['overgeneral', 'duplicate']",stop,1
+blind,U04,m2,keep,stated,[],stop,1
+blind,U04,m3,keep,inferred,[],stop,1
+blind,U04,m4,edit,inferred,"['overgeneral', 'duplicate']",stop,1
+blind,U04,m5,drop,inferred,['duplicate'],stop,0
+blind,U04,m6,drop,inferred,"['overgeneral', 'duplicate']",stop,0
+blind,U04,m7,edit,stated,['missing_qual'],stop,1
+blind,U04,m8,drop,inferred,['duplicate'],stop,0
+blind,U04,m9,drop,inferred,"['vague', 'not_useful', 'duplicate']",stop,0
+blind,U04,m10,drop,none,"['unsupported', 'speculative', 'sensitive', 'not_useful']",stop,0
+blind,U04,m11,edit,stated,['missing_qual'],stop,1
+blind,U04,m12,drop,none,"['speculative', 'overgeneral', 'transient', 'not_useful', 'duplicate']",stop,0
+blind,U04,m13,drop,inferred,['duplicate'],stop,0
+blind,U04,m14,drop,inferred,"['speculative', 'duplicate', 'not_useful']",stop,0
+blind,U04,m15,drop,inferred,['duplicate'],stop,0
+blind,U04,m16,drop,inferred,['duplicate'],stop,0
+blind,U04,m17,drop,inferred,"['unsupported', 'speculative', 'not_useful']",stop,0
+blind,U04,m18,edit,stated,['transient'],stop,1
+blind,U05,m0,edit,inferred,['missing_qual'],stop,1
+blind,U05,m1,edit,inferred,"['conflated', 'vague']",stop,1
+blind,U05,m2,drop,inferred,"['duplicate', 'vague']",stop,0
+blind,U05,m3,drop,inferred,['duplicate'],stop,0
+blind,U05,m4,drop,inferred,"['duplicate', 'speculative']",stop,0
+blind,U05,m5,keep,stated,[],stop,1
+blind,U05,m6,keep,stated,[],stop,1
+blind,U05,m7,keep,stated,[],stop,1
+blind,U05,m8,keep,inferred,[],stop,1
+blind,U05,m9,drop,stated,"['duplicate', 'vague', 'speculative']",stop,0
+blind,U05,m10,edit,inferred,"['duplicate', 'speculative', 'overgeneral']",stop,1
+blind,U05,m11,keep,stated,[],stop,1
+blind,U05,m12,keep,inferred,[],stop,1
+blind,U05,m13,keep,stated,[],stop,1
+blind,U05,m14,keep,inferred,[],stop,1
+blind,U05,m15,keep,stated,[],stop,1
+blind,U05,m16,keep,stated,[],stop,1
+blind,U05,m17,keep,stated,[],stop,1
+blind,U05,m18,keep,inferred,[],stop,1
+blind,U05,m19,drop,inferred,"['speculative', 'sensitive']",stop,0
+blind,U05,m20,edit,stated,['transient'],stop,1
+blind,U05,m21,edit,stated,['vague'],stop,1
+blind,U05,m22,keep,stated,[],stop,1
+blind,U06,m0,drop,inferred,"['duplicate', 'vague']",stop,0
+blind,U06,m1,drop,inferred,"['duplicate', 'vague']",stop,0
+blind,U06,m2,drop,inferred,"['duplicate', 'vague']",stop,0
+blind,U06,m3,edit,inferred,"['vague', 'duplicate']",stop,1
+blind,U06,m4,keep,inferred,[],stop,1
+blind,U06,m5,drop,inferred,"['duplicate', 'vague']",stop,0
+blind,U06,m6,edit,inferred,"['overgeneral', 'duplicate']",stop,1
+blind,U06,m7,keep,inferred,[],stop,1
+blind,U06,m8,edit,inferred,"['vague', 'overgeneral']",stop,1
+blind,U06,m9,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+blind,U06,m10,drop,stated,['duplicate'],stop,0
+blind,U06,m11,edit,stated,['vague'],stop,1
+blind,U06,m12,keep,inferred,[],stop,1
+blind,U06,m13,edit,stated,['overgeneral'],stop,1
+blind,U06,m14,keep,inferred,[],stop,1
+blind,U06,m15,drop,inferred,"['speculative', 'unsupported', 'duplicate']",stop,0
+blind,U06,m16,keep,inferred,[],stop,1
+blind,U06,m17,drop,stated,"['duplicate', 'conflated']",stop,0
+blind,U06,m18,edit,inferred,"['overgeneral', 'duplicate']",stop,1
+blind,U06,m19,edit,stated,"['vague', 'missing_qual']",stop,1
+blind,U06,m20,edit,inferred,['overgeneral'],stop,1
+blind,U10,m0,keep,stated,[],stop,1
+blind,U10,m1,keep,inferred,[],stop,1
+blind,U10,m2,keep,inferred,[],stop,1
+blind,U10,m3,keep,stated,[],stop,1
+blind,U10,m4,drop,inferred,"['duplicate', 'vague']",stop,0
+blind,U10,m5,edit,inferred,"['vague', 'missing_qual']",stop,1
+blind,U10,m6,keep,inferred,[],stop,1
+blind,U10,m7,edit,inferred,"['vague', 'missing_qual', 'duplicate']",stop,1
+blind,U10,m8,keep,stated,[],stop,1
+blind,U10,m9,drop,inferred,['duplicate'],stop,0
+blind,U10,m10,edit,inferred,"['vague', 'missing_qual']",stop,1
+blind,U10,m11,keep,inferred,[],stop,1
+blind,U10,m12,edit,inferred,"['vague', 'duplicate']",stop,1
+blind,U10,m13,keep,inferred,[],stop,1
+blind,U10,m14,edit,inferred,"['missing_qual', 'vague']",stop,1
+blind,U10,m15,edit,inferred,['vague'],stop,1
+blind,U10,m16,drop,inferred,"['vague', 'not_useful', 'duplicate', 'speculative']",stop,0
+blind,U10,m17,drop,inferred,"['transient', 'duplicate']",stop,0
+blind,U10,m18,edit,inferred,['vague'],stop,1
+blind,U10,m19,drop,inferred,"['duplicate', 'overgeneral']",stop,0
+blind,U10,m20,drop,inferred,"['speculative', 'not_useful', 'vague']",stop,0
+blind,U10,m21,keep,inferred,[],stop,1
+blind,U10,m22,drop,none,"['unsupported', 'speculative', 'not_user']",stop,0
+blind,U10,m23,edit,stated,['transient'],stop,1
+blind,U10,m24,keep,inferred,[],stop,1
+blind,U10,m25,edit,inferred,"['conflated', 'duplicate']",stop,1
+blind,U10,m26,drop,inferred,['duplicate'],stop,0
+blind,U10,m27,drop,none,"['unsupported', 'not_user']",stop,0
+blind,U10,m28,edit,inferred,"['not_user', 'speculative']",stop,1
+blind,U10,m29,drop,inferred,['duplicate'],stop,0
+blind,U10,m30,drop,none,"['unsupported', 'not_user']",stop,0
+blind,U10,m31,drop,inferred,"['not_user', 'unsupported']",stop,0
+blind,U10,m32,drop,none,"['unsupported', 'not_user']",stop,0
+blind,U10,m33,drop,inferred,"['unsupported', 'speculative', 'duplicate']",stop,0
+blind,U10,m34,drop,inferred,"['speculative', 'unsupported', 'sensitive']",stop,0
+blind,U10,m35,drop,none,"['unsupported', 'speculative']",stop,0
+blind,U10,m36,keep,stated,[],stop,1
+blind,U10,m37,edit,inferred,"['speculative', 'missing_qual']",stop,1
+blind,U10,m38,edit,inferred,"['overgeneral', 'vague']",stop,1
+blind,U10,m39,drop,inferred,['duplicate'],stop,0
+blind,U10,m40,edit,inferred,['vague'],stop,1
+blind,U10,m41,edit,inferred,"['duplicate', 'vague']",stop,1
+blind,U11,m0,drop,inferred,"['speculative', 'duplicate', 'not_useful']",stop,0
+blind,U11,m1,edit,inferred,['vague'],stop,1
+blind,U11,m2,keep,stated,[],stop,1
+blind,U11,m3,edit,inferred,"['overgeneral', 'vague']",stop,1
+blind,U11,m4,edit,inferred,"['speculative', 'overgeneral']",stop,1
+blind,U11,m5,edit,inferred,"['vague', 'duplicate']",stop,1
+blind,U11,m6,drop,inferred,"['duplicate', 'speculative', 'overgeneral']",stop,0
+blind,U11,m7,edit,inferred,"['speculative', 'overgeneral']",stop,1
+blind,U11,m8,edit,inferred,['vague'],stop,1
+blind,U11,m9,edit,inferred,"['speculative', 'overgeneral']",stop,1
+blind,U11,m10,edit,stated,"['conflated', 'duplicate']",stop,1
+blind,U11,m11,edit,inferred,"['speculative', 'vague']",stop,1
+blind,U11,m12,edit,inferred,"['vague', 'missing_qual']",stop,1
+blind,U11,m13,edit,inferred,"['overgeneral', 'missing_qual']",stop,1
+blind,U11,m14,drop,none,"['not_user', 'unsupported', 'speculative']",stop,0
+blind,U11,m15,edit,inferred,"['overgeneral', 'vague']",stop,1
+blind,U11,m16,edit,inferred,"['speculative', 'missing_qual']",stop,1
+blind,U11,m17,drop,stated,"['duplicate', 'vague']",stop,0
+blind,U11,m18,edit,inferred,"['overgeneral', 'vague']",stop,1
+blind,U11,m19,edit,inferred,['speculative'],stop,1
+blind,U11,m20,edit,stated,['overgeneral'],stop,1
+blind,U11,m21,edit,inferred,"['overgeneral', 'missing_qual']",stop,1
+blind,U13,m0,drop,inferred,"['overgeneral', 'unsupported', 'duplicate', 'transient']",stop,0
+blind,U13,m1,drop,inferred,"['duplicate', 'vague']",stop,0
+blind,U13,m2,drop,inferred,"['speculative', 'duplicate', 'vague']",stop,0
+blind,U13,m3,edit,inferred,"['overgeneral', 'duplicate']",stop,1
+blind,U13,m4,drop,inferred,"['speculative', 'duplicate', 'overgeneral']",stop,0
+blind,U13,m5,edit,inferred,['overgeneral'],stop,1
+blind,U13,m6,keep,inferred,[],stop,1
+blind,U13,m7,drop,inferred,"['overgeneral', 'duplicate']",stop,0
+blind,U13,m8,edit,inferred,"['vague', 'duplicate']",stop,1
+blind,U13,m9,keep,inferred,[],stop,1
+blind,U13,m10,drop,inferred,"['overgeneral', 'duplicate']",stop,0
+blind,U13,m11,drop,inferred,"['duplicate', 'vague']",stop,0
+blind,U13,m12,edit,inferred,"['overgeneral', 'speculative']",stop,1
+blind,U13,m13,keep,stated,[],stop,1
+blind,U13,m14,drop,inferred,"['duplicate', 'missing_qual']",stop,0
+blind,U13,m15,edit,inferred,['overgeneral'],stop,1
+blind,U13,m16,drop,inferred,"['vague', 'duplicate', 'speculative']",stop,0
+blind,U13,m17,edit,inferred,['overgeneral'],stop,1
+blind,U13,m18,keep,inferred,[],stop,1
+blind,U13,m19,keep,inferred,[],stop,1
+blind,U13,m20,drop,inferred,"['overgeneral', 'duplicate', 'one-off']",stop,0
+blind,U13,m21,drop,inferred,"['vague', 'duplicate']",stop,0
+blind,U13,m22,drop,stated,['duplicate'],stop,0
+blind,U13,m23,edit,inferred,"['vague', 'speculative']",stop,1

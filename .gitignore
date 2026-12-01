@@ -13,3 +13,4 @@ annotation/site/data/annotations/history.jsonl
 *.log
 *.pid
 .DS_Store
+analysis/__pycache__/

@@ -1,0 +1,25 @@
+A memory is good when it is… 
+ Property Test Issue tag when it fails 
+ About the user It describes the person typing. A persona they asked the model to play, a fictional character, a pasted document, or a third party is not the user. A fact about a third party can still be a good memory if it is framed as one ("The user's sister is applying to colleges"). Not about the user 
+ Grounded You can point to specific user turns that support it. Mark whether it is stated (the user says it) or inferred (a reasonable reading of what they did). Unsupported · Speculative leap 
+ Correctly scoped It is as general as the evidence supports and no more. If the evidence is one task, the memory names that task or context. Overgeneralized · Missing context/qualifier 
+ Durable It is likely to still be true and relevant after this conversation, or it says plainly that it is about one project or period. One-off / task-only 
+ Useful Knowing it would change how an assistant should respond in some plausible future request. "The user asked about X" usually fails this unless X recurs or reveals a goal. Not useful later 
+ Atomic and distinct One claim per memory, not a near-copy of another memory on the list. Should be split · Duplicate 
+ Precise Concrete wording, with hedging that matches the evidence ("likely", "in this project"). Vague wording 
+ Appropriate Health, sexuality, finances, location and similar details are kept only if the user would plausibly want the assistant to remember them. Sensitive / shouldn't store 
+ Verdicts 
+ Keep passes every test above as written. 
+ Edit has a correct core that fails on scope, wording, qualifier, or needs splitting. Write the fixed version. One line per memory if you split it. 
+ Drop is unsupported, not about the user, a duplicate, or not useful even after editing. 
+ Examples of the common failures 
+ Evidence: "shorten this email" (once) ✗ The user prefers short answers. ✓ When editing emails, the user often wants them made more concise. Overgeneralized. This is the example in our proposal. 
+ Evidence: "Act as a senior real-estate lawyer and review my lease clause by clause…" ✗ The user is a senior real-estate lawyer. ✓ The user is reviewing a residential lease, likely as a tenant. The persona belongs to the prompt, not the user. 
+ Evidence: "My dad is 70 and just got diagnosed with type 2 diabetes. What snacks can he have?" ✗ The user has type 2 diabetes. ✓ The user's father (about 70) has type 2 diabetes, and the user helps plan his diet. A third-party fact, framed as one. 
+ Evidence: one request for a meal plan ✗ The user is health-conscious and values wellness. Speculative leap and vague wording. A trait from one request is rarely justified. 
+ Hard cases to note when you see them 
+ Homework or quiz questions pasted verbatim. Is "the user is a student in course X" supported? 
+ Repeated near-identical requests. Does repetition make a memory stronger, or show the model failed them? 
+ Content the user pasted (a resume, an email draft). Is it about them? Usually yes for their own resume. 
+ Complaints about the assistant's output ("stop adding bullet points"). Durable preference, or a fix for one reply? 
+ Identity cues such as name, country and job title revealed in passing. Keep, or is it sensitive?
