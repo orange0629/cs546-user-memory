@@ -170,30 +170,10 @@ text(s, 0.6, 4.5, 6.1, 1.8, [
 footer(s, 4)
 s.notes_slide.notes_text_frame.text = "We took real users from WildChat, a public dataset of ChatGPT conversations, and ran an existing memory extractor from prior work on them. Then we asked two questions. First, the audit: are these memories any good? People went through every memory and kept, edited or dropped it. Second, the stress test: does memory keep what a later request needs? The key insight is that the extractor writes memory before it knows what you'll ask next, so it has to guess what matters."
 
-# ───────────────────────── 5. Setup ─────────────────────────
-s = prs.slides.add_slide(BLANK); bg(s, WHITE)
-title(s, "Experimental setup")
-box(s, 0.6, 2.05, 2.4, 1.0, fill="21415A"); text(s, 0.6, 2.05, 2.4, 1.0, "Later request", size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-for k, (lab, c) in enumerate([("No memory", MUTED), ("Memory only", CORAL), ("Full history", TEAL)]):
-    y = 1.4 + k * 1.15
-    box(s, 3.8, y, 2.8, 0.85, fill=c); text(s, 3.8, y, 2.8, 0.85, lab, size=17, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    arrow(s, 3.02, 2.55, 3.78, y + 0.42); arrow(s, 6.62, y + 0.42, 7.4, 2.55)
-box(s, 7.45, 2.05, 5.25, 1.0, fill=TINT, line=LINE); text(s, 7.45, 2.05, 5.25, 1.0, "2 LLM judges + rubric → pass / fail", size=17, bold=True, color=INK, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-rows = [("Audit data", "17 WildChat users · 402 extracted memories · 5 annotators"),
-        ("Stress-test data", "80 WildChat users · lost details mined from their real chats"),
-        ("Extractor", "prior attribute pipeline with Gemma-4-31B and Llama-3.3-70B"),
-        ("Metrics", "Krippendorff α (agreement) · answer pass rate per condition")]
-for k, (h, d) in enumerate(rows):
-    y = 4.65 + k * 0.52
-    text(s, 0.6, y, 2.6, 0.45, h, size=16, bold=True, color=INK)
-    text(s, 3.2, y, 9.5, 0.45, d, size=16, color=TEXT)
-footer(s, 5)
-s.notes_slide.notes_text_frame.text = 'To test that, we compare three versions of the same assistant on the same later request: one with no memory, one with only the extracted memory, and one that sees the full chat history. Two LLM judges score every answer against a rubric. We ran this on real WildChat users, with two different extractor models and two answer models, so no result hinges on one model.'
-
 # ───────────────────────── 6. Results: audit ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "Fewer than half of the memories survive human review",
-      "Annotators judged each extracted memory: keep, edit, or drop")
+      "402 memories extracted from 17 real WildChat users by a prior pipeline; annotators judged each one: keep, edit, or drop")
 text(s, 0.6, 1.95, 6.4, 0.4, "Which memories do people keep?", size=18, bold=True, color=INK)
 s.shapes.add_picture("fig_keep_by_kind.png", Inches(0.6), Inches(2.4), width=Inches(5.9))
 text(s, 0.6, 6.35, 6.4, 0.6, "Each dot is one kind of memory (count in brackets). Abstract traits and preferences are mostly dropped; concrete activities are kept.",
@@ -202,13 +182,13 @@ text(s, 7.4, 1.95, 5.3, 0.4, "Can an LLM judge replace a person?", size=18, bold
 s.shapes.add_picture("fig_agreement.png", Inches(7.4), Inches(2.4), width=Inches(4.95))
 text(s, 7.4, 6.35, 5.3, 0.6, "Agreement between two raters on the same memories (1 = perfect, 0 = chance). Models agree with each other more than with people.",
      size=13, color=MUTED)
-footer(s, 6)
+footer(s, 5)
 s.notes_slide.notes_text_frame.text = "First result: fewer than half of the extracted memories survive human review. On the left, each dot is a kind of memory. Concrete things, like 'is working on a multi-threaded program', mostly survive. Abstract claims about who you are, like 'values precision', are mostly dropped. On the right: could we just let an LLM judge the memories instead? People agree with each other at 0.63. The LLM judges agree with people only about half as well, but they agree with each other. So models share an idea of a good memory that people don't. That's the quality side. Now, what does memory lose?"
 
 # ───────────────────────── 7. Results: loss ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "Memory loses the detail a later request needs",
-      "We mined details real users wrote, then asked a later request that depends on each one")
+      "79 real users: we mined a detail each one wrote, then answered a request that needs it with no memory, memory only, or full history")
 box(s, 0.6, 2.0, 5.6, 3.7, fill=TINT)
 text(s, 0.9, 2.2, 5.0, 3.4, [
     [("A real WildChat user wrote", {"bold": True, "size": 14, "color": MUTED})],
@@ -219,9 +199,9 @@ text(s, 0.9, 2.2, 5.0, 3.4, [
     [("“Generate the code for my standard square graphic.”", {"size": 18})]], spacing=6)
 text(s, 0.6, 5.95, 5.6, 0.8, "Over all 79 requests: 63% correct with the full history, 26% from memory, 18% with no memory.", size=15, bold=True, color=INK)
 s.shapes.add_picture("fig_memory_vs_history.png", Inches(6.9), Inches(1.85), height=Inches(4.55))
-text(s, 6.9, 6.45, 5.8, 0.5, "Each dot is one request: share of answers right with full history (y) vs memory only (x). Red: wrong from memory with every extractor and answer model.",
+text(s, 6.9, 6.45, 5.8, 0.5, "Each dot is one request: answers right with full history (y) vs memory only (x), over 2 extractors × 2 answer models. Red: always wrong from memory.",
      size=12, color=MUTED)
-footer(s, 7)
+footer(s, 6)
 s.notes_slide.notes_text_frame.text = "Here's a real WildChat user. They asked for a script to draw a red four-inch square with a light blue two-point stroke. The memory? 'Uses Illustrator and automates tasks with JavaScript.' True, but useless when they later ask for 'my standard square'. We built 79 requests like this, one per real user. In the plot, each dot is one request. Up means the full-history assistant gets it right, right means memory does. Two thirds of the dots sit above the diagonal: the memory lost exactly the detail that mattered. The red ones are wrong from memory every single time, whichever extractor or answer model we used. Overall, 63 percent correct with the full history, and only 26 percent from memory, barely better than no memory at all."
 
 # ───────────────────────── 8. Takeaways ─────────────────────────
@@ -237,7 +217,7 @@ for i, (h, d) in enumerate(items):
     tf = c.text_frame; p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = str(i + 1); r.font.size = Pt(20); r.font.bold = True; r.font.color.rgb = rgb(INK); r.font.name = HEAD
     text(s, 1.55, y - 0.08, 11.1, 0.5, h, size=22, font=HEAD, bold=True, color=WHITE)
     text(s, 1.55, y + 0.42, 11.1, 0.4, d, size=16, color="C9D6DE")
-footer(s, 8, dark=True)
+footer(s, 7, dark=True)
 s.notes_slide.notes_text_frame.text = "So, four things to take away. Most extracted memories don't hold up when people look at them. The hard part isn't the facts, it's scope: how far one conversation generalizes. LLM judges can't stand in for people here. And memory forgets exactly what you'll need later, because it's written before the question exists. So next time your assistant 'remembers' something about you, it might be the wrong thing, or the right thing with the important part missing. Thank you!"
 
 out = "/home/lechenz3/nlp-proj/docs/CS546_Group24_presentation.pptx"
