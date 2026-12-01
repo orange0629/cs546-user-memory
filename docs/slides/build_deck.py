@@ -134,27 +134,32 @@ s.notes_slide.notes_text_frame.text = "Here's how memory works today. Your chats
 # ───────────────────────── 3. Prior work ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "Existing benchmarks test clear, unconditional memories",
-      "Preferences are written down first, so they arrive clean: stated once, true everywhere")
-rows = [("Benchmarks", "How a preference appears", "Tiny example"),
-        ("LoCoMo · PersonaMem-v2 · CUPID", "written into a persona, then voiced in the chat; any context is spelled out",
-         "“I'm vegetarian.”  →  remember: vegetarian"),
-        ("AlpsBench · Mem0 / A-MEM evaluations", "a fact the user stated, scored on whether it is recalled",
-         "“I live in Boston.”  →  remember: Boston")]
-tbl = s.shapes.add_table(len(rows), 3, Inches(0.6), Inches(2.0), Inches(12.1), Inches(2.1)).table
-for c, wdt in enumerate([3.5, 4.6, 4.0]): tbl.columns[c].width = Inches(wdt)
+      "Real memory is conditional, and the condition is what clean, pre-written preferences leave out")
+rows = [("Benchmarks", "How a preference appears"),
+        ("LoCoMo · PersonaMem-v2 · CUPID", "written into a persona first, then voiced in the chat; any context is spelled out"),
+        ("AlpsBench · Mem0 / A-MEM evaluations", "a fact the user stated, scored on whether it is recalled")]
+tbl = s.shapes.add_table(len(rows), 2, Inches(0.6), Inches(1.95), Inches(12.1), Inches(1.6)).table
+for c, wdt in enumerate([4.2, 7.9]): tbl.columns[c].width = Inches(wdt)
 for r, row in enumerate(rows):
     for c, val in enumerate(row):
         cell = tbl.cell(r, c); cell.text = ""; cell.fill.solid(); cell.fill.fore_color.rgb = rgb(INK if r == 0 else (TINT if r % 2 else WHITE))
-        cell.margin_left = Inches(0.15); cell.margin_top = Inches(0.1); cell.margin_bottom = Inches(0.1)
+        cell.margin_left = Inches(0.15); cell.margin_top = Inches(0.08); cell.margin_bottom = Inches(0.08)
         run = cell.text_frame.paragraphs[0].add_run(); run.text = val
-        run.font.name = BODY; run.font.size = Pt(16); run.font.bold = (r == 0 or c == 0); run.font.italic = (c == 2 and r > 0)
-        run.font.color.rgb = rgb(WHITE if r == 0 else TEXT)
-box(s, 0.6, 4.5, 12.1, 2.0, fill="FDEEE9")
-text(s, 0.9, 4.65, 11.5, 0.4, "Real memory is conditional", size=18, bold=True, color=CORAL)
-text(s, 0.9, 5.1, 11.5, 1.3, [
-    [("“Shorten this email to my landlord, he hates long messages.”", {"italic": True})],
-    [("→ true for emails to the landlord, false for an exam explanation. ", {}),
-     ("The hard part is the condition, not the fact, and it is what clean, pre-written preferences leave out.", {"bold": True})]], size=17, spacing=6)
+        run.font.name = BODY; run.font.size = Pt(16); run.font.bold = (r == 0 or c == 0); run.font.color.rgb = rgb(WHITE if r == 0 else TEXT)
+
+def mini(x, label, color, bubble, memory, verdict, vcolor):
+    box(s, x, 3.95, 5.85, 2.6, fill=TINT)
+    pill(s, x + 0.25, 4.12, 2.3, label, color)
+    b = box(s, x + 0.25, 4.65, 3.6, 0.95, fill=WHITE, line=LINE, radius=0.25)
+    text(s, x + 0.4, 4.65, 3.3, 0.95, bubble, size=15, italic=True, anchor=MSO_ANCHOR.MIDDLE)
+    arrow(s, x + 3.9, 5.12, x + 4.25, 5.12)
+    m = box(s, x + 4.3, 4.78, 1.35, 0.7, fill=color, radius=0.3)
+    text(s, x + 4.3, 4.78, 1.35, 0.7, memory, size=13, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x + 0.25, 5.8, 5.4, 0.65, verdict, size=15, color=vcolor)
+
+mini(0.6, "Benchmark style", MUTED, "“I'm vegetarian.”", "vegetarian", [[("Stated once, true everywhere.", {"bold": True})], "Easy to test: was it recalled?"], TEXT)
+mini(6.85, "Real user", CORAL, "“Shorten this email to my landlord, he hates long messages.”", "prefers short answers",
+     [[("True only for emails to the landlord;", {"bold": True})], "wrong for an exam explanation."], CORAL)
 footer(s, 3)
 s.notes_slide.notes_text_frame.text = "So how do existing benchmarks test memory? LoCoMo, PersonaMem and CUPID write the preference into a persona first, then generate a chat that voices it. AlpsBench and the evaluations of memory systems like Mem0 check whether a stated fact gets recalled. Either way, the preference arrives clean: 'I'm vegetarian', remember vegetarian. Stated once, true everywhere. But real memory is conditional. 'Shorten this email to my landlord' is true for emails to the landlord, and wrong for an exam explanation. The hard part is the condition, not the fact, and that's exactly what clean, pre-written preferences leave out. So we asked: what happens with the messy, conditional memories real users produce?"
 
