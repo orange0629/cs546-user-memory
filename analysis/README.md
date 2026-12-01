@@ -25,4 +25,3 @@ Outputs are in `out/`. Only finished histories are used (Yijun, Yuchen).
   `mem_check.py` (kept / missing / distorted) → `analyze.py`.
   Whole-history mode: the script's `--group-by user` crashes (joins a list of lists), so each user's history is
   passed as one conversation with "NEW CONVERSATION k" markers. Raw extractor outputs are not committed (regenerable).
-- `rq5/comp/`: compositional scenarios aimed at whole-history extraction (F13); shared scripts live in `rq5/` (run from `rq5/comp/` with copies).
