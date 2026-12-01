@@ -11,7 +11,6 @@ Env:           ANNOT_SECRET  session secret, ANNOT_DIR  annotation folder
 from __future__ import annotations
 
 import argparse
-import fcntl
 import html
 import json
 import os
@@ -63,32 +62,24 @@ def load_annots(name: str) -> Dict[str, Dict]:
     p = _path(name)
     if not p.exists():
         return {}
-    with open(p, "r", encoding="utf-8") as f:
-        fcntl.flock(f, fcntl.LOCK_SH)
-        try:
-            return json.load(f)
-        except json.JSONDecodeError:
-            return {}
-        finally:
-            fcntl.flock(f, fcntl.LOCK_UN)
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
 
 
 def save_annot(name: str, uid: str, rec: Dict) -> None:
+    # Run with one gunicorn worker (threads only), so an in-process lock is enough. No lock files on disk:
+    # creating them failed on the lab server's NFS /home (Errno 93) and blocked saves.
     with _lock:
-        lockf = open(ANNOT_DIR / f".{name}.lock", "w")
-        fcntl.flock(lockf, fcntl.LOCK_EX)
-        try:
-            allr = load_annots(name)
-            rec["annotator"] = name
-            rec["uid"] = uid
-            rec["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            allr[uid] = rec
-            tmp = _path(name).with_suffix(".json.tmp")
-            tmp.write_text(json.dumps(allr, ensure_ascii=False, indent=1))
-            os.replace(tmp, _path(name))
-        finally:
-            fcntl.flock(lockf, fcntl.LOCK_UN)
-            lockf.close()
+        allr = load_annots(name)
+        rec["annotator"] = name
+        rec["uid"] = uid
+        rec["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        allr[uid] = rec
+        tmp = _path(name).with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(allr, ensure_ascii=False, indent=1))
+        os.replace(tmp, _path(name))
 
 
 def progress(rec: Dict | None, uid: str) -> Dict:
@@ -252,6 +243,20 @@ def compare(uid: str):
     return render_template("compare.html", me=me, u=u, uid=uid, recs=recs, rows=rows, n_multi=n_multi,
                            n_unan=n_unan, issue_label=ISSUE_LABEL, me_done=me_done, order=ORDER,
                            snippet=lambda c, m: snippet(u, c, m))
+
+
+@app.errorhandler(Exception)
+def on_error(e):
+    # API callers get JSON, so the page shows the real error instead of "Unexpected token '<'".
+    from werkzeug.exceptions import HTTPException
+    if isinstance(e, HTTPException) and not request.path.startswith("/api/"):
+        return e
+    code = e.code if isinstance(e, HTTPException) else 500
+    if code == 500:
+        app.logger.exception("error on %s", request.path)
+    if request.path.startswith("/api/"):
+        return jsonify(ok=False, error=f"server error: {type(e).__name__}"), code
+    return "Server error. Unsaved work stays in the open tab and retries; please report this.", 500
 
 
 # ─── api ──────────────────────────────────────────────────────────────────────
