@@ -25,3 +25,4 @@ Outputs are in `out/`. Only finished histories are used (Yijun, Yuchen).
   `mem_check.py` (kept / missing / distorted) → `analyze.py`.
   Whole-history mode: the script's `--group-by user` crashes (joins a list of lists), so each user's history is
   passed as one conversation with "NEW CONVERSATION k" markers. Raw extractor outputs are not committed (regenerable).
+- `rq6/`: lost-detail requests mined from 80 real WildChat users (whole-history extraction, Gemma-4-31B and Llama-3.3-70B, 3 runs); `mine.py` → `answer.py` → `judge.py` → `analyze.py`. Reduced run: 79 requests, one per user.

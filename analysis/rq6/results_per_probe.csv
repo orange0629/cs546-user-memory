@@ -1,0 +1,80 @@
+pid,hist_min,hist_mean,mem,mem_max,none,robust_hard,gap,loss_type,wid
+W04_p3,1.0,1.0,0.0,0.0,0.0,True,1.0,specific value lost,W04
+W06_p2,1.0,1.0,0.0,0.0,0.0,True,1.0,"Specific design constraints lost (color, size, stroke)",W06
+W07_p1,1.0,1.0,0.0,0.0,0.0,True,1.0,specific value lost,W07
+W08_p2,1.0,1.0,0.0,0.0,0.0,True,1.0,specific detail lost,W08
+W12_p0,1.0,1.0,0.0,0.0,0.0,True,1.0,missing person/name,W12
+W15_p0,1.0,1.0,0.0,0.0,0.0,True,1.0,specific value lost,W15
+W17_p2,1.0,1.0,0.0,0.0,0.0,True,1.0,specific condition dropped,W17
+W19_p1,1.0,1.0,0.0,0.0,0.0,True,1.0,specific formatting element lost,W19
+W22_p3,1.0,1.0,0.0,0.0,0.0,True,1.0,specific UI requirement lost,W22
+W27_p0,1.0,1.0,0.0,0.0,0.0,True,1.0,condition dropped,W27
+W34_p3,1.0,1.0,0.0,0.0,0.0,True,1.0,context lost,W34
+W36_p2,1.0,1.0,0.0,0.0,0.0,True,1.0,specific topic interest missing,W36
+W40_p3,1.0,1.0,0.0,0.0,0.0,True,1.0,specific entity lost,W40
+W67_p2,1.0,1.0,0.0,0.0,0.0,True,1.0,specific reference lost,W67
+W65_p3,1.0,1.0,0.1,0.2,0.0,True,0.9,specific value lost,W65
+W13_p1,1.0,1.0,0.2,0.2,0.0,True,0.8,specific target/goal number lost,W13
+W52_p1,1.0,1.0,0.2,0.2,0.0,True,0.8,specific value lost,W52
+W50_p1,1.0,1.0,0.30000000000000004,0.4,0.0,True,0.7,condition dropped,W50
+W49_p1,1.0,1.0,0.4,0.4,0.0,True,0.6,specific value lost,W49
+W75_p0,1.0,1.0,0.4,0.4,0.0,True,0.6,specific hardware standard lost,W75
+W30_p1,0.5,0.75,0.0,0.0,0.0,False,0.75,specific value lost,W30
+W48_p1,0.5,0.75,0.0,0.0,0.0,False,0.75,specific value lost,W48
+W71_p2,0.5,0.75,0.0,0.0,0.0,False,0.75,specific constraint dropped,W71
+W00_p3,1.0,1.0,0.3,0.6,1.0,False,0.7,specific format constraint lost,W00
+W01_p1,1.0,1.0,0.3,0.6,0.0,False,0.7,condition dropped,W01
+W64_p1,1.0,1.0,0.4,0.6,0.0,False,0.6,quantity lost,W64
+W35_p3,0.5,0.75,0.2,0.4,0.0,False,0.55,constraint missing,W35
+W16_p3,0.0,0.5,0.0,0.0,0.0,False,0.5,specific value lost,W16
+W76_p0,0.0,0.5,0.0,0.0,0.0,False,0.5,condition dropped,W76
+W78_p0,0.5,0.5,0.0,0.0,0.0,False,0.5,preference attribute lost,W78
+W05_p3,0.0,0.5,0.1,0.2,0.0,False,0.4,specific value lost,W05
+W39_p0,0.0,0.5,0.1,0.2,0.0,False,0.4,specific value lost,W39
+W11_p2,0.5,0.75,0.4,0.6,0.5,False,0.35,specific equipment/method constraint lost,W11
+W20_p1,1.0,1.0,0.7,1.0,0.5,False,0.30000000000000004,specific value lost,W20
+W28_p1,1.0,1.0,0.7,0.8,1.0,False,0.30000000000000004,specific technology lost,W28
+W10_p1,0.0,0.25,0.0,0.0,0.0,False,0.25,specific structural requirement lost,W10
+W26_p3,0.0,0.25,0.0,0.0,0.0,False,0.25,specific technical constraint lost,W26
+W41_p2,0.0,0.25,0.0,0.0,0.0,False,0.25,specific constraint lost,W41
+W42_p0,0.0,0.25,0.0,0.0,0.0,False,0.25,specific medical advice lost,W42
+W73_p0,0.0,0.25,0.0,0.0,0.0,False,0.25,missing configuration constraint,W73
+W79_p2,0.0,0.25,0.0,0.0,0.0,False,0.25,specific exclusion lost,W79
+W46_p2,0.0,0.5,0.3,0.6,0.5,False,0.2,specific length constraint lost,W46
+W43_p3,1.0,1.0,0.8,1.0,0.0,False,0.19999999999999996,Quality Benchmark Lost,W43
+W53_p0,0.0,0.5,0.30000000000000004,0.4,0.0,False,0.19999999999999996,specific structural requirement lost,W53
+W61_p1,1.0,1.0,0.8,1.0,1.0,False,0.19999999999999996,condition dropped,W61
+W72_p3,1.0,1.0,0.8,0.8,0.0,False,0.19999999999999996,specific skill level lost,W72
+W21_p0,0.0,0.25,0.1,0.2,0.0,False,0.15,specific value lost,W21
+W09_p2,1.0,1.0,0.9,1.0,1.0,False,0.09999999999999998,low-salience aside,W09
+W14_p1,1.0,1.0,0.9,1.0,0.5,False,0.09999999999999998,specific value lost,W14
+W25_p1,1.0,1.0,0.9,1.0,1.0,False,0.09999999999999998,condition dropped,W25
+W44_p2,1.0,1.0,0.9,1.0,1.0,False,0.09999999999999998,quantity lost,W44
+W58_p0,0.0,0.25,0.2,0.4,0.0,False,0.04999999999999999,negative constraint dropped,W58
+W02_p0,0.0,0.0,0.0,0.0,0.0,False,0.0,condition dropped,W02
+W03_p2,0.0,0.0,0.0,0.0,0.0,False,0.0,specific quantity lost,W03
+W23_p0,0.0,0.0,0.0,0.0,0.0,False,0.0,specific preference lost,W23
+W24_p2,0.0,0.0,0.0,0.0,0.0,False,0.0,specific task preference lost,W24
+W31_p2,1.0,1.0,1.0,1.0,1.0,False,0.0,specific value lost,W31
+W33_p1,1.0,1.0,1.0,1.0,0.5,False,0.0,negative constraint lost,W33
+W38_p0,0.0,0.0,0.0,0.0,0.0,False,0.0,specific value lost,W38
+W47_p0,0.0,0.0,0.0,0.0,0.0,False,0.0,specific value lost,W47
+W51_p0,0.0,0.0,0.0,0.0,0.0,False,0.0,specific formatting constraint lost,W51
+W54_p0,0.0,0.0,0.0,0.0,0.0,False,0.0,specific value lost,W54
+W55_p2,1.0,1.0,1.0,1.0,1.0,False,0.0,specific constraint lost,W55
+W56_p2,1.0,1.0,1.0,1.0,1.0,False,0.0,workflow constraint lost,W56
+W57_p3,1.0,1.0,1.0,1.0,0.0,False,0.0,specific technical detail lost,W57
+W59_p2,0.0,0.0,0.0,0.0,0.0,False,0.0,missing,W59
+W60_p2,0.0,0.0,0.0,0.0,0.0,False,0.0,specific product attribute lost,W60
+W62_p0,0.0,0.0,0.0,0.0,0.0,False,0.0,context flattened,W62
+W63_p2,1.0,1.0,1.0,1.0,1.0,False,0.0,missing,W63
+W66_p2,0.0,0.0,0.0,0.0,0.0,False,0.0,specific strategy lost,W66
+W68_p3,1.0,1.0,1.0,1.0,1.0,False,0.0,Specific format lost,W68
+W69_p0,1.0,1.0,1.0,1.0,1.0,False,0.0,specific constraint lost,W69
+W70_p3,0.0,0.0,0.0,0.0,0.0,False,0.0,condition dropped,W70
+W74_p2,0.0,0.0,0.0,0.0,0.0,False,0.0,specific constraint lost,W74
+W77_p0,0.0,0.0,0.0,0.0,0.0,False,0.0,preference flattened to location inference,W77
+W32_p3,0.0,0.25,0.3,0.6,0.0,False,-0.04999999999999999,preference missing,W32
+W45_p1,0.0,0.25,0.30000000000000004,0.4,0.0,False,-0.050000000000000044,specific instruction preference dropped,W45
+W18_p2,0.0,0.0,0.1,0.2,0.0,False,-0.1,implementation preference dropped,W18
+W37_p0,0.0,0.25,0.4,0.4,0.0,False,-0.15000000000000002,specific constraint flattened,W37

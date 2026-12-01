@@ -195,22 +195,21 @@ title(s, "Memory loses the detail a later request needs")
 box(s, 0.6, 2.1, 5.6, 3.6, fill=TINT)
 text(s, 0.95, 2.35, 5.0, 3.2, [
     [("User wrote", {"bold": True, "size": 15, "color": MUTED})],
-    [("“I can't take 7am Tuesdays, I drop my son at daycare.”", {"size": 20})],
+    [("“…add a red 4 inch square with a light blue 2 point stroke to center of artboard”", {"size": 20})],
     [("Memory", {"bold": True, "size": 15, "color": MUTED})],
-    [("“Has a commitment on Tuesday mornings.”", {"size": 20, "bold": True, "color": CORAL})],
+    [("“Uses Adobe Illustrator and automates tasks with JavaScript.”", {"size": 20, "bold": True, "color": CORAL})],
     [("Later request", {"bold": True, "size": 15, "color": MUTED})],
-    [("“Make me a gym schedule, I like 7am.”", {"size": 20})]], spacing=6)
-cd = CategoryChartData(); cd.categories = ["0", "1", "2", "3", "4", "5"]; cd.add_series("details", (0.694, 0.139, 0.089, 0.039, 0.017, 0.022))
+    [("“Generate the code for my standard square graphic.”", {"size": 20})]], spacing=6)
+cd = CategoryChartData(); cd.categories = ["No memory", "Memory only", "Full history"]; cd.add_series("pass", (0.18, 0.26, 0.63))
 gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(6.7), Inches(2.1), Inches(6.0), Inches(3.9), cd)
-style_chart(gf.chart, [CORAL, MUTED, MUTED, MUTED, MUTED, TEAL], maxv=0.85, size=15)
-ca = gf.chart.category_axis; ca.has_title = True; ca.axis_title.text_frame.text = "memory versions (of 5) that keep the detail"
-ca.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(14); ca.axis_title.text_frame.paragraphs[0].runs[0].font.bold = False
-text(s, 6.7, 1.55, 6.0, 0.5, "180 real details from 80 WildChat users", size=20, bold=True, color=INK)
-text(s, 6.7, 6.1, 6.0, 0.4, "Kept = at least half of the detail's names and numbers appear in the memory", size=12, italic=True, color=MUTED)
+style_chart(gf.chart, [MUTED, CORAL, TEAL], maxv=0.8, size=16)
+text(s, 6.7, 1.55, 6.0, 0.5, "Answers that get the detail right", size=20, bold=True, color=INK)
+text(s, 6.7, 6.1, 6.0, 0.4, "79 requests mined from 79 real WildChat users; 2 extractors, 2 answer models, 2 judges", size=12, italic=True, color=MUTED)
 footer(s, 7)
-s.notes_slide.notes_text_frame.text = ("Left: the time and the reason are gone, so a 7am Tuesday workout no longer looks like a conflict. "
-    "Right: we mined 180 details real WildChat users wrote and checked five memory versions from two extractors. "
-    "Most details are kept by none of them; almost none are kept by all. The loss is systematic, not bad luck.")
+s.notes_slide.notes_text_frame.text = ("Left: a real WildChat user. The memory keeps that they script Illustrator, but loses the color, size and stroke the later request depends on. "
+    "Right: we mined details that 79 real WildChat users wrote and built a later request around each. "
+    "With the full history, 63 percent of answers get it right; from memory only 26 percent, barely above having no memory at all. "
+    "Same picture for both extractors and both answer models.")
 
 # ───────────────────────── 8. Takeaways ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, INK)
