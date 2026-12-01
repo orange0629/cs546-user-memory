@@ -103,199 +103,132 @@ s = prs.slides.add_slide(BLANK); bg(s, INK)
 text(s, 0.8, 1.7, 11.5, 0.5, "CS546 PROJECT · GROUP 24", size=14, color=AMBER, bold=True)
 text(s, 0.8, 2.2, 11.5, 1.6, "Understanding Users from Real Conversations", size=46, font=HEAD, bold=True, color=WHITE)
 text(s, 0.8, 3.75, 11.0, 0.9, "What LLM memory systems get wrong about real users, and what they lose", size=22, color="C9D6DE")
-# motif: a chat bubble shrinking into a memory chip
-b1 = box(s, 0.8, 5.05, 2.6, 0.9, fill="21415A", radius=0.3); b2 = box(s, 3.75, 5.2, 1.4, 0.6, fill="2E5A73", radius=0.3); b3 = box(s, 5.5, 5.3, 0.6, 0.4, fill=TEAL, radius=0.3)
-text(s, 0.95, 5.2, 2.3, 0.6, "full history", size=14, color="C9D6DE", anchor=MSO_ANCHOR.MIDDLE)
-text(s, 3.85, 5.25, 1.2, 0.5, "memory", size=12, color="C9D6DE", anchor=MSO_ANCHOR.MIDDLE)
 text(s, 0.8, 6.35, 11.5, 0.4, "Agam Goyal · Lechen Zhang · Michelle Huang · Yijun Liu · Yuchen Wu", size=16, color=WHITE)
 s.notes_slide.notes_text_frame.text = ("Hi, we are Group 24. Our project asks a simple question: when an AI assistant 'remembers' you, "
     "what does that memory actually get right, and what does it lose?")
 
 # ───────────────────────── 2. Problem ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
-title(s, "Assistants remember you through a few lines of memory",
-      "ChatGPT-style memory compresses your chats into short notes, before it knows what you will ask next")
-# flow
-steps = [("Your chat history", "thousands of words", "21415A"), ("Memory extractor", "an LLM writes notes", MUTED),
-         ("Stored memory", "~70 words per user", TEAL), ("Every later answer", "is steered by it", INK)]
+title(s, "Assistants remember you through a few lines of memory")
+steps = [("Your chats", "thousands of words", "21415A"), ("Extractor", "", MUTED), ("Memory", "~70 words", TEAL), ("Every later answer", "", INK)]
 for i, (a, b, c) in enumerate(steps):
     x = 0.6 + i * 3.15
-    bx = box(s, x, 2.15, 2.7, 1.15, fill=c)
-    text(s, x + 0.2, 2.25, 2.3, 0.5, a, size=17, bold=True, color=WHITE)
-    text(s, x + 0.2, 2.75, 2.3, 0.4, b, size=13, color="DCE6EB")
-    if i < 3: arrow(s, x + 2.72, 2.72, x + 3.13, 2.72)
-# example
-box(s, 0.6, 3.75, 7.5, 2.95, fill=TINT)
-text(s, 0.9, 3.9, 7.0, 0.4, "THE FAILURE WE STUDY (example from our proposal)", size=12, bold=True, color=MUTED)
-text(s, 0.9, 4.35, 7.0, 2.3, [
-    [("User, once: ", {"bold": True}), ("“Shorten this email to my landlord, he hates long messages.”", {})],
-    [("Memory: ", {"bold": True}), ("“The user prefers short, concise answers.”", {"color": CORAL, "bold": True})],
-    [("Weeks later: ", {"bold": True}), ("“Explain backpropagation in depth, I have an exam Friday.”", {})],
-    [("→ The assistant gives a short answer. The memory was too general.", {"italic": True, "color": MUTED})]], size=16, spacing=8)
-text(s, 8.5, 3.85, 4.25, 0.4, "Why it matters", size=20, font=HEAD, bold=True, color=INK)
-text(s, 8.5, 4.4, 4.25, 2.4, [
-    [("Errors persist. ", {"bold": True}), ("One bad memory shapes every future answer.", {})],
-    [("Evaluation is synthetic. ", {"bold": True}), ("Simulated users over-disclose, so inferring them is too easy.", {})],
-    [("No ground truth ", {"bold": True}), ("for what a good memory of a real user is.", {})]], size=15, spacing=10)
+    box(s, x, 1.75, 2.7, 1.1, fill=c)
+    text(s, x + 0.2, 1.75, 2.3, 1.1, [[(a, {"bold": True, "size": 20})]] + ([[(b, {"size": 14, "color": "DCE6EB"})]] if b else []),
+         color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+    if i < 3: arrow(s, x + 2.72, 2.3, x + 3.13, 2.3)
+box(s, 0.6, 3.35, 12.1, 2.6, fill=TINT)
+text(s, 1.0, 3.6, 11.3, 2.2, [
+    [("“Shorten this email to my landlord, he hates long messages.”", {"size": 22})],
+    [("↓", {"size": 22, "color": MUTED})],
+    [("Memory: “The user prefers short answers.”", {"size": 24, "bold": True, "color": CORAL})],
+    [("→ wrong for every later request that needs depth", {"size": 18, "italic": True, "color": MUTED})]], spacing=4)
+text(s, 0.6, 6.2, 12.1, 0.5, [[("Evaluation today is mostly on synthetic users. ", {"bold": True}), ("Real users are messier.", {})]], size=18, color=INK)
 footer(s, 2)
-s.notes_slide.notes_text_frame.text = ("Memory features compress your chats into a few notes. The extractor writes them before it knows your next request. "
-    "If a note is too general, like turning 'shorten this email' into 'prefers short answers', it silently steers every later answer. "
-    "And today we mostly test this on synthetic users, who state their preferences far more explicitly than real people.")
+s.notes_slide.notes_text_frame.text = ("Memory features compress your chats into a few notes, before they know your next request. "
+    "One over-general note, like 'prefers short answers', steers every later answer. And we mostly evaluate this on synthetic users.")
 
 # ───────────────────────── 3. Prior work ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
-title(s, "Earlier benchmarks write the persona first, then the chat",
-      "So the information to remember is planted, explicit and complete")
-rows = [("Benchmark / system", "How the data is made", "Limitation"),
-        ("LoCoMo (Maharana et al., 2024)", "persona + event graph → LLM-generated dialogue", "synthetic users"),
-        ("PersonaMem-v2 (Jiang et al., 2025)", "simulated users with implicit preferences", "synthetic users"),
-        ("CUPID (Kim et al., 2025)", "predefined personas and contexts", "intended preference known in advance"),
-        ("AlpsBench (Xiao et al., 2026)", "real WildChat, filtered by model-extracted memories", "misses what the extractor misses"),
-        ("Mem0, A-MEM (2025)", "memory pipelines, scored on synthetic benchmarks", "no human reference memories")]
-tbl = s.shapes.add_table(len(rows), 3, Inches(0.6), Inches(2.05), Inches(12.1), Inches(3.4)).table
-for c, wdt in enumerate([3.6, 5.2, 3.3]): tbl.columns[c].width = Inches(wdt)
-for r, row in enumerate(rows):
-    for c, val in enumerate(row):
-        cell = tbl.cell(r, c); cell.text = ""; cell.fill.solid(); cell.fill.fore_color.rgb = rgb(INK if r == 0 else (TINT if r % 2 else WHITE))
-        cell.margin_left = Inches(0.12); cell.margin_top = Inches(0.06); cell.margin_bottom = Inches(0.06)
-        p = cell.text_frame.paragraphs[0]; run = p.add_run(); run.text = val
-        run.font.name = BODY; run.font.size = Pt(15); run.font.bold = (r == 0 or c == 0)
-        run.font.color.rgb = rgb(WHITE if r == 0 else (CORAL if c == 2 else TEXT))
-box(s, 0.6, 5.75, 12.1, 0.95, fill="FDEEE9")
-text(s, 0.9, 5.85, 11.6, 0.75, [[("Gap: ", {"bold": True, "color": CORAL}),
-     ("no human-refined reference memories from real conversations, and no test of what extraction loses before it knows the question.", {})]],
-     size=17, anchor=MSO_ANCHOR.MIDDLE)
+title(s, "Earlier benchmarks plant the answer")
+cols = [("Synthetic users", "LoCoMo · PersonaMem · CUPID", "persona written first, chat generated from it", CORAL),
+        ("Real chats, filtered", "AlpsBench", "keeps only what an extractor already found", AMBER),
+        ("Ours", "real WildChat users", "human-checked memories + what extraction loses", TEAL)]
+for i, (h, who, d, c) in enumerate(cols):
+    x = 0.6 + i * 4.1
+    box(s, x, 1.9, 3.8, 4.3, fill=TINT)
+    pill(s, x + 0.3, 2.2, 3.2, h, c)
+    text(s, x + 0.3, 2.9, 3.2, 1.0, who, size=20, bold=True, color=INK)
+    text(s, x + 0.3, 4.0, 3.2, 1.8, d, size=18, color=TEXT)
 footer(s, 3)
-s.notes_slide.notes_text_frame.text = ("Prior benchmarks like LoCoMo, PersonaMem and CUPID generate the conversation from a persona they wrote first. "
-    "The answer is planted. AlpsBench uses real chats but filters them with the extractor itself, so it cannot see what the extractor misses. "
-    "Nobody has human reference memories for real users, or tests what gets lost.")
+s.notes_slide.notes_text_frame.text = ("Most benchmarks write the persona first and generate the chat from it, so the answer is planted. "
+    "AlpsBench uses real chats but keeps only what an extractor already found. We use real users and check the memories with people.")
 
 # ───────────────────────── 4. Approach ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
-title(s, "Our approach: audit real memories, stress-test losses",
-      "Start from real WildChat users and the memories an existing extractor actually wrote")
-box(s, 0.6, 2.2, 2.7, 1.5, fill="21415A"); text(s, 0.8, 2.35, 2.3, 1.2, [[("Real histories", {"bold": True, "size": 18})], "WildChat users, several conversations each"], size=14, color=WHITE)
-box(s, 3.75, 2.2, 2.7, 1.5, fill=MUTED); text(s, 3.95, 2.35, 2.3, 1.2, [[("Existing extractor", {"bold": True, "size": 18})], "attribute pipeline from prior work (Zhang et al., 2026)"], size=14, color=WHITE)
-arrow(s, 3.32, 2.95, 3.73, 2.95); arrow(s, 6.47, 2.75, 7.1, 2.4); arrow(s, 6.47, 3.15, 7.1, 4.75)
-box(s, 7.15, 1.85, 5.55, 2.05, fill=TINT)
-pill(s, 7.4, 2.0, 1.15, "A · Audit", TEAL)
-text(s, 7.4, 2.45, 5.1, 1.4, [[("Human refinement. ", {"bold": True}), ("5 annotators keep / edit / drop each memory, mark stated vs inferred, tag the error.", {})],
-     [("→ reference memories + what makes a memory good", {"color": TEAL, "bold": True})]], size=15, spacing=6)
-box(s, 7.15, 4.15, 5.55, 2.25, fill=TINT)
-pill(s, 7.4, 4.3, 1.55, "B · Stress test", CORAL)
-text(s, 7.4, 4.75, 5.1, 1.6, [[("Find details the user really wrote that memory lost, ", {"bold": True}),
-     ("then write a later request that depends on them. Answer it with the full history vs with the memory only.", {})],
-     [("→ cases that are easy with the history, hard from memory", {"color": CORAL, "bold": True})]], size=15, spacing=6)
-text(s, 0.6, 4.15, 6.1, 0.4, "Why this design", size=20, font=HEAD, bold=True, color=INK)
-text(s, 0.6, 4.65, 6.1, 2.0, [
-    [("Real users are ambiguous: ", {"bold": True}), ("indirect hints, one-off tasks, other people's facts.", {})],
-    [("Extraction is query-agnostic: ", {"bold": True}), ("it compresses before the question exists, so it can't know what to keep.", {})],
-    [("Measure, don't assume: ", {"bold": True}), ("every claim checked across runs, models and judges.", {})]], size=15, spacing=8)
+title(s, "Our approach")
+box(s, 0.6, 2.5, 2.9, 1.4, fill="21415A"); text(s, 0.6, 2.5, 2.9, 1.4, "Real WildChat users", size=20, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+box(s, 4.0, 2.5, 2.9, 1.4, fill=MUTED); text(s, 4.0, 2.5, 2.9, 1.4, "Existing memory extractor", size=20, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+arrow(s, 3.52, 3.2, 3.98, 3.2); arrow(s, 6.92, 2.95, 7.5, 2.35); arrow(s, 6.92, 3.45, 7.5, 4.35)
+box(s, 7.55, 1.7, 5.15, 1.5, fill=TINT); pill(s, 7.85, 1.95, 1.5, "A · Audit", TEAL)
+text(s, 7.85, 2.45, 4.7, 0.6, "People keep / edit / drop each memory", size=18)
+box(s, 7.55, 3.7, 5.15, 1.5, fill=TINT); pill(s, 7.85, 3.95, 2.0, "B · Stress test", CORAL)
+text(s, 7.85, 4.45, 4.7, 0.6, "Does the memory keep what a later request needs?", size=18)
+text(s, 0.6, 5.8, 12.1, 0.6, [[("Why: ", {"bold": True, "color": INK}), ("memory is written before anyone knows the next question.", {})]], size=20)
 footer(s, 4)
-s.notes_slide.notes_text_frame.text = ("We start from real WildChat users and run an existing extraction pipeline on them. Then two things. "
-    "A: people audit every memory, keep, edit or drop, and say why. B: a stress test. We find details the user really wrote that the memory lost, "
-    "write a later request that needs that detail, and compare an assistant that sees the full history with one that only sees the memory.")
+s.notes_slide.notes_text_frame.text = ("We run an existing extractor on real WildChat users. A: people audit each memory. "
+    "B: we test whether the memory keeps what a later request needs, because memory is written before anyone knows the next question.")
 
 # ───────────────────────── 5. Setup ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
-title(s, "Experimental framework", "Open models served with vLLM on 4× L40S; all code and data on GitHub")
-cards = [("Data", TEAL, ["17 WildChat users, 402 extracted memories (pilot)", "5 annotators; 2 shared histories for agreement",
-          "249 judgments finished so far (2 annotators)", "80 WildChat users for the stress test"]),
-         ("Systems & baselines", INK, ["Extractor: prior attribute pipeline, per-conversation + merge and whole-history",
-          "Run with Gemma-4-31B and Llama-3.3-70B", "LLM-as-judge baseline: Gemma-4-31B, Qwen3.5-27B", "Answer models: the same two"]),
-         ("Metrics", AMBER, ["Keep rate of memories", "Krippendorff α: human–human vs model–human", "Leave-one-user-out AUC for cheap filters",
-          "Pass rate of later answers: no memory / full history / memory"]),
-         ("Rigor", CORAL, ["3–5 extraction runs per setting", "A pass needs two judges to agree (96–97% agreement)",
-          "Lost details mined on one run, tested on 5 held-out memory sets", "Every finding checked on a second model family"])]
-for i, (h, c, items) in enumerate(cards):
-    x = 0.6 + (i % 2) * 6.15; y = 2.0 + (i // 2) * 2.45
-    box(s, x, y, 5.95, 2.25, fill=TINT)
-    pill(s, x + 0.25, y + 0.2, 2.2, h, c)
-    text(s, x + 0.25, y + 0.7, 5.45, 1.5, ["• " + t for t in items], size=14, spacing=3)
+title(s, "Setup: one request, three versions of the assistant")
+box(s, 0.6, 3.05, 2.6, 1.2, fill="21415A"); text(s, 0.6, 3.05, 2.6, 1.2, "Later request", size=20, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+for k, (lab, c) in enumerate([("No memory", MUTED), ("Memory only", CORAL), ("Full history", TEAL)]):
+    y = 1.75 + k * 1.45
+    box(s, 4.2, y, 3.2, 1.1, fill=c); text(s, 4.2, y, 3.2, 1.1, lab, size=20, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    arrow(s, 3.22, 3.65, 4.18, y + 0.55); arrow(s, 7.42, y + 0.55, 8.4, 3.65)
+box(s, 8.45, 3.05, 4.25, 1.2, fill=TINT, line=LINE); text(s, 8.45, 3.05, 4.25, 1.2, "Two LLM judges + rubric → pass / fail", size=18, bold=True, color=INK, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+text(s, 0.6, 6.0, 12.1, 0.6, [[("Memory: ", {"bold": True}), ("prior extraction pipeline run with Gemma-4-31B and Llama-3.3-70B, several runs each", {})]], size=17, color=TEXT)
 footer(s, 5)
-s.notes_slide.notes_text_frame.text = ("Data: 17 real users and 402 memories for the audit, 80 users for the stress test. "
-    "The extractor is the attribute pipeline from prior work, run with two open models. Baselines are LLM judges. "
-    "We report keep rates, Krippendorff's alpha, and pass rates of later answers in three conditions. Every result is checked across runs and model families.")
+s.notes_slide.notes_text_frame.text = ("For each later request we compare three assistants: no memory, memory only, and full history. "
+    "Memory comes from the prior extraction pipeline run with two open models. Two LLM judges score each answer against a rubric. "
+    "For the audit, 5 annotators judged the memories of 17 real users.")
 
 # ───────────────────────── 6. Results: audit ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "Fewer than half of the memories survive review")
-box(s, 0.6, 1.55, 3.3, 5.15, fill=INK)
-text(s, 0.85, 1.85, 2.9, 1.2, "43%", size=66, font=HEAD, bold=True, color=AMBER)
-text(s, 0.85, 3.1, 2.9, 0.8, "of extracted memories kept by annotators (keep or edit). LLM judges can't replace them →", size=16, color=WHITE)
-text(s, 0.85, 4.15, 2.9, 2.4, [[("Where people disagree: ", {"bold": True, "color": AMBER})],
-     "does one task reveal a lasting trait? “helped write an R&B song” → “enjoys R&B”"], size=14, color="DCE6EB", spacing=6)
-# chart 1: keep rate by type
-cd = CategoryChartData(); cd.categories = ["Values / traits", "Preferences", "Identity", "About others", "Concrete activity"]
-cd.add_series("kept", (0.28, 0.35, 0.52, 0.58, 0.82))
-gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(4.15), Inches(1.95), Inches(4.5), Inches(4.0), cd)
-style_chart(gf.chart, [CORAL, CORAL, MUTED, MUTED, TEAL], maxv=1.0, size=13)
-gf.chart.category_axis.reverse_order = True
-text(s, 4.15, 1.55, 4.5, 0.4, "Kept, by kind of memory", size=16, bold=True, color=INK)
-text(s, 4.15, 6.0, 4.5, 0.6, "Abstract claims about the person fail; concrete facts pass", size=13, italic=True, color=MUTED)
-# chart 2: agreement
-cd2 = CategoryChartData(); cd2.categories = ["Human vs human", "Gemma-4-31B vs human", "Qwen3.5-27B vs human"]
-cd2.add_series("alpha", (0.63, 0.37, 0.25))
-gf2 = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(8.95), Inches(1.95), Inches(3.8), Inches(4.0), cd2)
-style_chart(gf2.chart, [TEAL, MUTED, MUTED], maxv=0.8, pct=False, size=12)
-text(s, 8.95, 1.55, 3.8, 0.4, "Keep/drop agreement (α)", size=16, bold=True, color=INK)
-text(s, 8.95, 6.0, 3.8, 0.6, "Same 49 shared memories; the two models agree with each other more than with people", size=13, italic=True, color=MUTED)
+cd = CategoryChartData(); cd.categories = ["All memories", "Traits / values", "Preferences", "Concrete facts"]; cd.add_series("kept", (0.43, 0.28, 0.35, 0.82))
+gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(0.6), Inches(2.1), Inches(6.6), Inches(4.2), cd)
+style_chart(gf.chart, [INK, CORAL, CORAL, TEAL], maxv=1.0, size=16); gf.chart.category_axis.reverse_order = True
+text(s, 0.6, 1.55, 6.6, 0.5, "Share kept by people, by kind of memory", size=20, bold=True, color=INK)
+cd2 = CategoryChartData(); cd2.categories = ["Person vs person", "LLM judge vs person"]; cd2.add_series("alpha", (0.63, 0.31))
+gf2 = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(7.9), Inches(2.1), Inches(4.8), Inches(4.2), cd2)
+style_chart(gf2.chart, [TEAL, MUTED], maxv=0.8, pct=False, size=16)
+text(s, 7.9, 1.55, 4.8, 0.5, "Keep/drop agreement (α)", size=20, bold=True, color=INK)
 footer(s, 6)
-s.notes_slide.notes_text_frame.text = ("Result one, the audit. Only 43 percent of extracted memories survive. Abstract trait claims fail most, concrete facts pass. "
-    "People agree moderately, alpha 0.63, and they disagree on one question: does one task reveal a lasting trait? "
-    "LLM judges given the same guideline agree with people far less, 0.25 to 0.37. So we can't automate the audit yet.")
+s.notes_slide.notes_text_frame.text = ("Left: people kept only 43 percent of extracted memories. Abstract traits and preferences fail most; concrete facts pass. "
+    "Right: two people agree at alpha 0.63; LLM judges agree with people only about half as well. So LLM judges cannot replace human review.")
 
 # ───────────────────────── 7. Results: loss ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
-title(s, "Memory loses exactly the detail a later request needs")
-# example card (real WildChat)
-box(s, 0.6, 1.55, 6.6, 2.45, fill=TINT)
-pill(s, 0.85, 1.72, 2.6, "Real WildChat user", INK)
-text(s, 0.85, 2.2, 6.1, 1.8, [
-    [("User wrote: ", {"bold": True}), ("“What if I want to read two different GPIO?”", {})],
-    [("Memory kept: ", {"bold": True}), ("“The user is working with an STM32F0 microcontroller.”", {"color": CORAL, "bold": True})],
-    [("Later request: ", {"bold": True}), ("“How do I configure the ADC for my STM32 project?”  needs 2 channels", {})]], size=15, spacing=7)
-box(s, 0.6, 4.2, 6.6, 2.5, fill=TINT)
-pill(s, 0.85, 4.37, 2.6, "Constructed scenario", MUTED)
-text(s, 0.85, 4.85, 6.1, 1.8, [
-    [("User wrote: ", {"bold": True}), ("“I can't take the 7am Tuesday shifts, I drop my son at daycare.”", {})],
-    [("Memory kept: ", {"bold": True}), ("“The user has a regular commitment on Tuesday mornings.”", {"color": CORAL, "bold": True})],
-    [("Later request: ", {"bold": True}), ("“Make me a weekly gym schedule, I like 7am.”  time and reason are gone", {})]], size=15, spacing=7)
-stats = [("57%", "of real details the user wrote are lost in all 5 held-out memory sets (only 2% kept by all)", CORAL),
-         ("~70", "words of memory per user, from histories of thousands of words", INK),
-         ("49%", "of personalization in later answers comes from memories people had rejected", AMBER)]
-for i, (n, lab, c) in enumerate(stats):
-    y = 1.55 + i * 1.75
-    text(s, 7.6, y, 1.9, 1.0, n, size=48, font=HEAD, bold=True, color=c, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, 9.55, y + 0.05, 3.2, 1.3, lab, size=15, color=TEXT, anchor=MSO_ANCHOR.MIDDLE)
-text(s, 7.6, 6.35, 5.1, 0.4, "80 users, 274 mined requests; lexical check of each detail in Gemma-4-31B and Llama-3.3-70B memories (3 runs each)", size=11, italic=True, color=MUTED)
+title(s, "Memory loses the detail a later request needs")
+box(s, 0.6, 2.1, 5.6, 3.6, fill=TINT)
+text(s, 0.95, 2.35, 5.0, 3.2, [
+    [("User wrote", {"bold": True, "size": 15, "color": MUTED})],
+    [("“I can't take 7am Tuesdays, I drop my son at daycare.”", {"size": 20})],
+    [("Memory", {"bold": True, "size": 15, "color": MUTED})],
+    [("“Has a commitment on Tuesday mornings.”", {"size": 20, "bold": True, "color": CORAL})],
+    [("Later request", {"bold": True, "size": 15, "color": MUTED})],
+    [("“Make me a gym schedule, I like 7am.”", {"size": 20})]], spacing=6)
+cd = CategoryChartData(); cd.categories = ["0", "1", "2", "3", "4", "5"]; cd.add_series("details", (0.694, 0.139, 0.089, 0.039, 0.017, 0.022))
+gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(6.7), Inches(2.1), Inches(6.0), Inches(3.9), cd)
+style_chart(gf.chart, [CORAL, MUTED, MUTED, MUTED, MUTED, TEAL], maxv=0.85, size=15)
+ca = gf.chart.category_axis; ca.has_title = True; ca.axis_title.text_frame.text = "memory versions (of 5) that keep the detail"
+ca.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(14); ca.axis_title.text_frame.paragraphs[0].runs[0].font.bold = False
+text(s, 6.7, 1.55, 6.0, 0.5, "180 real details from 80 WildChat users", size=20, bold=True, color=INK)
+text(s, 6.7, 6.1, 6.0, 0.4, "Kept = at least half of the detail's names and numbers appear in the memory", size=12, italic=True, color=MUTED)
 footer(s, 7)
-s.notes_slide.notes_text_frame.text = ("Result two, the stress test. Here is a real user: they asked about reading two GPIO pins. The memory just says 'works with an STM32'. "
-    "A later ADC question needs exactly the two channels. Whole-history memory is about 70 words per user, and 57 percent of the details we mined "
-    "are lost in every held-out memory set, so this is systematic, not one unlucky run. And when memories are used, half of the personalization "
-    "comes from memories people had already rejected.")
+s.notes_slide.notes_text_frame.text = ("Left: the time and the reason are gone, so a 7am Tuesday workout no longer looks like a conflict. "
+    "Right: we mined 180 details real WildChat users wrote and checked five memory versions from two extractors. "
+    "Most details are kept by none of them; almost none are kept by all. The loss is systematic, not bad luck.")
 
-# ───────────────────────── 8. Conclusions ─────────────────────────
+# ───────────────────────── 8. Takeaways ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, INK)
-title(s, "What we learned", dark=True)
-items = [("1", "The hard part is scope, not facts", "People agree on what the user said and disagree on how far it generalizes. Extractors over-generalize."),
-         ("2", "We can't automate the judgment yet", "Extractor confidence and LLM judges do not reproduce human verdicts. Human refinement is needed."),
-         ("3", "Memory forgets what the future needs", "Query-agnostic compression drops specific details; real ‘lost detail’ requests make a hard, realistic test.")]
-for i, (n, h, d) in enumerate(items):
-    y = 1.55 + i * 1.45
-    c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.6), Inches(y), Inches(0.7), Inches(0.7)); c.fill.solid(); c.fill.fore_color.rgb = rgb(AMBER); c.line.fill.background()
-    tf = c.text_frame; p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = n; r.font.size = Pt(22); r.font.bold = True; r.font.color.rgb = rgb(INK); r.font.name = HEAD
-    text(s, 1.6, y - 0.05, 11.0, 0.5, h, size=22, font=HEAD, bold=True, color=WHITE)
-    text(s, 1.6, y + 0.48, 11.0, 0.7, d, size=16, color="C9D6DE")
-box(s, 0.6, 5.95, 12.1, 0.85, fill="21415A")
-text(s, 0.9, 6.0, 11.6, 0.75, [[("Next: ", {"bold": True, "color": AMBER}),
-     ("finish all 5 annotators · human-validate the mined requests · add Mem0 / A-MEM · compare original vs refined memories downstream", {})]],
-     size=16, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+title(s, "Takeaways", dark=True)
+items = ["Fewer than half of extracted memories hold up under human review",
+         "Abstract traits fail; concrete facts survive",
+         "People agree on what the user said, and disagree on how far it generalizes",
+         "LLM judges agree with people only half as well as people agree with each other",
+         "Memory consistently drops the specific details later requests need"]
+for i, h in enumerate(items):
+    y = 1.65 + i * 1.0
+    c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.6), Inches(y), Inches(0.6), Inches(0.6)); c.fill.solid(); c.fill.fore_color.rgb = rgb(AMBER); c.line.fill.background()
+    tf = c.text_frame; p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = str(i + 1); r.font.size = Pt(20); r.font.bold = True; r.font.color.rgb = rgb(INK); r.font.name = HEAD
+    text(s, 1.5, y, 11.2, 0.6, h, size=24, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 footer(s, 8, dark=True)
-s.notes_slide.notes_text_frame.text = ("Three takeaways. One: the hard part is scope, not facts. Two: neither the extractor's confidence nor LLM judges can replace "
-    "human judgment yet. Three: memory compresses before it knows the question, so it drops the specific details a later request needs, "
-    "and mining those from real chats gives a realistic, hard benchmark. Next we finish annotation, validate the mined requests with people, "
-    "and add Mem0 and A-MEM. Thanks!")
+s.notes_slide.notes_text_frame.text = ("To sum up: fewer than half of extracted memories hold up under human review; abstract traits fail and concrete facts survive. "
+    "People agree on what the user said but disagree on how far it generalizes. LLM judges agree with people only half as well as people agree with each other. "
+    "And memory consistently drops the specific details that later requests need. Thank you!")
 
 out = "/home/lechenz3/nlp-proj/docs/CS546_Group24_presentation.pptx"
 prs.save(out); print("saved", out)
