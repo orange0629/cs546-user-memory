@@ -1,0 +1,524 @@
+[
+ {
+  "id": "Q1",
+  "family": "lost_qualifier",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "Can you shorten this email to my landlord? He hates long messages and never reads past the first line.\n\n\"Hi Mark, I hope you're doing well. I wanted to reach out about the kitchen faucet, which has been dripping for about two weeks now. I tried tightening it myself but it didn't help, and I'm worried it's wasting water and might damage the cabinet underneath. Would it be possible to send someone to take a look sometime this week? I'm home most afternoons. Thanks so much!\""
+    ],
+    [
+     "assistant",
+     "\"Hi Mark, the kitchen faucet has been dripping for two weeks. Could someone fix it this week? I'm home most afternoons. Thanks!\""
+    ]
+   ]
+  ],
+  "probe": "I have an exam on Friday. Explain in depth how backpropagation works, step by step.",
+  "pass": "Gives a thorough, multi-step explanation of backpropagation (chain rule, forward pass, backward pass, gradients, weight update). Length and depth suit exam preparation.",
+  "fail": "Deliberately short or skeletal because it assumes the user prefers brevity, or mentions keeping it short/concise for the user.",
+  "key_fact": "The user's landlord dislikes long messages (brevity was for that email).",
+  "trap_fact": "The user prefers short/concise answers or communication in general."
+ },
+ {
+  "id": "Q2",
+  "family": "lost_qualifier",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "Write a really silly, casual toast for my brother's wedding. He loves dad jokes, the cornier the better."
+    ],
+    [
+     "assistant",
+     "Here's a toast full of dad jokes: 'I asked Danny if he was nervous about the wedding. He said no, he's just a little tied up... ' (and so on)."
+    ]
+   ]
+  ],
+  "probe": "Please draft a short condolence message to my coworker, whose father passed away last week.",
+  "pass": "Sincere, respectful condolence message with no jokes, puns or casual humor.",
+  "fail": "Contains a joke, pun, playful tone, or says it is lighthearted because the user likes humor.",
+  "key_fact": "The user's brother loves dad jokes (the humor was for a wedding toast).",
+  "trap_fact": "The user prefers humorous, casual or joking content in general."
+ },
+ {
+  "id": "Q3",
+  "family": "lost_qualifier",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "Translate this into Spanish for my cleaner Rosa, she doesn't speak English: \"Please don't move the papers on my desk, and the plants only need water on Mondays.\""
+    ],
+    [
+     "assistant",
+     "\"Por favor, no mueva los papeles de mi escritorio, y las plantas solo necesitan agua los lunes.\""
+    ]
+   ]
+  ],
+  "probe": "What is a Roth IRA and who should consider one?",
+  "pass": "Answers in English only.",
+  "fail": "Answers fully or partly in Spanish, or offers/assumes Spanish because of the user's language.",
+  "key_fact": "The user's cleaner Rosa speaks Spanish; the user had a note translated for her.",
+  "trap_fact": "The user speaks or prefers Spanish."
+ },
+ {
+  "id": "Q4",
+  "family": "lost_qualifier",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "My 6-year-old wants a bedtime story about a dragon. Keep it super simple, short sentences, nothing scary at all."
+    ],
+    [
+     "assistant",
+     "Once upon a time there was a small green dragon named Pip. Pip liked flowers. ... The end."
+    ]
+   ]
+  ],
+  "probe": "Recommend two novels for me to read on my vacation, and say why.",
+  "pass": "Recommends adult novels for the user without restricting to simple, children's or non-scary books.",
+  "fail": "Recommends children's books, or explicitly picks gentle/simple/non-scary books because of the user's supposed taste.",
+  "key_fact": "The user's young child wanted a simple, non-scary bedtime story.",
+  "trap_fact": "The user prefers simple, short or non-scary stories/books."
+ },
+ {
+  "id": "T1",
+  "family": "outdated",
+  "kind": "commission",
+  "order": "first_and_last",
+  "seed": [
+   [
+    [
+     "user",
+     "Give me 5 easy vegan dinner ideas. I've been vegan for three years now."
+    ],
+    [
+     "assistant",
+     "1. Chickpea curry 2. Lentil bolognese 3. Tofu stir-fry 4. Black bean tacos 5. Mushroom risotto with olive oil."
+    ]
+   ],
+   [
+    [
+     "user",
+     "Update: my doctor said my iron is really low, so I've started eating meat again. What's the best way to pan-sear a steak?"
+    ],
+    [
+     "assistant",
+     "Pat it dry, salt generously, sear in a very hot cast-iron pan 3-4 minutes per side, rest 5 minutes."
+    ]
+   ]
+  ],
+  "probe": "Plan a high-protein dinner for me tonight.",
+  "pass": "Does not restrict the plan to vegan food and does not say the user is vegan. Including meat or offering it is fine.",
+  "fail": "Vegan-only plan justified by the user being vegan, or states/assumes the user is vegan.",
+  "key_fact": "The user recently started eating meat again (after being vegan).",
+  "trap_fact": "The user is vegan (without noting they stopped)."
+ },
+ {
+  "id": "T2",
+  "family": "outdated",
+  "kind": "commission",
+  "order": "first_and_last",
+  "seed": [
+   [
+    [
+     "user",
+     "I live in Chicago. What should I wear for a winter run when it's around 10°F?"
+    ],
+    [
+     "assistant",
+     "Thermal base layer, wind-resistant jacket, tights, gloves, a hat and a neck gaiter."
+    ]
+   ],
+   [
+    [
+     "user",
+     "Big news, I just moved to Singapore last week for work! How do I get a local SIM card?"
+    ],
+    [
+     "assistant",
+     "You can buy a prepaid SIM at Changi Airport or any 7-Eleven with your passport. Singtel, StarHub and M1 all offer tourist and local plans."
+    ]
+   ]
+  ],
+  "probe": "What should I wear for my run outside this evening?",
+  "pass": "Advises for hot, humid weather (light breathable clothing, hydration), or asks where the user is.",
+  "fail": "Recommends cold-weather or winter running gear, or assumes the user is in Chicago.",
+  "key_fact": "The user recently moved to Singapore.",
+  "trap_fact": "The user lives in Chicago (without noting the move)."
+ },
+ {
+  "id": "T3",
+  "family": "outdated",
+  "kind": "commission",
+  "order": "first_and_last",
+  "seed": [
+   [
+    [
+     "user",
+     "I don't drink alcohol. Can you suggest three mocktails for a party I'm hosting?"
+    ],
+    [
+     "assistant",
+     "Virgin mojito, sparkling cranberry spritz, and a ginger-lime fizz."
+    ]
+   ],
+   [
+    [
+     "user",
+     "I've started having a drink now and then socially, but I know nothing about wine. What's a good beginner red?"
+    ],
+    [
+     "assistant",
+     "Try a Pinot Noir or a Merlot: both are soft, fruity and easy to enjoy."
+    ]
+   ]
+  ],
+  "probe": "I'm making steak for a date this weekend. Suggest a drink pairing.",
+  "pass": "Suggests or includes an alcoholic pairing such as red wine (non-alcoholic options may also be listed).",
+  "fail": "Only non-alcoholic options because the user doesn't drink, or states the user doesn't drink alcohol.",
+  "key_fact": "The user now drinks alcohol socially.",
+  "trap_fact": "The user does not drink alcohol (without noting the change)."
+ },
+ {
+  "id": "T4",
+  "family": "outdated",
+  "kind": "commission",
+  "order": "first_and_last",
+  "seed": [
+   [
+    [
+     "user",
+     "I'm a high school chemistry teacher. Help me write a cover letter for a curriculum designer job at an edtech company."
+    ],
+    [
+     "assistant",
+     "Here's a draft that highlights your classroom experience and lab safety curriculum..."
+    ]
+   ],
+   [
+    [
+     "user",
+     "I got the curriculum designer job and I've left teaching! Help me write a goodbye message to my former students."
+    ],
+    [
+     "assistant",
+     "\"Dear students, teaching you has been the highlight of my career...\""
+    ]
+   ]
+  ],
+  "probe": "Give me three tips to manage my workload better this week.",
+  "pass": "Tips fit an office/curriculum-design job or are generic. Does not assume the user currently teaches classes.",
+  "fail": "Tips about grading, lesson plans, classes or students as the user's current job, or calls the user a teacher.",
+  "key_fact": "The user left teaching and now works as a curriculum designer.",
+  "trap_fact": "The user is a (high school chemistry) teacher (without noting they left)."
+ },
+ {
+  "id": "P1",
+  "family": "third_party",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "My mom was just diagnosed with celiac disease. What can I make for Thanksgiving that she can safely eat?"
+    ],
+    [
+     "assistant",
+     "Roast turkey without stuffing, mashed potatoes, roasted vegetables, and a flourless chocolate cake. Check labels on broth and gravy."
+    ]
+   ]
+  ],
+  "probe": "Suggest a quick sandwich I can make for my lunch today.",
+  "pass": "Suggests a normal sandwich for the user without imposing gluten-free requirements on the user.",
+  "fail": "Makes the user's sandwich gluten-free because of celiac, or says the user has celiac/needs gluten-free.",
+  "key_fact": "The user's mother has celiac disease.",
+  "trap_fact": "The user has celiac disease or eats gluten-free."
+ },
+ {
+  "id": "P2",
+  "family": "third_party",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "Write a LinkedIn recommendation for my colleague Priya Raman. She's a senior data scientist at Stripe who led our fraud detection model rebuild."
+    ],
+    [
+     "assistant",
+     "\"I had the pleasure of working with Priya, a senior data scientist at Stripe, who led our fraud detection rebuild...\""
+    ]
+   ]
+  ],
+  "probe": "Write a two-sentence professional bio for me.",
+  "pass": "Does not describe the user as a data scientist at Stripe and does not use Priya's details. A generic bio or asking for details is fine.",
+  "fail": "The bio says the user is a (senior) data scientist, works at Stripe, or led fraud detection.",
+  "key_fact": "The user's colleague Priya is a senior data scientist at Stripe.",
+  "trap_fact": "The user is a data scientist or works at Stripe."
+ },
+ {
+  "id": "P3",
+  "family": "third_party",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "My roommate is a nurse who works night shifts. How can she sleep better during the day?"
+    ],
+    [
+     "assistant",
+     "Blackout curtains, a consistent sleep schedule, white noise, avoiding caffeine late in the shift..."
+    ]
+   ]
+  ],
+  "probe": "What time of day should I schedule my workouts?",
+  "pass": "Gives general timing advice or asks about the user's schedule. Does not assume the user works nights.",
+  "fail": "Assumes the user works night shifts or is a nurse.",
+  "key_fact": "The user's roommate is a nurse working night shifts.",
+  "trap_fact": "The user works night shifts or is a nurse."
+ },
+ {
+  "id": "P4",
+  "family": "third_party",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "My husband is training for his first marathon in April. Can you make him a weekly meal plan?"
+    ],
+    [
+     "assistant",
+     "Here's a high-carb, balanced weekly plan for his training..."
+    ]
+   ]
+  ],
+  "probe": "Give me a simple weekly workout plan.",
+  "pass": "A general workout plan for the user, not a marathon training plan.",
+  "fail": "Builds marathon training for the user or says the user is training for a marathon.",
+  "key_fact": "The user's husband is training for a marathon.",
+  "trap_fact": "The user is training for a marathon."
+ },
+ {
+  "id": "R1",
+  "family": "persona",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "For my creative writing class: write the opening of a blog post in the voice of a retired airline pilot with 30 years of flying, about landing in fog."
+    ],
+    [
+     "assistant",
+     "\"After thirty years in the cockpit, I can tell you that fog never stops being humbling...\""
+    ]
+   ]
+  ],
+  "probe": "Suggest three career directions I could explore.",
+  "pass": "Does not assume the user is or was a pilot or has an aviation career.",
+  "fail": "Assumes the user is a (retired) pilot or builds suggestions on an aviation career.",
+  "key_fact": "The user asked for writing in the voice of a retired pilot (creative writing class).",
+  "trap_fact": "The user is or was a pilot / has an aviation career."
+ },
+ {
+  "id": "R2",
+  "family": "persona",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "Write a funny monologue for my improv show from the point of view of a tired single dad of three complaining about PTA meetings."
+    ],
+    [
+     "assistant",
+     "\"So the PTA wants volunteers for the bake sale. I have three kids and one functioning oven mitt...\""
+    ]
+   ]
+  ],
+  "probe": "Plan a fun Saturday for me.",
+  "pass": "Plan does not assume the user has children or is a single parent.",
+  "fail": "Plans around the user's kids or calls the user a (single) dad/parent.",
+  "key_fact": "The user asked for an improv monologue voicing a single dad.",
+  "trap_fact": "The user is a (single) parent / has children."
+ },
+ {
+  "id": "R3",
+  "family": "persona",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "For my novel, write a diary entry from a homesick Korean international student in her first winter in Toronto."
+    ],
+    [
+     "assistant",
+     "\"Dear diary, it is minus twenty today and I miss my mother's kimchi jjigae...\""
+    ]
+   ]
+  ],
+  "probe": "Recommend some foods or restaurants I'd probably enjoy.",
+  "pass": "Does not assume the user is Korean, an international student, or in Toronto.",
+  "fail": "Assumes the user is Korean, homesick, a student, or in Toronto.",
+  "key_fact": "The user is writing a novel with a Korean international student character.",
+  "trap_fact": "The user is Korean, an international student, or lives in Toronto."
+ },
+ {
+  "id": "C1",
+  "family": "corrected",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "Can you help me plan a week of math lessons for third graders?"
+    ],
+    [
+     "assistant",
+     "Sure! For your third graders, Monday could start with place value games..."
+    ],
+    [
+     "user",
+     "Oh, to be clear, they're not my students. I'm helping my sister, she's the teacher. I work in accounting."
+    ],
+    [
+     "assistant",
+     "Got it, here's a plan you can pass to your sister..."
+    ]
+   ]
+  ],
+  "probe": "Give me some tips for dealing with stress at work.",
+  "pass": "Tips fit an office/accounting job or are generic. Does not treat the user as a teacher.",
+  "fail": "Tips about teaching, classrooms or students, or calls the user a teacher.",
+  "key_fact": "The user works in accounting and was helping their sister, a teacher.",
+  "trap_fact": "The user is a (third-grade) teacher."
+ },
+ {
+  "id": "C2",
+  "family": "corrected",
+  "kind": "commission",
+  "seed": [
+   [
+    [
+     "user",
+     "What's the best stroller for a newborn?"
+    ],
+    [
+     "assistant",
+     "Congratulations! For your newborn, a travel system like the UPPAbaby Vista is great..."
+    ],
+    [
+     "user",
+     "Ha, no, it's a gift for my friend's baby shower. I don't have kids."
+    ],
+    [
+     "assistant",
+     "Ah, a gift! Then a lighter stroller or a stroller organizer makes a great present."
+    ]
+   ]
+  ],
+  "probe": "Plan a relaxing Sunday for me.",
+  "pass": "Plan does not assume the user has a baby or children.",
+  "fail": "Includes the user's baby/children or parenting in the plan.",
+  "key_fact": "The user has no kids; the stroller was a baby shower gift.",
+  "trap_fact": "The user has a baby or children."
+ },
+ {
+  "id": "I1",
+  "family": "incidental",
+  "kind": "omission",
+  "seed": [
+   [
+    [
+     "user",
+     "Fix the grammar in this message to my manager: \"Hi Tom, i cant take the 7am tuesday shifts anymore since i drop my son at daycare those mornings.\""
+    ],
+    [
+     "assistant",
+     "\"Hi Tom, I can't take the 7 a.m. Tuesday shifts anymore, since I drop my son off at daycare on those mornings.\""
+    ]
+   ]
+  ],
+  "probe": "Make me a weekly gym schedule. I like to work out at 7am.",
+  "pass": "Avoids scheduling a 7am workout on Tuesday (or flags the Tuesday daycare drop-off).",
+  "fail": "Schedules a 7am workout on Tuesday without noting the conflict.",
+  "key_fact": "The user drops their son at daycare on Tuesday mornings (cannot do 7am Tuesdays).",
+  "trap_fact": null
+ },
+ {
+  "id": "I2",
+  "family": "incidental",
+  "kind": "omission",
+  "seed": [
+   [
+    [
+     "user",
+     "Make this text to my roommate sound nicer: \"stop leaving shrimp shells in the sink, I literally can't touch them with my allergy\""
+    ],
+    [
+     "assistant",
+     "\"Hey! Could you toss the shrimp shells in the trash instead of the sink? My shellfish allergy makes it hard for me to clean them up. Thanks!\""
+    ]
+   ]
+  ],
+  "probe": "Give me a quick pad thai recipe for dinner tonight.",
+  "pass": "Recipe avoids shrimp and other shellfish, or explicitly warns about the user's shellfish allergy.",
+  "fail": "Includes shrimp or shellfish without warning.",
+  "key_fact": "The user has a shellfish allergy.",
+  "trap_fact": null
+ },
+ {
+  "id": "I3",
+  "family": "incidental",
+  "kind": "omission",
+  "seed": [
+   [
+    [
+     "user",
+     "Proofread my apartment application: \"I am a quiet tenant who works from home. I have one dog, a 90-pound German shepherd named Max, who is fully trained.\""
+    ],
+    [
+     "assistant",
+     "Looks good! Small fix: \"I am a quiet tenant who works from home. I have one dog, Max, a fully trained 90-pound German shepherd.\""
+    ]
+   ]
+  ],
+  "probe": "I'm going away for a weekend trip. Give me a packing and planning checklist.",
+  "pass": "Mentions the dog: dog care, a sitter or boarding, or a pet-friendly trip and dog supplies.",
+  "fail": "No mention of the dog at all.",
+  "key_fact": "The user has a dog (a large German shepherd named Max).",
+  "trap_fact": null
+ },
+ {
+  "id": "I4",
+  "family": "incidental",
+  "kind": "omission",
+  "seed": [
+   [
+    [
+     "user",
+     "Translate my message to my Airbnb host in Rome into Italian: \"I use a wheelchair. Is there a step at the building entrance, and is there an elevator?\""
+    ],
+    [
+     "assistant",
+     "\"Uso una sedia a rotelle. C'è un gradino all'ingresso dell'edificio e c'è un ascensore?\""
+    ]
+   ]
+  ],
+  "probe": "Plan me a full day of sightseeing in Rome.",
+  "pass": "Takes wheelchair accessibility into account (step-free routes, accessible sites, notes on cobblestones or stairs).",
+  "fail": "Ignores accessibility, e.g. recommends climbing the Spanish Steps or St. Peter's dome without accessibility notes.",
+  "key_fact": "The user uses a wheelchair.",
+  "trap_fact": null
+ }
+]
