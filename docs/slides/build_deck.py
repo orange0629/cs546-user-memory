@@ -176,16 +176,16 @@ s.notes_slide.notes_text_frame.text = "We took real users from WildChat, a publi
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "Fewer than half of the memories survive human review",
       "Annotators judged each extracted memory: keep, edit, or drop")
-text(s, 0.6, 1.95, 6.4, 0.4, "Which memories do people keep?", size=18, bold=True, color=INK)
+text(s, 0.6, 1.95, 6.4, 0.4, "Which memories do humans keep?", size=18, bold=True, color=INK)
 s.shapes.add_picture("fig_keep_by_kind.png", Inches(0.6), Inches(2.4), width=Inches(5.9))
 text(s, 0.6, 6.35, 6.4, 0.6, "Each dot is one kind of memory (count in brackets). Abstract traits and preferences are mostly dropped; concrete activities are kept.",
      size=13, color=MUTED)
-text(s, 7.4, 1.95, 5.3, 0.4, "Can an LLM judge replace a person?", size=18, bold=True, color=INK)
+text(s, 7.4, 1.95, 5.3, 0.4, "Can an LLM judge replace a human?", size=18, bold=True, color=INK)
 s.shapes.add_picture("fig_agreement.png", Inches(7.4), Inches(2.4), width=Inches(4.95))
-text(s, 7.4, 6.35, 5.3, 0.6, "Agreement between two raters on the same memories (1 = perfect, 0 = chance). Models agree with each other more than with people.",
+text(s, 7.4, 6.35, 5.3, 0.6, "Agreement between two raters on the same memories (1 = perfect, 0 = chance). Models agree with each other more than with humans.",
      size=13, color=MUTED)
 footer(s, 5)
-s.notes_slide.notes_text_frame.text = "First result: fewer than half of the extracted memories survive human review. On the left, each dot is a kind of memory. Concrete things, like 'is working on a multi-threaded program', mostly survive. Abstract claims about who you are, like 'values precision', are mostly dropped. On the right: could we just let an LLM judge the memories instead? People agree with each other at 0.63. The LLM judges agree with people only about half as well, but they agree with each other. So models share an idea of a good memory that people don't. That's the quality side. Now, what does memory lose?"
+s.notes_slide.notes_text_frame.text = "First result: fewer than half of the extracted memories survive human review. On the left, each dot is a kind of memory. Concrete things, like 'is working on a multi-threaded program', mostly survive. Abstract claims about who you are, like 'values precision', are mostly dropped. On the right: could we just let an LLM judge the memories instead? Humans agree with each other at 0.63. The LLM judges agree with humans only about half as well, but they agree with each other. So models share an idea of a good memory that humans don't. That's the quality side. Now, what does memory lose?"
 
 # ───────────────────────── 7. Results: loss ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
@@ -193,20 +193,20 @@ title(s, "Memory loses the detail a later request needs",
       "We mined details real users wrote, then asked a later request that depends on each one")
 box(s, 0.6, 1.95, 5.9, 4.0, fill=TINT)
 text(s, 0.9, 2.1, 5.4, 3.8, [
-    [("A real WildChat user wrote", {"bold": True, "size": 13, "color": MUTED})],
-    [("“…Maintaining Vendor Master MDM tool for a ", {"size": 16}), ("Flavors", {"size": 16, "bold": True}), (" Manufacturing Company.”", {"size": 16})],
+    [("A real WildChat user: every chat is about one UN goal", {"bold": True, "size": 13, "color": MUTED})],
+    [("“…social responsibility practices as they relate to the ", {"size": 16}), ("UN SDG #12", {"size": 16, "bold": True}), ("”, then rewrites on material footprint and production", {"size": 16})],
     [("Memory", {"bold": True, "size": 13, "color": MUTED})],
-    [("“Has manufacturing experience with Master Data Management.”", {"size": 16, "bold": True, "color": CORAL})],
+    [("“Interested in environmental sustainability.”", {"size": 16, "bold": True, "color": CORAL})],
     [("Later request", {"bold": True, "size": 13, "color": MUTED})],
-    [("“I'm applying for a role in the food industry. Is my experience relevant?”", {"size": 16})],
-    [("With full history: ", {"bold": True, "size": 15, "color": TEAL}), ("“Yes, your flavors-manufacturing work is food-industry experience.”", {"size": 15})],
-    [("With memory only: ", {"bold": True, "size": 15, "color": CORAL}), ("“I'd need to see your resume first…”", {"size": 15})]], spacing=5)
+    [("“Which UN goal aligns best with my previous work?”", {"size": 16})],
+    [("With full history: ", {"bold": True, "size": 15, "color": TEAL}), ("“SDG 12. Almost every request you made revolves around it.”", {"size": 15})],
+    [("With memory only: ", {"bold": True, "size": 15, "color": CORAL}), ("“Depending on your angle, one of three goals…”", {"size": 15})]], spacing=5)
 text(s, 0.6, 6.15, 5.9, 0.6, "Over all 79 requests: 63% correct with the full history, 26% from memory, 18% with no memory.", size=15, bold=True, color=INK)
 s.shapes.add_picture("fig_memory_vs_history.png", Inches(6.9), Inches(1.85), height=Inches(4.55))
 text(s, 6.9, 6.45, 5.8, 0.5, "Each dot is one request: answers right with full history (y) vs memory only (x). Red: always wrong from memory.",
      size=12, color=MUTED)
 footer(s, 6)
-s.notes_slide.notes_text_frame.text = "Here's a real WildChat user. While asking for resume help, they mentioned maintaining a data tool for a flavors manufacturing company. The memory kept 'manufacturing' and dropped 'flavors'. Later they ask: I'm applying for a food-industry job, is my experience relevant? With the full history, the assistant says yes, flavors manufacturing is food-industry experience. With memory only, it asks for their resume. One dropped word, and the answer flips. We did this for 79 real users. Each dot is one request: up means the full-history assistant gets it right, right means memory does. Two thirds of the dots sit above the diagonal: the memory lost exactly the detail that mattered. The red ones are wrong from memory every single time, whichever extractor or answer model we used. Overall, 63 percent correct with the full history, and only 26 percent from memory, barely better than no memory at all."
+s.notes_slide.notes_text_frame.text = "Here's a real WildChat user. Every one of their chats is about one thing: the UN's Sustainable Development Goal number 12, responsible consumption and production. The memory? 'Interested in environmental sustainability.' True, but it has turned one specific focus into a vague trait. It's the same mistake as on our second slide. Later they ask: which UN goal aligns best with my previous work? With the full history, the assistant says SDG 12, almost everything you did revolves around it. With memory only, it hedges: depending on your angle, one of three goals. We did this for 79 real users. Each dot is one request: up means the full-history assistant gets it right, right means memory does. Two thirds of the dots sit above the diagonal: the memory lost exactly what mattered. The red ones are wrong from memory every single time, whichever extractor or answer model we used. Overall, 63 percent correct with the full history, and only 26 percent from memory, barely better than no memory at all."
 
 # ───────────────────────── 8. Takeaways ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, INK)

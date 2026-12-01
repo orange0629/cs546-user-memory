@@ -22,12 +22,12 @@ ax.hlines(y, 0, g["mean"], color="#D5DEE3", lw=2, zorder=1)
 ax.scatter(g["mean"], y, s=g["size"] * 9, c=cols, zorder=2, edgecolor="white", lw=1.5)
 for yi, (m, n) in zip(y, g.values): ax.text(m + 0.045, yi, f"{m:.0%}", va="center", fontsize=15, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
 ax.axvline(X.keep.mean(), color=INK, ls="--", lw=1.2, zorder=0); ax.text(X.keep.mean() + 0.01, len(g) - 0.45, f"all: {X.keep.mean():.0%}", color=INK, fontsize=14)
-ax.set_yticks(y, [f"{names[t]} ({int(n)})" for t, n in zip(g.index, g["size"])]); ax.set_xlim(0, 1.05); ax.set_xlabel("share of memories people kept")
+ax.set_yticks(y, [f"{names[t]} ({int(n)})" for t, n in zip(g.index, g["size"])]); ax.set_xlim(0, 1.05); ax.set_xlabel("share of memories humans kept")
 ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0)); ax.set_ylim(-0.6, len(g) - 0.2)
 plt.tight_layout(); plt.savefig("fig_keep_by_kind.png", transparent=False, facecolor="white"); plt.close()
 
 # 2. agreement dot plot
-pairs = [("Person – person", [0.63], TEAL), ("Gemma – person", [0.37], MUTED), ("Qwen – person", [0.25], MUTED), ("Gemma – Qwen", [0.45], AMBER)]
+pairs = [("Human – human", [0.63], TEAL), ("Gemma – human", [0.37], MUTED), ("Qwen – human", [0.25], MUTED), ("Gemma – Qwen", [0.45], AMBER)]
 fig, ax = plt.subplots(figsize=(5.6, 4.3), dpi=200)
 for i, (lab, vals, c) in enumerate(pairs[::-1]):
     ax.hlines(i, min(vals), max(vals), color=c, lw=3, alpha=0.5)
