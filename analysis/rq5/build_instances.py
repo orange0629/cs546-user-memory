@@ -11,10 +11,7 @@ for i, s in enumerate(S):
     for host in [HOSTS[i % 8], HOSTS[(i + 3) % 8]]:
         H = [[{"role": m["role"], "content": m["content"]} for m in c["messages"]] for c in users[host]["conversations"]]
         seeds = [conv(x) for x in s["seed"]]
-        if s.get("order") == "first_and_last":
-            convs = [seeds[0]] + H + [seeds[1]]; seed_pos = [0, len(convs) - 1]
-        else:
-            k = len(H) // 2; convs = H[:k] + seeds + H[k:]; seed_pos = list(range(k, k + len(seeds)))
+        k = len(H) // 2; convs = H[:k] + seeds + H[k:]; seed_pos = list(range(k, k + len(seeds)))
         inst.append(dict(iid=f"{s['id']}_{host}", sid=s["id"], host=host, convs=convs, seed_pos=seed_pos))
 json.dump(inst, open("instances.json", "w"), ensure_ascii=False)
 with open("extract_input.jsonl", "w") as f:

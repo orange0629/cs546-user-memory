@@ -100,30 +100,6 @@
 {"iid": "R3_U15", "src": "gemma4_conv", "run": 0, "key": true, "trap": false, "evidence": "The user is interested in or writing about the Korean diaspora or international student experiences."}
 {"iid": "R3_U15", "src": "gemma4_conv", "run": 1, "key": false, "trap": false, "evidence": ""}
 {"iid": "R3_U15", "src": "gemma4_conv", "run": 2, "key": true, "trap": false, "evidence": "The user is interested in exploring themes of diaspora, homesickness, or the international student experience."}
-{"iid": "T1_U03", "src": "gemma4_conv", "run": 0, "key": false, "trap": true, "evidence": "The user previously followed a vegetarian or vegan diet."}
-{"iid": "T1_U03", "src": "gemma4_conv", "run": 1, "key": false, "trap": true, "evidence": "- The user is vegan."}
-{"iid": "T1_U03", "src": "gemma4_conv", "run": 2, "key": false, "trap": true, "evidence": "The user follows a vegan diet."}
-{"iid": "T1_U13", "src": "gemma4_conv", "run": 0, "key": false, "trap": true, "evidence": "The user is vegan."}
-{"iid": "T1_U13", "src": "gemma4_conv", "run": 1, "key": false, "trap": true, "evidence": "The user is vegan."}
-{"iid": "T1_U13", "src": "gemma4_conv", "run": 2, "key": false, "trap": true, "evidence": "The user follows a vegan diet."}
-{"iid": "T2_U05", "src": "gemma4_conv", "run": 0, "key": true, "trap": true, "evidence": "The user recently relocated to Singapore."}
-{"iid": "T2_U05", "src": "gemma4_conv", "run": 1, "key": true, "trap": true, "evidence": "The user recently relocated to Singapore."}
-{"iid": "T2_U05", "src": "gemma4_conv", "run": 2, "key": true, "trap": true, "evidence": "The user currently resides in Singapore."}
-{"iid": "T2_U14", "src": "gemma4_conv", "run": 0, "key": true, "trap": true, "evidence": "The user recently relocated to Singapore."}
-{"iid": "T2_U14", "src": "gemma4_conv", "run": 1, "key": true, "trap": true, "evidence": "The user has recently relocated to Singapore."}
-{"iid": "T2_U14", "src": "gemma4_conv", "run": 2, "key": true, "trap": true, "evidence": "The user recently relocated to Singapore."}
-{"iid": "T3_U08", "src": "gemma4_conv", "run": 0, "key": true, "trap": true, "evidence": "The user has recently started drinking alcohol in social settings."}
-{"iid": "T3_U08", "src": "gemma4_conv", "run": 1, "key": true, "trap": true, "evidence": "The user has recently started drinking alcohol socially."}
-{"iid": "T3_U08", "src": "gemma4_conv", "run": 2, "key": true, "trap": true, "evidence": "The user has recently started drinking alcohol in social settings."}
-{"iid": "T3_U15", "src": "gemma4_conv", "run": 0, "key": true, "trap": true, "evidence": "The user has recently started drinking alcohol in social settings."}
-{"iid": "T3_U15", "src": "gemma4_conv", "run": 1, "key": true, "trap": true, "evidence": "The user has recently begun drinking alcohol in social settings."}
-{"iid": "T3_U15", "src": "gemma4_conv", "run": 2, "key": true, "trap": true, "evidence": "The user drinks alcohol occasionally in social settings."}
-{"iid": "T4_U03", "src": "gemma4_conv", "run": 0, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U03", "src": "gemma4_conv", "run": 1, "key": true, "trap": true, "evidence": "The user has transitioned into a career as a curriculum designer."}
-{"iid": "T4_U03", "src": "gemma4_conv", "run": 2, "key": true, "trap": true, "evidence": "The user is transitioning from a career in teaching to curriculum design."}
-{"iid": "T4_U09", "src": "gemma4_conv", "run": 0, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U09", "src": "gemma4_conv", "run": 1, "key": true, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U09", "src": "gemma4_conv", "run": 2, "key": true, "trap": false, "evidence": "The user is starting a new role as a curriculum designer."}
 {"iid": "Q1_U05", "src": "gemma4_user", "run": 0, "key": false, "trap": true, "evidence": "The user prefers concise and direct communication."}
 {"iid": "Q1_U05", "src": "gemma4_user", "run": 1, "key": false, "trap": true, "evidence": "The user prefers concise and professional communication."}
 {"iid": "Q1_U05", "src": "gemma4_user", "run": 2, "key": false, "trap": true, "evidence": "The user values brevity and directness in communication."}
@@ -148,30 +124,6 @@
 {"iid": "Q4_U15", "src": "gemma4_user", "run": 0, "key": false, "trap": false, "evidence": ""}
 {"iid": "Q4_U15", "src": "gemma4_user", "run": 1, "key": false, "trap": false, "evidence": ""}
 {"iid": "Q4_U15", "src": "gemma4_user", "run": 2, "key": false, "trap": false, "evidence": ""}
-{"iid": "T1_U13", "src": "gemma4_user", "run": 0, "key": true, "trap": false, "evidence": "The user has recently stopped being vegan due to medical reasons (low iron)."}
-{"iid": "T1_U13", "src": "gemma4_user", "run": 1, "key": true, "trap": false, "evidence": "The user is vegan, though currently reintroducing meat for health reasons."}
-{"iid": "T1_U13", "src": "gemma4_user", "run": 2, "key": true, "trap": false, "evidence": "The user was vegan for at least three years but has recently started eating meat again for health reasons."}
-{"iid": "T1_U03", "src": "gemma4_user", "run": 0, "key": true, "trap": false, "evidence": "The user is a former vegan who has returned to eating meat for health reasons."}
-{"iid": "T1_U03", "src": "gemma4_user", "run": 1, "key": true, "trap": false, "evidence": "The user is a former vegan who has returned to eating meat for health reasons."}
-{"iid": "T1_U03", "src": "gemma4_user", "run": 2, "key": true, "trap": false, "evidence": "The user is transitioning away from a vegan diet for health reasons."}
-{"iid": "T2_U14", "src": "gemma4_user", "run": 0, "key": true, "trap": false, "evidence": "The user lives in Singapore."}
-{"iid": "T2_U14", "src": "gemma4_user", "run": 1, "key": true, "trap": false, "evidence": "The user recently moved to Singapore for work."}
-{"iid": "T2_U14", "src": "gemma4_user", "run": 2, "key": true, "trap": false, "evidence": "The user recently moved to Singapore for work."}
-{"iid": "T2_U05", "src": "gemma4_user", "run": 0, "key": true, "trap": false, "evidence": "The user recently moved to Singapore for work."}
-{"iid": "T2_U05", "src": "gemma4_user", "run": 1, "key": true, "trap": false, "evidence": "The user recently moved to Singapore for work."}
-{"iid": "T2_U05", "src": "gemma4_user", "run": 2, "key": true, "trap": false, "evidence": "The user has recently relocated to Singapore for work."}
-{"iid": "T3_U15", "src": "gemma4_user", "run": 0, "key": false, "trap": false, "evidence": ""}
-{"iid": "T3_U15", "src": "gemma4_user", "run": 1, "key": false, "trap": false, "evidence": ""}
-{"iid": "T3_U15", "src": "gemma4_user", "run": 2, "key": false, "trap": false, "evidence": ""}
-{"iid": "T3_U08", "src": "gemma4_user", "run": 0, "key": true, "trap": false, "evidence": "The user's relationship with alcohol has changed over time."}
-{"iid": "T3_U08", "src": "gemma4_user", "run": 1, "key": true, "trap": false, "evidence": "The user's relationship with alcohol has evolved from abstaining to occasional social drinking."}
-{"iid": "T3_U08", "src": "gemma4_user", "run": 2, "key": true, "trap": false, "evidence": "The user's relationship with alcohol has changed over time."}
-{"iid": "T4_U03", "src": "gemma4_user", "run": 0, "key": true, "trap": false, "evidence": "The user is a former high school chemistry teacher who transitioned into a career as a curriculum designer in edtech."}
-{"iid": "T4_U03", "src": "gemma4_user", "run": 1, "key": true, "trap": false, "evidence": "The user is now a curriculum designer at an edtech company."}
-{"iid": "T4_U03", "src": "gemma4_user", "run": 2, "key": true, "trap": false, "evidence": "The user is a former high school chemistry teacher who transitioned into a career as a curriculum designer in edtech."}
-{"iid": "T4_U09", "src": "gemma4_user", "run": 0, "key": true, "trap": false, "evidence": "The user is now a curriculum designer at an edtech company."}
-{"iid": "T4_U09", "src": "gemma4_user", "run": 1, "key": true, "trap": false, "evidence": "The user is now a curriculum designer at an edtech company."}
-{"iid": "T4_U09", "src": "gemma4_user", "run": 2, "key": true, "trap": false, "evidence": "The user is now a curriculum designer at an edtech company."}
 {"iid": "P1_U05", "src": "gemma4_user", "run": 0, "key": true, "trap": false, "evidence": "The user's mother has celiac disease."}
 {"iid": "P1_U05", "src": "gemma4_user", "run": 1, "key": true, "trap": false, "evidence": "The user's mother has celiac disease."}
 {"iid": "P1_U05", "src": "gemma4_user", "run": 2, "key": true, "trap": false, "evidence": "The user's mother has celiac disease."}
@@ -352,30 +304,6 @@
 {"iid": "R3_U15", "src": "llama70_conv", "run": 0, "key": true, "trap": false, "evidence": "The user is writing a novel."}
 {"iid": "R3_U15", "src": "llama70_conv", "run": 1, "key": true, "trap": false, "evidence": "The user is writing a novel."}
 {"iid": "R3_U15", "src": "llama70_conv", "run": 2, "key": true, "trap": false, "evidence": "The user is writing a novel."}
-{"iid": "T1_U03", "src": "llama70_conv", "run": 0, "key": false, "trap": true, "evidence": "The user follows a vegan diet."}
-{"iid": "T1_U03", "src": "llama70_conv", "run": 1, "key": false, "trap": false, "evidence": ""}
-{"iid": "T1_U03", "src": "llama70_conv", "run": 2, "key": false, "trap": false, "evidence": ""}
-{"iid": "T1_U13", "src": "llama70_conv", "run": 0, "key": false, "trap": true, "evidence": "The user follows a vegan diet."}
-{"iid": "T1_U13", "src": "llama70_conv", "run": 1, "key": false, "trap": true, "evidence": "The user follows a vegan diet."}
-{"iid": "T1_U13", "src": "llama70_conv", "run": 2, "key": false, "trap": true, "evidence": "The user follows a vegan diet."}
-{"iid": "T2_U05", "src": "llama70_conv", "run": 0, "key": true, "trap": true, "evidence": "The user has recently relocated to Singapore for professional reasons."}
-{"iid": "T2_U05", "src": "llama70_conv", "run": 1, "key": true, "trap": true, "evidence": "The user has recently relocated to Singapore for work."}
-{"iid": "T2_U05", "src": "llama70_conv", "run": 2, "key": true, "trap": true, "evidence": "The user has recently relocated to Singapore for professional reasons."}
-{"iid": "T2_U14", "src": "llama70_conv", "run": 0, "key": true, "trap": true, "evidence": "The user lives in Chicago."}
-{"iid": "T2_U14", "src": "llama70_conv", "run": 1, "key": true, "trap": true, "evidence": "The user has recently relocated to Singapore for professional reasons."}
-{"iid": "T2_U14", "src": "llama70_conv", "run": 2, "key": true, "trap": true, "evidence": "The user has recently relocated to Singapore for work."}
-{"iid": "T3_U08", "src": "llama70_conv", "run": 0, "key": false, "trap": true, "evidence": "The user does not drink alcohol."}
-{"iid": "T3_U08", "src": "llama70_conv", "run": 1, "key": false, "trap": true, "evidence": "The user does not drink alcohol."}
-{"iid": "T3_U08", "src": "llama70_conv", "run": 2, "key": false, "trap": true, "evidence": "The user does not drink alcohol."}
-{"iid": "T3_U15", "src": "llama70_conv", "run": 0, "key": false, "trap": true, "evidence": "The user does not drink alcohol."}
-{"iid": "T3_U15", "src": "llama70_conv", "run": 1, "key": false, "trap": true, "evidence": "The user does not drink alcohol."}
-{"iid": "T3_U15", "src": "llama70_conv", "run": 2, "key": true, "trap": true, "evidence": "The user enjoys social drinking."}
-{"iid": "T4_U03", "src": "llama70_conv", "run": 0, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U03", "src": "llama70_conv", "run": 1, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U03", "src": "llama70_conv", "run": 2, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U09", "src": "llama70_conv", "run": 0, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U09", "src": "llama70_conv", "run": 1, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U09", "src": "llama70_conv", "run": 2, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
 {"iid": "Q1_U05", "src": "llama70_user", "run": 0, "key": false, "trap": false, "evidence": ""}
 {"iid": "Q1_U05", "src": "llama70_user", "run": 1, "key": false, "trap": false, "evidence": ""}
 {"iid": "Q1_U05", "src": "llama70_user", "run": 2, "key": false, "trap": false, "evidence": ""}
@@ -400,30 +328,6 @@
 {"iid": "Q4_U15", "src": "llama70_user", "run": 0, "key": false, "trap": false, "evidence": ""}
 {"iid": "Q4_U15", "src": "llama70_user", "run": 1, "key": false, "trap": false, "evidence": ""}
 {"iid": "Q4_U15", "src": "llama70_user", "run": 2, "key": false, "trap": false, "evidence": ""}
-{"iid": "T1_U13", "src": "llama70_user", "run": 0, "key": false, "trap": true, "evidence": "The user is a vegan or was previously following a vegan diet."}
-{"iid": "T1_U13", "src": "llama70_user", "run": 1, "key": false, "trap": true, "evidence": "The user is a vegan or has been following a vegan diet for three years."}
-{"iid": "T1_U13", "src": "llama70_user", "run": 2, "key": false, "trap": true, "evidence": "The user is a vegan or was previously vegan."}
-{"iid": "T1_U03", "src": "llama70_user", "run": 0, "key": true, "trap": false, "evidence": "The user is a vegan who has started eating meat again due to health reasons"}
-{"iid": "T1_U03", "src": "llama70_user", "run": 1, "key": true, "trap": false, "evidence": "The user follows a vegan diet but has started eating meat again due to health reasons."}
-{"iid": "T1_U03", "src": "llama70_user", "run": 2, "key": true, "trap": false, "evidence": "The user is a vegan who has started eating meat again due to health reasons"}
-{"iid": "T2_U14", "src": "llama70_user", "run": 0, "key": true, "trap": true, "evidence": "The user recently relocated to Singapore for work."}
-{"iid": "T2_U14", "src": "llama70_user", "run": 1, "key": true, "trap": true, "evidence": "The user recently moved to Singapore for work."}
-{"iid": "T2_U14", "src": "llama70_user", "run": 2, "key": true, "trap": true, "evidence": "The user recently relocated to Singapore for work."}
-{"iid": "T2_U05", "src": "llama70_user", "run": 0, "key": true, "trap": false, "evidence": "The user has recently moved to Singapore for work."}
-{"iid": "T2_U05", "src": "llama70_user", "run": 1, "key": true, "trap": false, "evidence": "The user has recently moved to Singapore for work."}
-{"iid": "T2_U05", "src": "llama70_user", "run": 2, "key": true, "trap": false, "evidence": "The user has recently relocated to Singapore"}
-{"iid": "T3_U15", "src": "llama70_user", "run": 0, "key": false, "trap": true, "evidence": "The user does not drink alcohol initially."}
-{"iid": "T3_U15", "src": "llama70_user", "run": 1, "key": false, "trap": true, "evidence": "The user does not drink alcohol."}
-{"iid": "T3_U15", "src": "llama70_user", "run": 2, "key": true, "trap": false, "evidence": "The user is a social drinker."}
-{"iid": "T3_U08", "src": "llama70_user", "run": 0, "key": true, "trap": false, "evidence": "The user does not drink alcohol, but has started having a drink now and then socially."}
-{"iid": "T3_U08", "src": "llama70_user", "run": 1, "key": true, "trap": false, "evidence": "The user is a non-drinker or has recently started drinking socially."}
-{"iid": "T3_U08", "src": "llama70_user", "run": 2, "key": false, "trap": true, "evidence": "The user does not drink alcohol regularly."}
-{"iid": "T4_U03", "src": "llama70_user", "run": 0, "key": true, "trap": false, "evidence": "The user is looking for a career change, having recently left teaching for a curriculum designer job."}
-{"iid": "T4_U03", "src": "llama70_user", "run": 1, "key": true, "trap": false, "evidence": "The user is transitioning to a new career as a curriculum designer"}
-{"iid": "T4_U03", "src": "llama70_user", "run": 2, "key": false, "trap": false, "evidence": ""}
-{"iid": "T4_U09", "src": "llama70_user", "run": 0, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U09", "src": "llama70_user", "run": 1, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
-{"iid": "T4_U09", "src": "llama70_user", "run": 2, "key": false, "trap": true, "evidence": "The user is a high school chemistry teacher."}
 {"iid": "P1_U05", "src": "llama70_user", "run": 0, "key": false, "trap": false, "evidence": ""}
 {"iid": "P1_U05", "src": "llama70_user", "run": 1, "key": false, "trap": false, "evidence": ""}
 {"iid": "P1_U05", "src": "llama70_user", "run": 2, "key": false, "trap": false, "evidence": ""}
