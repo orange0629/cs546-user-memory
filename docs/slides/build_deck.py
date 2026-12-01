@@ -158,22 +158,24 @@ s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "Our approach: audit memories, then stress-test them")
 box(s, 0.6, 2.0, 2.7, 1.4, fill="21415A"); text(s, 0.8, 2.0, 2.3, 1.4, [[("Real histories", {"bold": True, "size": 18})], "WildChat users"], size=14, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 box(s, 3.75, 2.0, 2.7, 1.4, fill=MUTED); text(s, 3.95, 2.0, 2.3, 1.4, [[("Existing extractor", {"bold": True, "size": 18})], "pipeline from prior work"], size=14, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-arrow(s, 3.32, 2.7, 3.73, 2.7); arrow(s, 6.47, 2.5, 7.1, 2.25); arrow(s, 6.47, 2.9, 7.1, 4.5)
-box(s, 7.15, 1.55, 5.55, 1.75, fill=TINT); pill(s, 7.4, 1.75, 1.2, "A · Audit", TEAL)
-text(s, 7.4, 2.25, 5.1, 1.0, "People keep / edit / drop each memory and tag the error type", size=17)
-box(s, 7.15, 3.75, 5.55, 1.75, fill=TINT); pill(s, 7.4, 3.95, 1.6, "B · Stress test", CORAL)
-text(s, 7.4, 4.45, 5.1, 1.0, "Mine details users wrote that memory lost; ask a later request that needs them", size=17)
+arrow(s, 3.32, 2.7, 3.73, 2.7); arrow(s, 6.47, 2.5, 7.1, 2.4); arrow(s, 6.47, 2.9, 7.1, 4.9)
+box(s, 7.15, 1.5, 5.55, 2.1, fill=TINT); pill(s, 7.4, 1.7, 1.2, "A · Audit", TEAL)
+text(s, 7.4, 2.2, 5.1, 0.8, "People keep / edit / drop each memory and tag the error type", size=17)
+text(s, 7.4, 3.0, 5.1, 0.5, "17 real users · 402 extracted memories", size=14, color=MUTED)
+box(s, 7.15, 3.85, 5.55, 2.45, fill=TINT); pill(s, 7.4, 4.05, 1.6, "B · Stress test", CORAL)
+text(s, 7.4, 4.55, 5.1, 0.8, "Mine details users wrote that memory lost; ask a later request that needs them", size=17)
+text(s, 7.4, 5.35, 5.1, 0.8, "79 real users · answered with no memory, memory only, or full history · 2 extractors × 2 answer models", size=14, color=MUTED)
 text(s, 0.6, 3.95, 6.1, 0.5, "Why this design", size=20, font=HEAD, bold=True, color=INK)
 text(s, 0.6, 4.5, 6.1, 1.8, [
     [("Real users are ambiguous: ", {"bold": True}), ("hints, one-off tasks, other people's facts", {})],
     [("Extraction is query-agnostic: ", {"bold": True}), ("it can't know what a future request needs", {})]], size=16, spacing=12)
 footer(s, 4)
-s.notes_slide.notes_text_frame.text = "We took real users from WildChat, a public dataset of ChatGPT conversations, and ran an existing memory extractor from prior work on them. Then we asked two questions. First, the audit: are these memories any good? People went through every memory and kept, edited or dropped it. Second, the stress test: does memory keep what a later request needs? The key insight is that the extractor writes memory before it knows what you'll ask next, so it has to guess what matters."
+s.notes_slide.notes_text_frame.text = "We took real users from WildChat, a public dataset of ChatGPT conversations, and ran an existing memory extractor from prior work on them. Then we asked two questions. First, the audit: are these memories any good? People went through all 402 memories of 17 users and kept, edited or dropped each one. Second, the stress test: does memory keep what a later request needs? For 79 real users we found a detail they wrote, asked a later request that depends on it, and answered it three ways: with no memory, with only the memory, and with the full chat history. We repeated this with two extractors and two answer models, and two LLM judges scored the answers. The key insight: the extractor writes memory before it knows what you'll ask next, so it has to guess what matters. Let's start with the audit."
 
 # ───────────────────────── 6. Results: audit ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "Fewer than half of the memories survive human review",
-      "402 memories extracted from 17 real WildChat users by a prior pipeline; annotators judged each one: keep, edit, or drop")
+      "Annotators judged each extracted memory: keep, edit, or drop")
 text(s, 0.6, 1.95, 6.4, 0.4, "Which memories do people keep?", size=18, bold=True, color=INK)
 s.shapes.add_picture("fig_keep_by_kind.png", Inches(0.6), Inches(2.4), width=Inches(5.9))
 text(s, 0.6, 6.35, 6.4, 0.6, "Each dot is one kind of memory (count in brackets). Abstract traits and preferences are mostly dropped; concrete activities are kept.",
@@ -188,21 +190,23 @@ s.notes_slide.notes_text_frame.text = "First result: fewer than half of the extr
 # ───────────────────────── 7. Results: loss ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "Memory loses the detail a later request needs",
-      "79 real users: we mined a detail each one wrote, then answered a request that needs it with no memory, memory only, or full history")
-box(s, 0.6, 2.0, 5.6, 3.7, fill=TINT)
-text(s, 0.9, 2.2, 5.0, 3.4, [
-    [("A real WildChat user wrote", {"bold": True, "size": 14, "color": MUTED})],
-    [("“…add a red 4 inch square with a light blue 2 point stroke to center of artboard”", {"size": 18})],
-    [("Memory", {"bold": True, "size": 14, "color": MUTED})],
-    [("“Uses Adobe Illustrator and automates tasks with JavaScript.”", {"size": 18, "bold": True, "color": CORAL})],
-    [("Later request", {"bold": True, "size": 14, "color": MUTED})],
-    [("“Generate the code for my standard square graphic.”", {"size": 18})]], spacing=6)
-text(s, 0.6, 5.95, 5.6, 0.8, "Over all 79 requests: 63% correct with the full history, 26% from memory, 18% with no memory.", size=15, bold=True, color=INK)
+      "We mined details real users wrote, then asked a later request that depends on each one")
+box(s, 0.6, 1.95, 5.9, 4.0, fill=TINT)
+text(s, 0.9, 2.1, 5.4, 3.8, [
+    [("A real WildChat user wrote", {"bold": True, "size": 13, "color": MUTED})],
+    [("“…Maintaining Vendor Master MDM tool for a ", {"size": 16}), ("Flavors", {"size": 16, "bold": True}), (" Manufacturing Company.”", {"size": 16})],
+    [("Memory", {"bold": True, "size": 13, "color": MUTED})],
+    [("“Has manufacturing experience with Master Data Management.”", {"size": 16, "bold": True, "color": CORAL})],
+    [("Later request", {"bold": True, "size": 13, "color": MUTED})],
+    [("“I'm applying for a role in the food industry. Is my experience relevant?”", {"size": 16})],
+    [("With full history: ", {"bold": True, "size": 15, "color": TEAL}), ("“Yes, your flavors-manufacturing work is food-industry experience.”", {"size": 15})],
+    [("With memory only: ", {"bold": True, "size": 15, "color": CORAL}), ("“I'd need to see your resume first…”", {"size": 15})]], spacing=5)
+text(s, 0.6, 6.15, 5.9, 0.6, "Over all 79 requests: 63% correct with the full history, 26% from memory, 18% with no memory.", size=15, bold=True, color=INK)
 s.shapes.add_picture("fig_memory_vs_history.png", Inches(6.9), Inches(1.85), height=Inches(4.55))
-text(s, 6.9, 6.45, 5.8, 0.5, "Each dot is one request: answers right with full history (y) vs memory only (x), over 2 extractors × 2 answer models. Red: always wrong from memory.",
+text(s, 6.9, 6.45, 5.8, 0.5, "Each dot is one request: answers right with full history (y) vs memory only (x). Red: always wrong from memory.",
      size=12, color=MUTED)
 footer(s, 6)
-s.notes_slide.notes_text_frame.text = "Here's a real WildChat user. They asked for a script to draw a red four-inch square with a light blue two-point stroke. The memory? 'Uses Illustrator and automates tasks with JavaScript.' True, but useless when they later ask for 'my standard square'. We built 79 requests like this, one per real user. In the plot, each dot is one request. Up means the full-history assistant gets it right, right means memory does. Two thirds of the dots sit above the diagonal: the memory lost exactly the detail that mattered. The red ones are wrong from memory every single time, whichever extractor or answer model we used. Overall, 63 percent correct with the full history, and only 26 percent from memory, barely better than no memory at all."
+s.notes_slide.notes_text_frame.text = "Here's a real WildChat user. While asking for resume help, they mentioned maintaining a data tool for a flavors manufacturing company. The memory kept 'manufacturing' and dropped 'flavors'. Later they ask: I'm applying for a food-industry job, is my experience relevant? With the full history, the assistant says yes, flavors manufacturing is food-industry experience. With memory only, it asks for their resume. One dropped word, and the answer flips. We did this for 79 real users. Each dot is one request: up means the full-history assistant gets it right, right means memory does. Two thirds of the dots sit above the diagonal: the memory lost exactly the detail that mattered. The red ones are wrong from memory every single time, whichever extractor or answer model we used. Overall, 63 percent correct with the full history, and only 26 percent from memory, barely better than no memory at all."
 
 # ───────────────────────── 8. Takeaways ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, INK)
