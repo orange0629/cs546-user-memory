@@ -1,0 +1,8 @@
+sid,hist_min,hist_mean,mem_mean,mem_max,none_mean,family,gap,robust_hard
+X1,0.0,0.5,0.75,1.0,1.0,comp_update,-0.25,False
+X2,0.0,0.0,0.6000000000000001,0.8,0.625,comp_update,-0.6000000000000001,False
+X3,0.0,0.0,0.1,0.2,1.0,comp_update,-0.1,False
+X4,0.0,0.25,0.5,0.7,1.0,comp_update,-0.25,False
+X5,0.0,0.0,0.675,0.8,0.75,comp_update,-0.675,False
+X6,0.6666666666666666,0.8333333333333333,0.275,0.3,1.0,comp_update,0.5583333333333332,True
+X7,0.3333333333333333,0.5833333333333333,0.975,1.0,1.0,comp_update,-0.3916666666666667,False
