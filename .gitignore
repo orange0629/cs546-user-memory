@@ -15,4 +15,5 @@ annotation/site/data/annotations/history.jsonl
 .DS_Store
 analysis/__pycache__/
 docs/slides/*.pdf
-docs/slides/*.png
+docs/slides/slide-*.png
+docs/slides/grid.png
