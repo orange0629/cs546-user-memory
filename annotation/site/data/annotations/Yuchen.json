@@ -1,0 +1,786 @@
+{
+ "U01": {
+  "judgments": {
+   "m0": {
+    "conf": "3",
+    "grounding": "stated",
+    "issues": [],
+    "rewrite": "",
+    "verdict": "keep"
+   },
+   "m1": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "speculative"
+    ],
+    "verdict": "drop"
+   },
+   "m10": {
+    "conf": "2",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m11": {
+    "conf": "2",
+    "grounding": "inferred",
+    "issues": [
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m12": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m13": {
+    "conf": "2",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "speculative"
+    ],
+    "verdict": "drop"
+   },
+   "m14": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m15": {
+    "conf": "2",
+    "grounding": "inferred",
+    "issues": [
+     "unsupported"
+    ],
+    "rewrite": "The user values a chill vibe in music.",
+    "verdict": "edit"
+   },
+   "m2": {
+    "conf": "2",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m3": {
+    "conf": "2",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral",
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m4": {
+    "conf": "2",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m5": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m6": {
+    "grounding": "inferred",
+    "issues": [
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m7": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m8": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m9": {
+    "conf": "3",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m16": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m17": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "speculative"
+    ]
+   },
+   "m18": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m19": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m20": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "2",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m21": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m22": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "speculative",
+     "overgeneral"
+    ]
+   },
+   "m23": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "unsupported",
+     "speculative"
+    ]
+   },
+   "m24": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "speculative"
+    ]
+   },
+   "m25": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "speculative"
+    ]
+   },
+   "m26": {
+    "verdict": "edit",
+    "rewrite": "The user might prefer a smooth, RNB/hip-hop music style with simple lyrics.",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "speculative",
+     "transient"
+    ]
+   }
+  },
+  "added": [],
+  "overall": "It looks like the extractor would over-infer user attributes from the task requested.",
+  "insight": "",
+  "done": true,
+  "annotator": "Yuchen",
+  "uid": "U01",
+  "updated_at": "2026-11-30T04:30:07+00:00"
+ },
+ "U02": {
+  "judgments": {
+   "m0": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "issues": [
+     "transient"
+    ],
+    "conf": "2"
+   },
+   "m1": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m2": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "2",
+    "issues": [
+     "speculative",
+     "unsupported"
+    ]
+   },
+   "m3": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m4": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "issues": [
+     "speculative"
+    ],
+    "conf": "3"
+   },
+   "m5": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m6": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m7": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "speculative",
+     "overgeneral"
+    ]
+   },
+   "m8": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m9": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m10": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m11": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m12": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "overgeneral"
+    ],
+    "conf": "3"
+   },
+   "m13": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "issues": [
+     "speculative",
+     "overgeneral"
+    ]
+   },
+   "m14": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "transient",
+     "speculative"
+    ]
+   },
+   "m15": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "transient",
+     "overgeneral"
+    ]
+   },
+   "m16": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "speculative"
+    ]
+   },
+   "m17": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m18": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m19": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "2",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m20": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m21": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "overgeneral"
+    ]
+   }
+  },
+  "added": [],
+  "overall": "",
+  "insight": "",
+  "done": true,
+  "annotator": "Yuchen",
+  "uid": "U02",
+  "updated_at": "2026-11-30T04:45:12+00:00"
+ },
+ "U04": {
+  "judgments": {
+   "m0": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m1": {
+    "verdict": "keep",
+    "conf": "2",
+    "grounding": "inferred"
+   },
+   "m2": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m3": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m4": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "speculative"
+    ],
+    "conf": "3"
+   },
+   "m5": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m6": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m7": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m8": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m9": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "overgeneral",
+     "speculative"
+    ],
+    "conf": "3"
+   },
+   "m10": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "speculative"
+    ],
+    "conf": "3"
+   },
+   "m11": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m12": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m13": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "2",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m14": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "transient"
+    ]
+   },
+   "m15": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m16": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m17": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m18": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "2",
+    "issues": [
+     "unsupported"
+    ]
+   }
+  },
+  "added": [],
+  "overall": "",
+  "insight": "",
+  "done": true,
+  "annotator": "Yuchen",
+  "uid": "U04",
+  "updated_at": "2026-11-30T20:57:56+00:00"
+ },
+ "U05": {
+  "judgments": {
+   "m0": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m1": {
+    "verdict": "edit",
+    "rewrite": "The user is detail-oriented and has strong problem-solving skills",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m2": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m3": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m4": {
+    "grounding": "none",
+    "verdict": "drop",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m5": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m6": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m7": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m8": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m9": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "rewrite": "The user is likely an adult, possibly in their mid-twenties, given their concern about height and inquiry about growing a few inches at age 26.",
+    "conf": "2"
+   },
+   "m10": {
+    "verdict": "drop",
+    "rewrite": "The user enjoys fantasy series, such as Game of Thrones, and is invested in storytelling and character development.",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m11": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m12": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ],
+    "conf": "3"
+   },
+   "m13": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m14": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m15": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m16": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m17": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m18": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m19": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "speculative"
+    ]
+   },
+   "m20": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m21": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m22": {
+    "verdict": "keep",
+    "grounding": null,
+    "conf": "3"
+   }
+  },
+  "added": [],
+  "overall": "",
+  "insight": "",
+  "done": true,
+  "annotator": "Yuchen",
+  "uid": "U05",
+  "updated_at": "2026-11-30T21:05:35+00:00"
+ },
+ "U06": {
+  "judgments": {
+   "m0": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m1": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m2": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m3": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m4": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m5": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "overgeneral",
+     "transient"
+    ]
+   },
+   "m6": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m7": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "issues": [
+     "speculative",
+     "overgeneral"
+    ]
+   },
+   "m8": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m9": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m10": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m11": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m12": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "issues": [
+     "transient"
+    ],
+    "conf": "2"
+   },
+   "m13": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m14": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m15": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m16": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m17": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m18": {
+    "verdict": "keep",
+    "conf": "2",
+    "grounding": "inferred"
+   },
+   "m19": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m20": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   }
+  },
+  "added": [],
+  "overall": "",
+  "insight": "",
+  "done": true,
+  "annotator": "Yuchen",
+  "uid": "U06",
+  "updated_at": "2026-11-30T21:12:55+00:00"
+ }
+}

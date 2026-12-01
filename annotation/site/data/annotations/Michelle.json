@@ -1,0 +1,25 @@
+{
+ "U01": {
+  "judgments": {
+   "m0": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3",
+    "note": "30 countries is enough to strongly infer that she enjoys traveling."
+   },
+   "m1": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2",
+    "note": "No strong evidence that the user personally enjoys this type of music, as they could just be writing a song in a style that someone else enjoys."
+   }
+  },
+  "added": [],
+  "overall": "",
+  "insight": "",
+  "done": false,
+  "annotator": "Michelle",
+  "uid": "U01",
+  "updated_at": "2026-12-01T02:36:12+00:00"
+ }
+}

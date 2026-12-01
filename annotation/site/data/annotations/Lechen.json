@@ -1,0 +1,35 @@
+{
+ "U01": {
+  "judgments": {
+   "m0": {
+    "conf": "1",
+    "grounding": "inferred"
+   }
+  },
+  "added": [],
+  "overall": "",
+  "insight": "",
+  "done": false,
+  "annotator": "Lechen",
+  "uid": "U01",
+  "updated_at": "2026-11-13T10:47:02+00:00"
+ },
+ "U08": {
+  "judgments": {
+   "m0": {
+    "verdict": "keep",
+    "rewrite": "The user has a wood floor in their home that requires maintenance."
+   },
+   "m2": {
+    "evidence": []
+   }
+  },
+  "added": [],
+  "overall": "",
+  "insight": "",
+  "done": false,
+  "annotator": "Lechen",
+  "uid": "U08",
+  "updated_at": "2026-11-13T07:23:35+00:00"
+ }
+}

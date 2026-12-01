@@ -1,0 +1,1085 @@
+{
+ "U01": {
+  "judgments": {
+   "m0": {
+    "conf": "3",
+    "grounding": "inferred",
+    "rewrite": "The user's girlfriend is passionate about traveling.",
+    "verdict": "keep"
+   },
+   "m1": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m10": {
+    "conf": "1",
+    "grounding": "none",
+    "issues": [
+     "overgeneral",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m11": {
+    "conf": "1",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m12": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m13": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "overgeneral",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m14": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "missing_qual",
+     "transient",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m15": {
+    "conf": "1",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m16": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "not_user",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m17": {
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m18": {
+    "conf": "1",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m19": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m2": {
+    "conf": "2",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral",
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m20": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "overgeneral",
+     "unsupported",
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m21": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m22": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m23": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m24": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m25": {
+    "conf": "3",
+    "grounding": "none",
+    "verdict": "drop"
+   },
+   "m26": {
+    "conf": "1",
+    "grounding": "stated",
+    "issues": [
+     "transient",
+     "missing_qual"
+    ],
+    "verdict": "drop"
+   },
+   "m3": {
+    "grounding": "stated",
+    "issues": [
+     "overgeneral",
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m4": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m5": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m6": {
+    "conf": "1",
+    "grounding": "inferred",
+    "issues": [
+     "transient",
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m7": {
+    "conf": "2",
+    "grounding": "stated",
+    "issues": [],
+    "verdict": "keep"
+   },
+   "m8": {
+    "conf": "1",
+    "grounding": "none",
+    "issues": [
+     "speculative",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m9": {
+    "grounding": "none",
+    "issues": [
+     "overgeneral",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   }
+  },
+  "added": [],
+  "overall": "I think the coverage is good, but the memories are a bit too over-generalized and picking up many minor details that seems to not be very important. ",
+  "insight": "I feel like a lot of these judgments are very subjective. For example, the user might agree that they like a certain music vibe, though in the interaction to me, it seems that it’s a task-only/one-off thing. I think potentially I need to see more interactions or some survey results from the users to determine good memory. But for me now, the good memory should pick up important and recurring facts. \n",
+  "done": true,
+  "annotator": "Yijun",
+  "uid": "U01",
+  "updated_at": "2026-11-30T05:03:10+00:00"
+ },
+ "U02": {
+  "judgments": {
+   "m0": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m1": {
+    "conf": "3",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m10": {
+    "conf": "2",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral",
+     "not_useful"
+    ],
+    "verdict": "drop"
+   },
+   "m11": {
+    "conf": "2",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m12": {
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "speculative",
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m13": {
+    "verdict": "drop"
+   },
+   "m14": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m15": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "speculative"
+    ],
+    "verdict": "drop"
+   },
+   "m16": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m17": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "speculative",
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m18": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m19": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "speculative",
+     "overgeneral",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m2": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "speculative"
+    ],
+    "verdict": "drop"
+   },
+   "m20": {
+    "conf": "2",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m21": {
+    "conf": "2",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m3": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m4": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "unsupported",
+     "transient",
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m5": {
+    "conf": "3",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m6": {
+    "conf": "2",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m7": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "overgeneral",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m8": {
+    "conf": "2",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m9": {
+    "conf": "2",
+    "grounding": "inferred",
+    "verdict": "keep"
+   }
+  },
+  "added": [],
+  "overall": "I think the extraction may be a bit unbalanced, tried to extract a few more memory just from a single topic of the car purchase. ",
+  "insight": "I think a good memory should tell about the user rather than over-inferred ",
+  "done": true,
+  "annotator": "Yijun",
+  "uid": "U02",
+  "updated_at": "2026-11-30T15:47:13+00:00"
+ },
+ "U10": {
+  "judgments": {
+   "m0": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported",
+     "transient",
+     "overgeneral"
+    ]
+   },
+   "m1": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "overgeneral",
+     "transient"
+    ]
+   },
+   "m2": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m3": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m4": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m5": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "speculative",
+     "transient",
+     "missing_qual"
+    ]
+   },
+   "m6": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m7": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "unsupported",
+     "transient"
+    ]
+   },
+   "m8": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m41": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m40": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "transient",
+     "unsupported"
+    ]
+   },
+   "m39": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported",
+     "overgeneral",
+     "speculative"
+    ],
+    "note": "the later evidence 42 is a better version "
+   },
+   "m38": {
+    "note": "",
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "overgeneral",
+     "speculative"
+    ]
+   },
+   "m37": {
+    "verdict": "drop",
+    "grounding": "stated",
+    "conf": "1",
+    "issues": [
+     "vague"
+    ],
+    "note": "not sure what is QC"
+   },
+   "m36": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m35": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "speculative",
+     "transient",
+     "missing_qual"
+    ]
+   },
+   "m9": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "transient",
+     "unsupported"
+    ]
+   },
+   "m10": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "not_useful"
+    ]
+   },
+   "m11": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m12": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "speculative",
+     "not_user"
+    ]
+   },
+   "m13": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "speculative",
+     "overgeneral"
+    ]
+   },
+   "m14": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m15": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "2",
+    "issues": [
+     "not_user"
+    ]
+   },
+   "m16": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "issues": [
+     "not_useful"
+    ],
+    "conf": "2"
+   },
+   "m34": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m33": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m32": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m17": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ],
+    "conf": "3"
+   },
+   "m18": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "transient",
+     "overgeneral"
+    ]
+   },
+   "m19": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m20": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "3",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m21": {
+    "verdict": "drop",
+    "grounding": "stated",
+    "conf": "3",
+    "issues": [
+     "unsupported",
+     "missing_qual"
+    ]
+   },
+   "m22": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m31": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m30": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m29": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m28": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m23": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m24": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "transient"
+    ]
+   },
+   "m25": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "transient"
+    ]
+   },
+   "m27": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ],
+    "conf": "3"
+   },
+   "m26": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   }
+  },
+  "added": [],
+  "overall": "the user is writing a lot of ads with different targeted audience, but the model wrongly interpreted that those are not ads, but rather like user requests ",
+  "insight": "for example, a bad memory: user is fixing an ad saying their audience might not have experience with renovation, not themselves -- users are doing the renovation business",
+  "done": true,
+  "annotator": "Yijun",
+  "uid": "U10",
+  "updated_at": "2026-11-30T18:05:12+00:00"
+ },
+ "U11": {
+  "judgments": {
+   "m0": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral"
+    ],
+    "note": "Not entirely sure as they later becomes \" I am teaching the content of Clarify purpose of drawings\"",
+    "verdict": "drop"
+   },
+   "m1": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m10": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral"
+    ],
+    "rewrite": "The user is a trainer who needs to customize performance criteria.",
+    "verdict": "drop"
+   },
+   "m11": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral",
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m12": {
+    "conf": "2",
+    "grounding": "inferred",
+    "verdict": "keep"
+   },
+   "m13": {
+    "conf": "2",
+    "grounding": "inferred",
+    "issues": [
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m14": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "vague",
+     "not_useful"
+    ],
+    "verdict": "drop"
+   },
+   "m15": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m16": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "transient",
+     "not_user"
+    ],
+    "verdict": "drop"
+   },
+   "m17": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m18": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m19": {
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral"
+    ],
+    "note": "no evidence of familiarity ",
+    "rewrite": "The user knows about RTO standards and guidelines.",
+    "verdict": "edit"
+   },
+   "m2": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m20": {
+    "conf": "3",
+    "grounding": "stated",
+    "verdict": "keep"
+   },
+   "m21": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "transient",
+     "not_user"
+    ],
+    "verdict": "drop"
+   },
+   "m3": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "transient",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m4": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "overgeneral",
+     "transient",
+     "missing_qual",
+     "unsupported"
+    ],
+    "verdict": "drop"
+   },
+   "m5": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m6": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "overgeneral",
+     "missing_qual",
+     "transient"
+    ],
+    "verdict": "drop"
+   },
+   "m7": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "overgeneral",
+     "unsupported",
+     "transient",
+     "missing_qual"
+    ],
+    "verdict": "drop"
+   },
+   "m8": {
+    "conf": "3",
+    "grounding": "inferred",
+    "issues": [
+     "overgeneral"
+    ],
+    "verdict": "drop"
+   },
+   "m9": {
+    "conf": "3",
+    "grounding": "none",
+    "issues": [
+     "unsupported",
+     "overgeneral",
+     "transient"
+    ],
+    "verdict": "drop"
+   }
+  },
+  "added": [],
+  "overall": "The memory extracts many task-specific details like the data and technology, also not sure why there are some memory about computer use fluency. Focused too much on the details of the tasks not the user. ",
+  "insight": "bad memories are too overgeneralized or focused narrowly on the task. the user seems to be describing the task about data secure, not really about how much they care about that. user's background & preferences seem to be better stuff. ",
+  "done": true,
+  "annotator": "Yijun",
+  "uid": "U11",
+  "updated_at": "2026-11-30T15:47:22+00:00"
+ },
+ "U13": {
+  "judgments": {
+   "m0": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m1": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "3"
+   },
+   "m2": {
+    "verdict": "drop",
+    "grounding": "none",
+    "issues": [
+     "unsupported"
+    ]
+   },
+   "m3": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "transient",
+     "unsupported"
+    ]
+   },
+   "m4": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "unsupported",
+     "transient"
+    ]
+   },
+   "m5": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "overgeneral"
+    ]
+   },
+   "m6": {
+    "verdict": "drop",
+    "issues": [
+     "overgeneral"
+    ],
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m7": {
+    "verdict": "drop",
+    "grounding": "stated",
+    "conf": "2",
+    "issues": [
+     "overgeneral",
+     "not_useful"
+    ]
+   },
+   "m8": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m23": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "unsupported",
+     "speculative"
+    ]
+   },
+   "m22": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m21": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "transient"
+    ]
+   },
+   "m20": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "transient"
+    ]
+   },
+   "m19": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "unsupported",
+     "transient"
+    ]
+   },
+   "m10": {
+    "verdict": "drop",
+    "grounding": "none",
+    "conf": "3",
+    "issues": [
+     "unsupported",
+     "overgeneral"
+    ]
+   },
+   "m11": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m12": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m13": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "3"
+   },
+   "m14": {
+    "verdict": "keep",
+    "grounding": "inferred",
+    "conf": "2"
+   },
+   "m9": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "transient"
+    ]
+   },
+   "m15": {
+    "verdict": "drop",
+    "grounding": "stated",
+    "conf": "2",
+    "issues": [
+     "transient"
+    ]
+   },
+   "m16": {
+    "verdict": "keep",
+    "grounding": "stated",
+    "conf": "2"
+   },
+   "m17": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "transient"
+    ]
+   },
+   "m18": {
+    "verdict": "drop",
+    "grounding": "inferred",
+    "conf": "2",
+    "issues": [
+     "transient"
+    ]
+   }
+  },
+  "added": [],
+  "overall": "overall the memories are okay, as they are all sort of in the range of the same topic. ",
+  "insight": "when the model picks too much on details, it's likely to be speculative leaps; however, when it use too small details for a memory, it's likely to be overgenalized. ",
+  "done": true,
+  "annotator": "Yijun",
+  "uid": "U13",
+  "updated_at": "2026-11-30T18:14:16+00:00"
+ }
+}
