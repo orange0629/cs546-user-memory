@@ -213,7 +213,7 @@ text(s, 7.4, 6.35, 5.3, 0.6, "Agreement between two raters on the same memories 
 footer(s, 6)
 s.notes_slide.notes_text_frame.text = ("Annotators judged every extracted memory. Left: each dot is a kind of memory. Only 43 percent survive overall; "
     "abstract traits and preferences are mostly dropped, concrete activities are kept. "
-    "Right: agreement between raters. Two people agree at 0.63, splitting mainly on whether one task reveals a lasting trait. "
+    "Right: agreement between raters. People agree with each other at 0.63, splitting mainly on whether one task reveals a lasting trait. "
     "LLM judges given the same guideline agree with people far less, and agree more with each other: they share a notion of a good memory that people don't.")
 
 # ───────────────────────── 7. Results: loss ─────────────────────────
@@ -230,7 +230,7 @@ text(s, 0.9, 2.2, 5.0, 3.4, [
     [("“Generate the code for my standard square graphic.”", {"size": 18})]], spacing=6)
 text(s, 0.6, 5.95, 5.6, 0.8, "Over all 79 requests: 63% correct with the full history, 26% from memory, 18% with no memory.", size=15, bold=True, color=INK)
 s.shapes.add_picture("fig_memory_vs_history.png", Inches(6.9), Inches(1.85), height=Inches(4.55))
-text(s, 6.9, 6.45, 5.8, 0.5, "Each dot is one request from a different user: how often answers were right with the full history (y) vs memory only (x).",
+text(s, 6.9, 6.45, 5.8, 0.5, "Each dot is one request: share of answers right with full history (y) vs memory only (x). Red: wrong from memory with every extractor and answer model.",
      size=12, color=MUTED)
 footer(s, 7)
 s.notes_slide.notes_text_frame.text = ("Left: a real WildChat user. The memory keeps that they script Illustrator, but loses the color, size and stroke the later request depends on. "

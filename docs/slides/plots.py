@@ -27,7 +27,7 @@ ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0)); ax.set_yl
 plt.tight_layout(); plt.savefig("fig_keep_by_kind.png", transparent=False, facecolor="white"); plt.close()
 
 # 2. agreement dot plot
-pairs = [("Person – person", [0.63], TEAL), ("Gemma – person", [0.35, 0.39], MUTED), ("Qwen – person", [0.22, 0.28], MUTED), ("Gemma – Qwen", [0.45], AMBER)]
+pairs = [("Person – person", [0.63], TEAL), ("Gemma – person", [0.37], MUTED), ("Qwen – person", [0.25], MUTED), ("Gemma – Qwen", [0.45], AMBER)]
 fig, ax = plt.subplots(figsize=(5.6, 4.3), dpi=200)
 for i, (lab, vals, c) in enumerate(pairs[::-1]):
     ax.hlines(i, min(vals), max(vals), color=c, lw=3, alpha=0.5)
@@ -46,7 +46,7 @@ ax.fill_between([0, 1], [0, 1], [1, 1], color=CORAL, alpha=0.07)
 ax.plot([0, 1], [0, 1], color="#B8C4CB", lw=1.5, ls="--")
 hard = P["robust_hard"].astype(bool)
 ax.scatter(jx[~hard], jy[~hard], s=55, color=MUTED, alpha=0.55, edgecolor="white", lw=0.8, label="other requests")
-ax.scatter(jx[hard], jy[hard], s=75, color=CORAL, edgecolor="white", lw=0.8, label="fails from memory in every setting")
+ax.scatter(jx[hard], jy[hard], s=75, color=CORAL, edgecolor="white", lw=0.8, label="memory answer always wrong")
 above = (P["hist_mean"] > P["mem"]).mean(); below = (P["hist_mean"] < P["mem"]).mean()
 ax.text(0.03, 0.93, f"memory loses the detail\n{above:.0%} of requests", color=CORAL, fontsize=14, va="top", fontweight="bold")
 ax.text(0.97, 0.06, f"memory helps\n{below:.0%}", color=MUTED, fontsize=13, ha="right")
