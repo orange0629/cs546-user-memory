@@ -188,28 +188,7 @@ s.shapes.add_picture("fig_agreement.png", Inches(7.4), Inches(2.4), width=Inches
 text(s, 7.4, 6.35, 5.3, 0.6, "Agreement between two raters on the same memories (1 = perfect, 0 = chance). Models agree with each other more than with humans.",
      size=13, color=MUTED)
 footer(s, 5)
-s.notes_slide.notes_text_frame.text = "Here's what we did for the audit. We took 17 real WildChat users, each with several conversations, and ran the extractor from prior work on them. It produced 402 memories, about 24 per user. Then our five annotators read each user's full chat history next to the memories, and labeled every memory keep, edit or drop, with a reason, like 'not supported', 'too general', 'only about one task', or 'about someone else'. Every annotator also did the same two shared users, so we can measure how much people agree. On the left, we grouped the memories by kind. Each dot is one kind, its position is the share that annotators kept, and its size is how many memories there were. Overall only 43 percent survive. Concrete activities, like 'is working on a multi-threaded program', mostly survive; abstract traits, like 'values precision', are mostly dropped. On the right is agreement, measured with Krippendorff's alpha: 1 means perfect agreement, 0 means chance. Our annotators agree at 0.63. Then we gave two LLMs, Gemma and Qwen, the exact same guideline and the same view, and compared their labels with ours. They reach only 0.37 and 0.25. Interestingly, the two models agree with each other more than with us. So LLM judges can't replace human review here."
-
-# ───────────────────────── 6b. Qualitative ─────────────────────────
-s = prs.slides.add_slide(BLANK); bg(s, WHITE)
-title(s, "What the dropped memories look like", "Real memories from the extractor that our annotators dropped, with the reason")
-cards = [("The ad's audience, not the user", "Runs “QC Handyman” and asks for help writing ads to property owners",
-          "“The user may not have extensive experience with property renovation.”", "the user is the renovation business"),
-         ("Someone else's preference", "Asks for Christmas gift ideas for his girlfriend, who loves to travel",
-          "“The user values experiences over material gifts.”", "that describes the girlfriend"),
-         ("A speculative leap", "Asks once: “What does research suggest about taking GABA supplements?”",
-          "“The user may be experiencing stress or anxiety.”", "one question says nothing about their health"),
-         ("One question becomes an identity", "Asks how many songs the YouTube audio library has",
-          "“The user is likely a content creator on YouTube.”", "one lookup is not a career")]
-for k, (tag, did, mem, why) in enumerate(cards):
-    x = 0.6 + (k % 2) * 6.15; y = 1.95 + (k // 2) * 2.45
-    box(s, x, y, 5.95, 2.25, fill=TINT)
-    pill(s, x + 0.25, y + 0.2, 3.3, tag, CORAL)
-    text(s, x + 0.25, y + 0.7, 5.45, 1.5, [[("User: ", {"bold": True, "color": MUTED}), (did, {})],
-         [("Memory: ", {"bold": True, "color": MUTED}), (mem, {"bold": True, "color": CORAL})],
-         [("Why dropped: ", {"bold": True, "color": MUTED}), (why, {"italic": True})]], size=15, spacing=6)
-footer(s, 6)
-s.notes_slide.notes_text_frame.text = "What do these bad memories actually look like? Here are four real ones our annotators dropped. Top left: a user who runs a handyman business asks for help writing ads to property owners. The memory decides the user has little renovation experience. That was the ad's audience, not the user. Top right: someone asks for gift ideas for his girlfriend, who loves to travel. The memory says the user values experiences over things. That's her, not him. Bottom left: one question about a supplement becomes 'the user may be experiencing anxiety'. Bottom right: one question about YouTube's music library becomes 'the user is a YouTube creator'. In every case the extractor took something true in one context and stored it as a general fact about the person. So far that's about quality. The second question is: even when a memory is fine, does it keep what you will need later?"
+s.notes_slide.notes_text_frame.text = "Here's what we did for the audit. We took 17 real WildChat users, each with several conversations, and ran the extractor from prior work on them. It produced 402 memories, about 24 per user. Then our five annotators read each user's full chat history next to the memories, and labeled every memory keep, edit or drop, with a reason, like 'not supported', 'too general', 'only about one task', or 'about someone else'. Every annotator also did the same two shared users, so we can measure how much people agree. On the left, we grouped the memories by kind. Each dot is one kind, its position is the share that annotators kept, and its size is how many memories there were. Overall only 43 percent survive. Concrete activities, like 'is working on a multi-threaded program', mostly survive; abstract traits, like 'values precision', are mostly dropped. On the right is agreement, measured with Krippendorff's alpha: 1 means perfect agreement, 0 means chance. Our annotators agree at 0.63. Then we gave two LLMs, Gemma and Qwen, the exact same guideline and the same view, and compared their labels with ours. They reach only 0.37 and 0.25. Interestingly, the two models agree with each other more than with us. So LLM judges can't replace human review here. That's the quality side. Now, even when a memory is fine, does it keep what you'll need later?"
 
 # ───────────────────────── 7. Results: loss ─────────────────────────
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
@@ -229,7 +208,7 @@ text(s, 0.6, 6.15, 5.9, 0.6, "The condition (only for the child's story) is lost
 s.shapes.add_picture("fig_memory_vs_history.png", Inches(6.9), Inches(1.85), height=Inches(4.55))
 text(s, 6.9, 6.45, 5.8, 0.5, "Each dot is one request: answers right with full history (y) vs memory only (x). Red: always wrong from memory.",
      size=12, color=MUTED)
-footer(s, 7)
+footer(s, 6)
 s.notes_slide.notes_text_frame.text = "Here's what losing a condition looks like. A parent asks for a bedtime story for their six-year-old: keep it simple, nothing scary. The memory stores 'parent of a six-year-old, values gentle, age-appropriate content.' True, but it lost the condition: that preference was for the child's story. Later the parent asks for two novels for their own vacation. With the full history, the assistant recommends normal adult page-turners. From memory, it picks something heartwarming, 'to resonate with your role as a parent'. To measure this at scale, here is what we did. We took 80 other real WildChat users and ran the same extractor on each whole history, the way a deployed assistant would. Then a strong model read the history next to the memory, found something the user wrote that the memory dropped or blurred, and wrote a later request whose right answer depends on it. We checked that each quote really appears in the chat. We answered every request three ways: no memory, memory only, and the full history, and two LLM judges marked each answer right or wrong against a rubric. To make sure this isn't one unlucky run, we tested on memory versions the mining step never saw, from two extractors, with two answer models. In the plot, each dot is one request: up means the full-history assistant got it right, right means the memory assistant did. Two thirds of the dots sit above the diagonal. The red ones are wrong from memory every single time, whichever extractor or answer model we used. Overall, 63 percent correct with the full history, and only 26 percent from memory, barely better than no memory at all."
 
 # ───────────────────────── 8. Takeaways ─────────────────────────
@@ -245,7 +224,7 @@ for i, (h, d) in enumerate(items):
     tf = c.text_frame; p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = str(i + 1); r.font.size = Pt(20); r.font.bold = True; r.font.color.rgb = rgb(INK); r.font.name = HEAD
     text(s, 1.55, y - 0.08, 11.1, 0.5, h, size=22, font=HEAD, bold=True, color=WHITE)
     text(s, 1.55, y + 0.42, 11.1, 0.4, d, size=16, color="C9D6DE")
-footer(s, 8, dark=True)
+footer(s, 7, dark=True)
 s.notes_slide.notes_text_frame.text = "So, four things to take away. Most extracted memories don't hold up when people look at them. The hard part isn't the facts, it's scope: how far one conversation generalizes. LLM judges can't stand in for people here. And memory forgets exactly what you'll need later, because it's written before the question exists. So next time your assistant 'remembers' something about you, it might be the wrong thing, or the right thing with the important part missing. Thank you!"
 
 out = "/home/lechenz3/nlp-proj/docs/CS546_Group24_presentation.pptx"
