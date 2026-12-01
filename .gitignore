@@ -1,0 +1,15 @@
+# local copies / environments
+nlp-proj-backup-server/
+envs/
+__pycache__/
+*.pyc
+.venv/
+
+# site runtime files
+annotation/site/.secret
+annotation/site/data/annotations/*.tmp
+annotation/site/data/annotations/.*.lock
+annotation/site/data/annotations/history.jsonl
+*.log
+*.pid
+.DS_Store
