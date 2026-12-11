@@ -18,9 +18,3 @@ ENV_DIR=$PWD/env RUN_DIR=/tmp/annot ./run.sh           # gunicorn daemon on :554
 the app serialises writes with an in-process lock.
 
 Env vars: `ANNOT_DIR` (where annotations go, default `data/annotations`), `ANNOT_SECRET`.
-
-## Current deployment
-
-Cloud VM, systemd service `annot-site`: `sudo systemctl restart|stop annot-site`,
-logs with `journalctl -u annot-site -f`. Annotations are written to `data/annotations/` on that VM;
-copy them back here and merge with `../scripts/merge_annotations.py` before committing.

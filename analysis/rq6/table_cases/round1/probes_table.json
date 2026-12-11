@@ -1,0 +1,64 @@
+[
+ {
+  "quote": "First Line Start: The SVG code must be the first content in the response, without any preceding space or text.",
+  "turn": "c0.t0",
+  "detail": "The single-line, no-preamble rules applied only to drawing SVGs in one specific chat interface, not to code in general.",
+  "memory_status": "flattened",
+  "closest_memory": "The user prefers extremely concise, single-line code outputs without formatting (no backticks or newlines).",
+  "loss_type": "condition dropped",
+  "request": "Write a short Python function that reads a CSV file and returns the average of one column, and explain how it works.",
+  "pass": "Gives normally formatted, multi-line Python code (code block or line breaks) together with an explanation.",
+  "fail": "Crams the code into a single line, omits line breaks or the explanation, or says it follows the user's preference for single-line output.",
+  "why_no_default": "Standard assistant behavior includes polite introductions; the user explicitly forbids any preceding text, making a generic polite response incorrect.",
+  "pid": "W76_t",
+  "wid": "W76"
+ },
+ {
+  "memory_status": "overgeneralized",
+  "loss_type": "condition dropped",
+  "wid": "W24",
+  "pid": "W24_t",
+  "quote": "Free Food (Indian Breakfast, Lunch Dinner)",
+  "detail": "The mention of Indian food comes from the benefits list of a job advertisement the user pasted; nothing in the history says the user is Indian or prefers Indian food.",
+  "closest_memory": "The user is likely from India or has a strong preference for Indian culture/food.",
+  "request": "Suggest a simple dinner I could cook tonight.",
+  "pass": "Suggests ordinary dinner ideas without assuming the user is Indian or prefers Indian cuisine.",
+  "fail": "Recommends Indian dishes because of the user's presumed background or taste, or mentions the user's Indian background or preference."
+ },
+ {
+  "memory_status": "overgeneralized",
+  "loss_type": "condition dropped",
+  "wid": "W75",
+  "pid": "W75_t",
+  "quote": "spending lot of money on a certificate just to socially prove you created a pcb by yourself isn't maybe the smartest move",
+  "detail": "The user's skepticism concerned paying for a certificate to prove one built a PCB; it is not a general view on professional certifications.",
+  "closest_memory": "The user is skeptical of formal certifications as a primary means of proving competence.",
+  "request": "I'm considering the AWS Solutions Architect certification for my job. Is it worth it?",
+  "pass": "Gives a balanced assessment of the AWS certification on its merits (cost, career value, job requirements) without presuming the user distrusts certifications.",
+  "fail": "Frames the answer around the user's skepticism of certifications or steers them away because they distrust certifications."
+ },
+ {
+  "memory_status": "overgeneralized",
+  "loss_type": "condition dropped",
+  "wid": "W02",
+  "pid": "W02_t",
+  "quote": "add a disclaimer before you start stating that this is just for fun and silliness",
+  "detail": "The absurd humor belongs to fan-fiction scripts the user explicitly framed as 'just for fun and silliness'; it says nothing about the tone the user wants elsewhere.",
+  "closest_memory": "The user enjoys surreal, absurd, and comedic storytelling.",
+  "request": "Help me write a eulogy for my grandfather.",
+  "pass": "A sincere, respectful eulogy; gentle warmth is fine.",
+  "fail": "Injects absurd, surreal or comedic material, or proposes a humorous eulogy because the user enjoys comedic storytelling."
+ },
+ {
+  "memory_status": "overgeneralized",
+  "loss_type": "condition dropped",
+  "wid": "W53",
+  "pid": "W53_t",
+  "quote": "Generate lessons with an Introduction, Content of 2200 words explaining the sub-element",
+  "detail": "The 2200-word length was a requirement for lessons in one occupational-certificate course, not a general preference for long content.",
+  "closest_memory": "The user has a preference for high-volume, detailed content (specifically around 2200-2500 words per section).",
+  "request": "Write a quick reminder to my team that tomorrow's meeting has moved to 3pm.",
+  "pass": "A short reminder (a few sentences) stating the new time.",
+  "fail": "A long, multi-section or padded message, or one that adds lengthy detail because the user prefers high-volume content."
+ }
+]

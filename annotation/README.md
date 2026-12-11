@@ -1,6 +1,6 @@
 # Annotation pilot v0: what makes a good memory?
 
-Goal: a first working definition of a good user memory, tested by each teammate on 5 histories.
+Goal: a working definition of a good user memory, applied by annotators to real WildChat histories.
 The definition and rubric are on the site's Guidelines page (`site/templates/guide.html`).
 
 ## Data (`site/data/items.json`)
@@ -23,16 +23,6 @@ The definition and rubric are on the site's Guidelines page (`site/templates/gui
 U01 and U02 are shared: all five annotate them, for calibration and agreement. U03–U17 have one annotator
 each, three per person, balanced by length.
 
-## Progress (as of 2026-11-30)
-
-| Annotator | Histories (judged / memories) |
-|---|---|
-| Agam | U01 0/27 · U02 0/22 · U07 0/17 · U15 0/29 · U16 0/18 |
-| Lechen | U01 0/27 · U02 0/22 · U17 0/17 · U03 0/24 · U08 1/19 |
-| Michelle | U01 2/27 · U02 0/22 · U12 0/20 · U14 0/33 · U09 0/25 |
-| Yijun | U01 done · U02 done · U10 done · U11 done · U13 done |
-| Yuchen | U01 done · U02 done · U04 done · U05 done · U06 done |
-
 ## Annotation format (`site/data/annotations/<Annotator>.json`)
 
 ```jsonc
@@ -49,13 +39,3 @@ each, three per person, balanced by length.
 
 Memory ids (`m0`, `m1`, …) refer to `users[].memories[].id` in `items.json`. A few early records also
 carry an `evidence` list of `{c, m}` turn pointers, from a feature that was later removed.
-
-## History of the deployment
-
-- 2026-11-13: site started on the lab server (lilab-srv-01:5546).
-- 2026-11-29: the lab server's `/home` NFS mount started refusing new files. Saves for an annotator without
-  an existing file failed with `OSError: [Errno 93]` (browsers showed "Unexpected token '<' … not valid
-  JSON"). Those failed saves were never written.
-- 2026-11-30: moved to a cloud VM (systemd service `annot-site`). Annotations from both servers were merged
-  with `scripts/merge_annotations.py` (newest `updated_at` per annotator × history wins; the cloud copy was
-  newer or equal everywhere). The lab-server site was stopped.

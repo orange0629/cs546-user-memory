@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+
+\title{Understanding Users from Real Conversations}
+
+%temp author order in the order of first names
+\author{
+    Agam Goyal, Lechen Zhang, Michelle Huang, Yijun Liu, Yuchen Wu  \\ Siebel School of Computing and Data Science \\ 
+    University of Illinois Urbana-Champaign \\ Urbana, IL, USA \\ 
+  \texttt{\{agamg2, lechenz3, mh106, yijun6, yuchen80\}@illinois.edu}} 
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Personalization requires inferring user characteristics from incomplete, ambiguous conversations and expressing them accurately enough to guide future interactions. Existing evaluation relies heavily on synthetic histories, while human-curated reference memories from real conversations remain limited. We propose a dataset and benchmark built through iterative human refinement of memories generated from WildChat. Each inference and correction will be grounded in conversation snippets. We will evaluate diverse LLMs and memory systems on extraction, refinement, and context-sensitive memory use, investigating whether inaccurate or overgeneralized memories contribute to failures when the interaction context changes.
+\end{abstract}
+
+\section{Introduction}
+Understanding a user requires more than retrieving past statements. Real conversations contain indirect signals, temporary requirements, incomplete explanations, and competing interpretations. A memory system must decide what these observations justify, how broadly an inference applies, and what remains uncertain. Errors at this stage can persist in the user's profile and influence many subsequent responses.
+
+Despite this difficulty, personalization evaluation still relies heavily on synthetic histories \citep{xiao2026alpsbench}. User-simulation studies find that assistant-based simulators produce overly cooperative, structured utterances \citep{naous2025flipping}, and that simulated users disclose more personal context than real users \citep{liu2026synthetic}. These differences can make profile inference artificially straightforward, even when preferences are expressed indirectly. Human-curated benchmarks grounded in naturally occurring interactions remain limited, leaving a gap in our ability to assess what memory systems infer about real users.
+
+Models also struggle to apply preferences when the context changes \citep{kim2025cupid}. We hypothesize that an important source of these failures is the memory itself: an inaccurate description or missing contextual qualification can misguide later reasoning. For example, turning ``shorten this email'' into ``the user prefers short answers'' may distort assistance in an unrelated learning task. This motivates studying memory quality as a cause of downstream errors.
+
+In this project, we expect to make the following contributions:
+\begin{enumerate}
+    \item A human-refined reference dataset of user memories with grounded explanations
+    \item A multi-task benchmark covering attribute extraction, memory assessment, refinement, and context-sensitive QA
+    \item A comparison of memory quality (original versus corrected) to reveal how much downstream performance depends on the accuracy of the stored user description
+\end{enumerate}
+
+
+\section{Related Work}
+LoCoMo generates dialogue from personas and event graphs \citep{maharana2024locomo}; PersonaMem-v2 models implicit preferences through simulated interactions \citep{jiang2025personamem}. CUPID extends evaluation to contextual preferences but also constructs interactions from predefined personas and contexts \citep{kim2025cupid}. These benchmarks specify the intended personal information before generating its expression, leaving natural ambiguity and incomplete evidence insufficiently tested.
+
+Real-data studies expose harder extraction problems \citep{zhang2026recentering}, but important gaps remain. AlpsBench's filtering by model-extracted implicit memories can exclude histories where the extractor misses those signals \citep{xiao2026alpsbench}; RealCompanion concentrates on ten companion relationships \citep{behnam2026realcompanion}. Our focus is a reusable collection of memories from everyday assistant use, refined through explicit human corrections with grounded explanations. The resulting original--corrected pairs will support both profiling evaluation and investigation of how memory errors affect subsequent use.
+
+\section{Proposed Approach}
+\paragraph{Human--LLM construction of reference memories.}
+Existing memory systems will first generate candidate memories from real conversation histories. Human reviewers will iteratively improve them by correcting inaccurate inferences, narrowing overgeneralizations, splitting conflated claims, merging overlapping attributes, and removing unsupported content. They may also recover missing information while examining the source conversations. Every retained inference will have supporting snippets and an explanation of what the evidence justifies, including relevant contextual qualifications and uncertainty. Model-assisted revisions will undergo further human review. We will preserve the initial memories, human corrections and their reasons, and final reference profiles, making the entire refinement process interpretable and providing examples of how erroneous memories should be repaired.
+
+\paragraph{Building a reusable benchmark.}
+The refined profiles and revision records will support tasks for extracting user attributes, assessing and repairing memories, and answering user-specific questions in different contexts. Questions will include difficult implicit attributes and situations where available evidence is insufficient. Context-sensitive requests will test whether systems apply a memory appropriately beyond the interaction that produced it. Human-grounded answers and evaluation criteria will connect each task to the supporting conversation evidence. The resource will support evaluation of general-purpose LLMs, existing memory pipelines, and future methods for improving memory quality.
+
+\section{Experiment Plan}
+\paragraph{Data.}
+We will initially use WildChat \citep{zhao2024wildchat}, selecting sufficiently rich conversations across diverse tasks. Candidate inclusion criteria for conversations include being in English-only, more than 1 user turns, and free of role-play scenarios where the user's identity is fictional by design. We are also exploring whether other datasets offer more suitable real interaction histories. Relevant subsets of synthetic benchmarks will provide comparisons between performance on designed and naturally occurring user evidence. We will aim for 100 annotated histories for the initial dataset.
+
+\paragraph{Annotation.}
+Each conversation history will be independently annotated by 2-3 team members. Annotators will judge whether each memory is valid and whether the attribute was directly stated or inferred, along with their confidence scores. Disagreements will be resolved through team discussions. We will compute inter-rater reliability via Krippendorff's $\alpha$.
+
+\paragraph{Models and comparisons.}
+We will benchmark both open models such as Qwen-3.6, Gemma-4, and GPT-OSS-20B, and proprietary LLMs that fit our budget such as GPT-5.4-nano and GPT-5.6-luna. This would cover a variety of model families and sizes, which we will them combine along with summarization, retrieval, and memory pipelines such as Mem0 and A-MEM \citep{chhikara2025mem0,xu2025amem}. A central experiment will compare the same model's responses using its original memories versus human-refined memories. We will additionally examine corrections to attribute content and contextual scope separately, testing their effects on inference accuracy and context-appropriate use. Full-history and reference-memory conditions will help identify failures introduced during memory construction.
+
+\paragraph{Evaluation.}
+We will measure profile precision and recall, unsupported-inference rates, memory-repair quality, question-answering accuracy, and appropriate use or abstention across contexts. Downstream improvements after correction will test the contribution of memory quality to personalization failures. Analyses will distinguish explicit from implicit attributes and identify recurring errors such as overgeneralization, missing qualifications, and loss of useful information. Human review will establish the reference judgments and validate automated scoring, enabling consistent evaluation across many models.
+
+
+\section*{Contribution Statement}
+All members of the team have contributed equally to the project so far and will continue to do so.
+
+\begin{thebibliography}{11}
+\bibitem[Behnam et~al.(2026)]{behnam2026realcompanion}
+Arman Behnam, Sunglyoung Kim, and Liangwei Yang. 2026.
+\href{https://arxiv.org/abs/2610.01780}{RealCompanion: Benchmarking Human Understanding from Reasoning over Longitudinal Real-World Conversations}. arXiv:2610.01780.
+
+\bibitem[Chhikara et~al.(2025)]{chhikara2025mem0}
+Prateek Chhikara et~al. 2025.
+\href{https://arxiv.org/abs/2504.19413}{Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory}. arXiv:2504.19413.
+
+\bibitem[Jiang et~al.(2025)]{jiang2025personamem}
+Bowen Jiang et~al. 2025.
+\href{https://arxiv.org/abs/2512.06688}{PersonaMem-v2: Towards Personalized Intelligence via Learning Implicit User Personas and Agentic Memory}. arXiv:2512.06688.
+
+\bibitem[Kim et~al.(2025)]{kim2025cupid}
+Tae Soo Kim et~al. 2025.
+\href{https://arxiv.org/abs/2508.01674}{CUPID: Evaluating Personalized and Contextualized Alignment of LLMs from Interactions}. In \emph{COLM}.
+
+\bibitem[Liu et~al.(2026)]{liu2026synthetic}
+Yu Lu Liu, Hyokun Yun, Tanya Roosta, and Ziang Xiao. 2026.
+\href{https://arxiv.org/abs/2605.02624}{Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations}. arXiv:2605.02624.
+
+\bibitem[Maharana et~al.(2024)]{maharana2024locomo}
+Adyasha Maharana et~al. 2024.
+\href{https://arxiv.org/abs/2402.17753}{Evaluating Very Long-Term Conversational Memory of LLM Agents}. arXiv:2402.17753.
+
+\bibitem[Naous et~al.(2025)]{naous2025flipping}
+Tarek Naous, Philippe Laban, Wei Xu, and Jennifer Neville. 2025.
+\href{https://arxiv.org/abs/2510.06552}{Flipping the Dialogue: Training and Evaluating User Language Models}. arXiv:2510.06552.
+
+\bibitem[Xiao et~al.(2026)]{xiao2026alpsbench}
+Jianfei Xiao et~al. 2026.
+\href{https://arxiv.org/abs/2603.26680}{AlpsBench: An LLM Personalization Benchmark for Real-Dialogue Memorization and Preference Alignment}. In \emph{SIGIR}.
+
+\bibitem[Xu et~al.(2025)]{xu2025amem}
+Wujiang Xu et~al. 2025.
+\href{https://arxiv.org/abs/2502.12110}{A-MEM: Agentic Memory for LLM Agents}. In \emph{NeurIPS}.
+
+\bibitem[Zhang et~al.(2026)]{zhang2026recentering}
+Lechen Zhang, Jiarui Liu, and Tal August. 2026.
+\href{https://arxiv.org/abs/2606.06614}{Re-Centering Humans in LLM Personalization}. arXiv:2606.06614.
+\bibitem[Zhao et~al.(2024)]{zhao2024wildchat}
+Wenting Zhao et~al. 2024.
+\href{https://arxiv.org/abs/2405.01470}{WildChat: 1M ChatGPT Interaction Logs in the Wild}. arXiv:2405.01470.
+
+\end{thebibliography}
+
+% Custom bibliography entries only
+% \bibliography{custom}
+
+
+\end{document}

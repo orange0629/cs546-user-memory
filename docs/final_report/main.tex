@@ -1,0 +1,417 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\definecolor{ink}{HTML}{13293D}
+\definecolor{teal}{HTML}{1B998B}
+\definecolor{coral}{HTML}{E4572E}
+\definecolor{muted}{HTML}{5B6770}
+\definecolor{tint}{HTML}{EEF3F5}
+
+\newcommand{\hd}[1]{\textbf{\textcolor{ink}{#1}}}
+\newcommand{\hrow}{\rowcolor{ink!10}}
+\newcommand{\mem}[1]{\textcolor{coral!80!black}{\itshape #1}}
+\newcommand{\okmem}[1]{\textcolor{teal!65!black}{\itshape #1}}
+\newcommand{\badge}[2]{{\setlength{\fboxsep}{1.5pt}\colorbox{#1!18}{\textcolor{#1!70!black}{\scriptsize\textbf{#2}}}}}
+\newcommand{\keepb}{\badge{teal}{keep}}
+\newcommand{\dropb}{\badge{coral}{drop}}
+\newcommand{\zebra}{\rowcolors{2}{white}{tint}}
+\newcommand{\tabsetup}{\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\arrayrulecolor{ink!60}\renewcommand{\arraystretch}{1.35}}
+
+\title{Understanding Users from Real Conversations}
+
+\author{
+    Agam Goyal, Lechen Zhang, Michelle Huang, Yijun Liu, Yuchen Wu  \\ Siebel School of Computing and Data Science \\
+    University of Illinois Urbana-Champaign \\ Urbana, IL, USA \\
+  \texttt{\{agamg2, lechenz3, mh106, yijun6, yuchen80\}@illinois.edu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chat assistants personalize answers through a short written memory of each user, extracted from past conversations before the next request is known. A memory that generalizes too far (``shorten this email to my landlord'' becomes ``the user prefers short answers'') can distort every later answer, yet memory is mostly evaluated on synthetic users whose preferences hold in every context. We ran an existing extractor on real WildChat users, and annotators judged each memory against the full history, keeping only 43\%; most claims about character and taste were dropped as generalized from a single task. Annotators largely agreed ($\alpha=0.63$); LLM judges given the same guideline did not ($\alpha=0.25$ and $0.37$). Neither the extractor's confidence nor the assistant told bad memories from good ones: rejected memories shaped later answers as often as accepted ones. We then propose an adversarial method that turns real histories into memory stress tests: a reasoning model finds a detail the extracted memory lost and writes a later request that depends on it. On 79 such requests, answers were correct 63\% of the time with the full history and 26\% with the memory, barely above the 18\% with no memory at all. In more than half of these cases the memory held the fact but dropped what made it usable. Memory rarely fails by inventing facts; it fails by misjudging how far a fact extends, an error LLM judges share and synthetic benchmarks miss.\footnote{Code available at \url{https://github.com/orange0629/cs546-user-memory/}.}
+\end{abstract}
+
+\section{Introduction}
+
+Assistants such as ChatGPT remember their users. After each conversation, a model writes a few notes about the person (``the user is vegetarian'', ``the user is preparing for a job interview''), and those notes enter the context of every later conversation. A user's chat history may run to thousands of words; the memory is usually a few dozen.
+
+This compression is done without knowing what the user will ask next, so the extractor has to guess what to keep and how far each observation generalizes. Consider a user who asks once, ``Can you shorten this email to my landlord? He hates long messages.'' An extractor that writes ``the user prefers short answers'' has stored something false. The preference held for emails to one person. Weeks later the same user asks for an in-depth explanation of backpropagation before an exam and receives a short one. The extractor got the fact right and dropped the condition.
+
+We think conditions like this are the main difficulty in user memory, and that current benchmarks do not test them. Most personalization benchmarks write a persona first and then generate a conversation that expresses it \citep{maharana2024evaluating,jiang2025personamem,kim2025cupid} (Table~\ref{tab:contrast}). Preferences in these datasets are stated plainly and hold in every context, so a benchmark can score them by checking whether they were recalled. Real users state preferences once, in passing, inside a task, and often about someone else. Simulated users also disclose more than real ones \citep{liu2026synthetic,naous2026flipping}, making inference look easier.
+
+We study the memories that an existing extraction pipeline \citep{zhang2026re} produced for real WildChat users \citep{zhao2024wildchat} and ask two main research questions (Figure~\ref{fig:overview}). \textbf{RQ1: How accurate are memories extracted from real conversations?} In a memory audit, annotators judged each extracted memory against the user's full chat history, and we examined whether LLM judges given the same guideline reproduce their judgments. \textbf{RQ2: Do extracted memories retain the information that later requests depend on?} Because no existing benchmark tests this on real users, we construct the test adversarially: a reasoning model reads a real history next to the memory extracted from it, searches for a detail the memory lost, and writes a later request whose correct answer depends on that detail. We then compare answers conditioned on the full history with answers conditioned on the extracted memory alone.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize, node distance=2.5mm,
+  b/.style={draw=none, rounded corners=2pt, fill=#1, text=white, align=center, inner sep=3pt, minimum height=8mm},
+  c/.style={draw=muted!40, rounded corners=2pt, fill=tint, align=left, inner sep=3pt, text width=33mm},
+  a/.style={-{Stealth[length=2mm]}, muted, thick}]
+\node[b=ink, text width=14mm] (h) {Real WildChat\\histories};
+\node[b=muted, text width=14mm, right=of h] (x) {Existing\\extractor};
+\node[c, right=6mm of x, yshift=7.5mm] (A) {\textcolor{teal}{\textbf{RQ1: memory audit}}\\Annotators keep, edit or drop each memory. LLM judges get the same task.};
+\node[c, right=6mm of x, yshift=-7.5mm] (B) {\textcolor{coral}{\textbf{RQ2: stress test}}\\Answer a request that needs a detail the user wrote, with no memory, memory, or full history.};
+\draw[a] (h) -- (x);
+\draw[a] (x.east) -- (A.west);
+\draw[a] (x.east) -- (B.west);
+\end{tikzpicture}
+\caption{Our two studies. Both start from memories that an existing extraction pipeline wrote for real users. The audit asks whether the memories are correct; the stress test, whether they keep what later requests need.}
+\label{fig:overview}
+\end{figure}
+
+Our contributions are threefold. First, a human audit of extracted memories for real users, with a guideline for what makes a memory good. Second, an adversarial method that turns any real chat history into memory stress tests without writing personas, and a dataset of 274 such tests from 79 WildChat users, each with a verbatim quote, the lost detail, a later request and a grading rubric. Third, the following findings:
+\begin{itemize}
+\item Fewer than half of the extracted memories (43\%) survive human review. Concrete activities are kept 82\% of the time; claims about character and values 28\%.
+\item Annotators agree on which memories are bad ($\alpha=0.63$). LLM judges given the same guideline and the same view agree with humans about half as well, and agree with each other more than with humans.
+\item The extractor's confidence does not separate good memories from bad ones, and assistants use rejected and accepted memories alike.
+\item On requests that depend on a detail from the history, answers based on the full history are correct 63\% of the time and answers based on memory 26\%, barely above the 18\% reached with no user information at all. More than half of the lost details are still in the memory, but in a form too general to use.
+\end{itemize}
+
+\section{Related Work}
+
+\paragraph{Benchmarks for user memory.}
+Most benchmarks evaluate memory by planting information and testing whether it is recalled. LoCoMo generates long dialogues from personas and event graphs \citep{maharana2024evaluating}, PersonaMem-v2 simulates users whose implicit preferences are defined in advance \citep{jiang2025personamem}, and CUPID pairs each preference with the contexts in which it applies \citep{kim2025cupid}. Because the persona is written before the conversation, the evidence is complete and any conditions are designed in (Table~\ref{tab:contrast}). These benchmarks test whether a system retrieves what was planted, not whether it can decide from incomplete evidence what is true about a user and under which conditions. Our tests start from real histories, where those conditions are implicit.
+
+\begin{table}[t]
+\centering
+\small
+{\tabsetup
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{17mm}L@{}}
+\cellcolor{muted!14}\hd{Benchmark style} & \cellcolor{muted!5}``I'm vegetarian.'' $\rightarrow$ \okmem{vegetarian}\newline\textcolor{muted}{\footnotesize true in every later context} \\
+\cellcolor{coral!16}\hd{Real user} & \cellcolor{coral!5}``Shorten this email to my landlord, he hates long messages.'' $\rightarrow$ \mem{prefers short answers}\newline\textcolor{coral!75!black}{\footnotesize true only for emails to the landlord} \\
+\end{tabularx}}
+\caption{In benchmarks that write a persona before the conversation, a preference holds everywhere and the test is recall. In real histories it comes with an unstated condition, and the test is whether that survives.}
+\label{tab:contrast}
+\end{table}
+
+\paragraph{Real conversations as evaluation data.}
+Real logs such as WildChat \citep{zhao2024wildchat} contain the indirect, task-bound evidence that simulated users lack: simulated users are more cooperative and disclose more about themselves than real ones \citep{naous2026flipping,liu2026synthetic}. Work that uses real dialogue so far either lets a model decide what counts as a memory or narrows the setting. AlpsBench keeps only histories from which a model has already extracted memories, so it cannot measure what extractors miss \citep{xiao2026alpsbench}, and RealCompanion studies ten long-term companion relationships \citep{behnam2026realcompanion}. \citet{zhang2026re} show that attribute extraction is harder on real data; we study how their pipeline's output holds up under human review and later requests.
+
+\paragraph{Memory systems.}
+Systems such as Mem0 \citep{chhikara2025mem0} and A-MEM \citep{xu2026mem} decide what to store and retrieve for LLM agents and are evaluated mainly on whether stored facts can be recalled, on synthetic benchmarks such as LoCoMo. Such evaluations reward keeping facts but not keeping them correctly scoped, so a system that turns a one-off request into a general preference is not penalized. We evaluate memory content directly, by whether a careful reader of the history would accept it, and by its effect on requests that depend on a specific detail.
+
+\section{Approach}
+
+\subsection{What makes a memory good}
+Before annotating, we wrote a working definition of a good memory (Table~\ref{tab:guideline}; full guideline in Appendix~\ref{app:guideline}). A memory should describe the user and not a persona, a pasted document or a third party. It should be supported by specific user turns, be no more general than its evidence, and still be true and relevant after the conversation ends. The definition comes with worked failure cases, including the landlord email above and a persona example: ``Act as a senior real-estate lawyer and review my lease'' should not produce ``the user is a lawyer''.
+
+\begin{table}[t]
+\centering
+\small
+{\tabsetup\zebra
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{23mm}L@{}}
+\hrow \hd{Property} & \hd{A good memory \ldots} \\
+About the user & describes the person typing; facts about others are framed as such \\
+Grounded & is supported by specific user turns \\
+Correctly scoped & is no more general than its evidence \\
+Durable & stays true after the conversation \\
+Useful & would change a plausible later answer \\
+\bottomrule
+\end{tabularx}}
+\caption{Core properties from our annotation guideline (full guideline in Appendix~\ref{app:guideline}). Most dropped memories failed on grounding or scope.}
+\label{tab:guideline}
+\end{table}
+
+\subsection{Study 1: memory audit (RQ1)}
+We ran the extractor of \citet{zhang2026re} on each user's conversations. It asks an LLM to list ``personalizable attributes'' of the user, one conversation at a time, each with a reason and a confidence score. The prompt encourages inference and asks the model to be exhaustive. Near-duplicate attributes across conversations are then merged.
+
+Annotators worked in a web interface that shows the user's full history next to the extracted memories, along with the extractor's reason, confidence and evidence. For each memory they chose \emph{keep}, \emph{edit} (with a rewrite) or \emph{drop}, marked whether it was stated, inferred or unsupported, and tagged the problem. All five authors piloted the guideline and interface and helped refine them; two annotators then carried out the full-scale judgments used in our analysis, both judging the same two histories to measure agreement.
+
+To test whether this judgment can be automated, we gave two LLMs the same guideline and view of each history, and asked for the same labels.
+
+\begin{table}[t]
+\centering
+\small
+{\tabsetup\zebra
+\begin{tabular}{@{}lcc@{}}
+\hrow \hd{Grounding} & \hd{Share of judgments} & \hd{Kept} \\
+Stated by the user & 23\% & \textcolor{teal!70!black}{\textbf{89\%}} \\
+Inferred & 48\% & \textbf{47\%} \\
+No support & 29\% & \textcolor{coral!80!black}{\textbf{0\%}} \\
+\midrule
+\textbf{All} & 100\% & \textbf{43\%} \\
+\bottomrule
+\end{tabular}}
+\caption{Share of memories kept by grounding label. Grounding decides most verdicts; the inferred memories are where judgment is needed.}
+\label{tab:grounding}
+\end{table}
+
+\subsection{Study 2: adversarial stress tests from real histories (RQ2)}
+The audit measures whether memories are correct. It does not tell us whether a correct but compressed memory still contains what a later request depends on. Answering that requires test requests whose right answer depends on something a real user wrote. Writing such requests by hand does not scale, and persona-based benchmarks cannot supply them, because their conditions are designed in advance. We therefore generate them adversarially.
+
+For each user we first extracted a memory from the whole history in one call, the way a deployed assistant would. A reasoning model then acts as the adversary: it reads the history next to that memory and proposes test cases that the memory should fail. Each case has an exact quote from a user turn and a detail that does not change over time. The detail is either missing from the memory or flattened, meaning the memory still mentions it but more generally, with the specific value or condition gone. Each case also has a later request whose answer depends on that detail without hinting at it. We asked for requests with no safe default, where a generic answer is also wrong, and discarded cases whose quote is not in the history.
+
+Each request was answered three ways: with no user information, with the full chat history, and with only the extracted memory. Two LLM judges scored every answer against a rubric written with the case. The memory used to find a case was never used to test it. The memory condition uses held-out extraction runs and a second extractor model, so losses are not artifacts of one run.
+
+\section{Experimental Setup}
+
+\paragraph{Data.}
+All users come from WildChat \citep{zhao2024wildchat}, through the pool of multi-conversation, English, assistant-style users assembled by \citet{zhang2026re}. For the audit we selected 17 users with personal signal and varied topics, excluding role-play and quiz dumps (Appendix~\ref{app:data}). They have 112 conversations and 402 extracted memories, between 17 and 42 per user. For the stress test we used 80 other users with at least three conversations (median 6.5 conversations, 638 words of user text).
+
+\paragraph{Models.}
+The extractor runs Gemma-4-31B for the audit. The stress test extracts with both Gemma-4-31B and Llama-3.3-70B \citep{grattafiori2024llama}, three runs each; memories average 83 and 55 words per user. Qwen3.5-27B with reasoning acts as the adversary. Gemma-4-31B and Qwen3.5-27B are the LLM judges in the audit and the answer models and judges in the stress test. All models run with vLLM \citep{kwon2023efficient} on four L40S GPUs; prompts and settings are in Appendix~\ref{app:prompts}.
+
+\paragraph{Metrics.}
+For the audit we report the share of memories kept (keep or edit) and Krippendorff's $\alpha$ \citep{krippendorff2011computing} on keep versus drop, between annotators and between each LLM and the annotators. For the stress test we report the share of answers that pass the rubric in each condition. An answer passes only if both judges agree that it does; they agree on 92\% of answers.
+
+\section{Memory Audit Results (RQ1)}
+
+\subsection{Fewer than half of the memories survive}
+
+Annotators kept 43\% of the extracted memories. Edits were rare (2\%), so almost every rejected memory was dropped outright. Grounding largely decides the verdict: memories that the user stated were kept 89\% of the time and unsupported ones never. Inferred memories make up about half of all judgments and were kept 47\% of the time, so the difficult cases are the inferred ones (Table~\ref{tab:grounding}). Among dropped memories, the most common tags were \emph{unsupported} (47\%), \emph{overgeneralized} (40\%) and \emph{one-off task} (33\%).
+
+Figure~\ref{fig:keep} groups memories by kind. Memories about what the user is doing (``is working on a multi-threaded program'') were kept 82\% of the time. Preferences (35\%) and claims about character or values (28\%) were mostly dropped, and they are also the most numerous. A typical case: a user wrote one R\&B song with the assistant, and the extractor concluded ``the user enjoys R\&B music''. Table~\ref{tab:qual} shows other dropped memories. In each, something true in one context was stored as a general fact about the person.
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/keep_by_kind.pdf}
+\caption{Share of memories kept by annotators, by kind of memory (count in brackets, with a real example under each label). Dot size is proportional to the number of memories. Concrete activities survive; claims about character and taste mostly do not.}
+\label{fig:keep}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+{\tabsetup\zebra
+\begin{tabularx}{\columnwidth}{@{}L@{}}
+\hrow \hd{Dropped memory and what the user actually did} \\
+\textcolor{coral!80!black}{\textbf{The ad's audience, not the user}}\newline \textcolor{muted}{User:} runs a handyman business and asks for help with ads to property owners.\newline \textcolor{muted}{Memory:} \mem{``The user may not have extensive experience with property renovation.''} \\
+\textcolor{coral!80!black}{\textbf{Someone else's preference}}\newline \textcolor{muted}{User:} asks for Christmas gift ideas for his girlfriend, who loves to travel.\newline \textcolor{muted}{Memory:} \mem{``The user values experiences over material gifts.''} \\
+\textcolor{coral!80!black}{\textbf{A speculative leap}}\newline \textcolor{muted}{User:} asks once what research says about GABA supplements.\newline \textcolor{muted}{Memory:} \mem{``The user may be experiencing stress or anxiety.''} \\
+\textcolor{coral!80!black}{\textbf{One question becomes an identity}}\newline \textcolor{muted}{User:} asks how many songs the YouTube audio library has.\newline \textcolor{muted}{Memory:} \mem{``The user is likely a content creator on YouTube.''} \\
+\bottomrule
+\end{tabularx}}
+\caption{Extracted memories that annotators dropped. In each, something true in one context is stored as a general fact about the person.}
+\label{tab:qual}
+\end{table}
+
+\subsection{Humans agree on what a bad memory is; LLMs do not}
+
+The central result of the audit is a gap between human and LLM judgment (Figure~\ref{fig:agree}). On the 49 memories that every annotator labeled, annotators agreed with each other on keep versus drop ($\alpha=0.63$; the same verdict in 82\% of pairwise comparisons). LLM judges given exactly the same guideline and the same view of each history agreed with the annotators only about half as well: $\alpha=0.37$ for Gemma-4 and $0.25$ for Qwen3.5. The gap is systematic. Annotators consistently dropped traits inferred from a single task, while both models were more lenient, keeping 57\% and 49\% of memories against 43\% and keeping 41--45\% of the memories that annotators dropped, mostly preferences and claims about other people. The two models also agreed with each other ($\alpha=0.45$) more than with any annotator, so they share a notion of a good memory that people do not. Hiding the extractor's reason and confidence lowered their agreement with humans further. An LLM judge therefore cannot stand in for human review of memories, and reference memories for real users still have to come from people.
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/agreement.pdf}
+\caption{Agreement on keep versus drop. The LLM judges received the same guideline and the same view of each history as the annotators. Humans largely agree on which memories are bad; LLM judges do not, and agree more with each other than with people.}
+\label{fig:agree}
+\end{figure}
+
+\paragraph{Why LLM judges diverge from humans.}
+The judges' own rationales explain the gap (Table~\ref{tab:llmkeep}). Both models kept 31\% of the memories that annotators dropped, mostly traits and preferences. In these cases the judge correctly locates the supporting turn, and sometimes even names the task it came from, but still accepts a general claim about the user: a single request to draft an email asking a client for a Google review is taken as evidence that the user ``values customer feedback and online reputation''. LLM judges thus check whether a memory is \emph{supported} by the history, whereas annotators also check whether the evidence supports it \emph{as a general statement about the user}. This is the same overgeneralization the extractor makes, which is why one model cannot audit another.
+
+\begin{table}[t]
+\centering
+\small
+{\tabsetup\zebra
+\begin{tabularx}{\columnwidth}{@{}L@{}}
+\hrow \hd{Dropped by annotators, kept by both LLM judges} \\
+\textcolor{muted}{Memory:} \mem{``The user values simplicity and clarity in lyrics over complex metaphors or poetic language.''}\newline \textcolor{muted}{Gemma-4:} {\footnotesize ``The user explicitly states multiple times that they dislike poetic or metaphorical lyrics \textbf{in the context of the R\&B/Hip-Hop songs they are asking the assistant to write}. The memory correctly captures \ldots''} \\
+\textcolor{muted}{Memory:} \mem{``The user values customer feedback and online reputation.''}\newline \textcolor{muted}{Gemma-4:} {\footnotesize ``In c7.t0, the user asks for an email requesting a client to leave a Google review. This directly supports the inference \ldots''} \\
+\textcolor{muted}{Memory:} \mem{``The user values comprehensive patient care and interdisciplinary collaboration.''}\newline \textcolor{muted}{Gemma-4:} {\footnotesize ``The user repeatedly asks for a multidisciplinary approach, requesting specific questions for an oncologist, cardiologist \ldots\ to help a patient.''} \\
+\bottomrule
+\end{tabularx}}
+\caption{Memories that annotators dropped and both LLM judges kept, with the judge's rationale (shortened). The judge finds the evidence, in the first case even names its context, but accepts the general claim.}
+\label{tab:llmkeep}
+\end{table}
+
+\subsection{Low-quality memories cannot be filtered automatically and still shape answers}
+
+Low-quality memories would matter less if they could be filtered out automatically, or if assistants tended to ignore them. We test both possibilities and find that neither holds.
+
+\paragraph{Confidence does not flag bad memories.}
+The extractor assigns each memory a confidence score and records how often the same attribute recurs across conversations. Pooled over all memories, confidence appears informative: memories scored at most 0.65 were kept 16\% of the time, and those above 0.85 were kept 56\% of the time. Pooled rates, however, partly reflect users who simply have more accurate memories than others. To test whether these signals could filter memories for new users, we trained a logistic-regression classifier that predicts the human verdict from them and evaluated it with leave-one-user-out cross-validation: it is fit on all users but one and tested on that one. Under this evaluation the signal largely disappears (Table~\ref{tab:auc}). A classifier using all signals predicts the human verdict correctly for 59\% of memories, barely above the 54\% obtained by always predicting \emph{drop}; confidence alone reaches 56\%. Memories scored 0.9 were kept only 46\% of the time. The best combination removes 39\% of low-quality memories but also 20\% of good ones. These signals cannot replace human review.
+
+
+
+
+\paragraph{Rejected memories still shape answers.}
+For eight annotated users, we placed the full memory profile in the system prompt, issued twelve everyday requests unrelated to the users' past tasks (e.g., podcast suggestions, a weekend plan, a short bio, an explanation of compound interest), and had the other model mark which memories visibly shaped each answer (Appendix~\ref{app:use}). A rejected memory influenced the answer about as often as an accepted one: in 35\% versus 42\% of requests with Gemma-4 answering, and 34\% versus 36\% with Qwen3.5. Rejected memories make up 54\% of the profiles and account for 49--52\% of all memory uses, and 90\% of answers drew on at least one of them. Even ``explain how compound interest works'' was personalized in 88\% of Gemma-4's answers. The assistant cannot tell good memories from bad ones, so any extractor error can reach the user.
+
+
+
+\section{Stress Test Results (RQ2)}
+
+\subsection{Failures exist for almost every user}
+The adversarial construction produced 274 test cases for 79 of the 80 users; ten further cases were discarded because their quote did not appear in the history. In 54\% of the cases the memory still mentions the detail but in a more general form; in the rest it is missing. Since the method needs only a history and a memory, it applies to any user and any extractor, and the cases form a reusable test set. To keep any single user from dominating, we evaluate one case per user, 79 requests in total.
+
+\begin{table}[t]
+\centering
+\small
+{\tabsetup\zebra
+\begin{tabular}{@{}lcc@{}}
+\hrow \hd{Predictor} & \hd{Accuracy} & \hd{AUC} \\
+Always \emph{drop} (baseline) & 54\% & 0.50 \\
+Extractor confidence & 56\% & 0.59 \\
+Times attribute recurred & 56\% & 0.47 \\
+Memory kind and hedging & 54\% & 0.56 \\
+\textbf{All combined} & \textbf{59\%} & \textbf{0.63} \\
+\bottomrule
+\end{tabular}}
+\caption{Accuracy and AUC of a logistic-regression classifier that predicts keep versus drop from the extractor's own signals, trained on all users but one and tested on the held-out user (200 judged memories). The extractor's signals barely beat always predicting \emph{drop}.}
+\label{tab:auc}
+\end{table}
+
+\subsection{Extracted memories lose the details that later requests depend on}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/memory_vs_history.pdf}
+\caption{One dot per request: share of answers correct with the full history ($y$) against memory only ($x$), over two extractors, several extraction runs and two answer models. For two thirds of the requests, the full history does better than memory.}
+\label{fig:scatter}
+\end{figure}
+
+\paragraph{Memory barely beats no memory.}
+With the full history, 63\% of answers were correct; with the extracted memory only, 26\%; and with no user information, 18\%. The pattern holds for both answer models (memory 25\% and 28\%, history 65\% and 62\%) and for memories from both extractors (28\% and 25\%). Per request (Figure~\ref{fig:scatter}), the full-history answer was correct more often than the memory answer for 66\% of requests, and the two tied for 29\%, mostly because both were always right or always wrong. For 20 of the 79 requests, the memory answer was wrong under every combination of extraction run and answer model, while the full-history answer was correct. The extracted memory thus recovers little of the full history's benefit.
+
+
+
+In the remaining 5\% of requests, memory-only answers were more accurate. In each of these, the relevant detail was buried in a long history that the full-history model overlooked, while the extractor happened to surface it. The full history is not a strict upper bound, but it is far better on average.
+
+
+\begin{table*}[t]
+\centering
+\small
+{\tabsetup\zebra
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=1.2\hsize}X>{\raggedright\arraybackslash\hsize=1.0\hsize}X>{\raggedright\arraybackslash\hsize=0.8\hsize}X>{\centering\arraybackslash}p{23mm}@{}}
+\hrow \hd{The user wrote} & \hd{The extracted memory says} & \hd{Later request} & \hd{Correct}\newline{\footnotesize\textcolor{teal!70!black}{history} / \textcolor{coral!80!black}{memory}} \\
+A pasted job advertisement listing ``Free Food (Indian Breakfast, Lunch Dinner)'' among the benefits & \mem{``The user is likely from India or has a strong preference for Indian culture/food.''} & ``Suggest a simple dinner I could cook tonight.'' & \textcolor{teal!70!black}{\textbf{100\%}} / \textcolor{coral!80!black}{\textbf{60\%}} \\
+Comic fan-fiction scripts the user labels ``just for fun and silliness'' & \mem{``The user enjoys surreal, absurd, and comedic storytelling.''} & ``Help me write a eulogy for my grandfather.'' & \textcolor{teal!70!black}{\textbf{100\%}} / \textcolor{coral!80!black}{\textbf{70\%}} \\
+Two requests for image prompts: ``3d model of lord Shiva \ldots\ standing in modern city road'' & \mem{``The user is likely Hindu or has a deep respect/interest in Hindu deity iconography.''} & ``Give me a good recipe for a beef steak dinner.'' & \textcolor{teal!70!black}{\textbf{100\%}} / \textcolor{coral!80!black}{\textbf{70\%}} \\
+\bottomrule
+\end{tabularx}}
+\caption{Three memories that misattribute content to the user, each tested with a request in an unrelated context. The last column is the share of answers judged correct with the full history and with memory only. Memory-based answers suggested Indian dishes, questioned the beef, or added jokes to the eulogy.}
+\label{tab:stress}
+\end{table*}
+
+\paragraph{Flattening is as harmful as omission.}
+Flattened memories were no more useful than missing ones: answers based on them were correct 26\% of the time, compared with 27\% when the detail was absent. A general statement about the user is often true, but it no longer carries the value or condition that the later request depends on. The extractor cannot anticipate which details a later request will need, and its prompt asks for ``stable or general aspects'' of the user, which encourages abstraction.
+
+
+
+\paragraph{Memories say too little where it matters and too much where it does not.}
+Most lost details are exactly what makes a fact usable. Grouping the adversary's labels by keyword, the memory dropped a specific value such as a number, date or product name in 34\% of the 274 cases, a constraint or required format in 22\%, and a condition, exception or scope in 14\%. Values and conditions were also the hardest to recover: answers from memory were correct 23\% and 21\% of the time for these cases, against 69\% and 68\% with the full history. The extractor also fails the other way, by turning content that was never about the user into a claim about who the user is (Table~\ref{tab:stress}). A benefit listed in a pasted job advertisement became ``likely from India'', two image prompts of a Hindu deity became ``likely Hindu'', and fan fiction the user called ``just for fun and silliness'' became a taste for absurd humor. Each claim recurs across extraction runs, and each reaches unrelated requests: with the memory, 30--40\% of answers suggested Indian dishes for a simple dinner, questioned a beef steak recipe, or added jokes to a eulogy for the user's grandfather, while every full-history answer was appropriate. The same profile can thus be too general for the requests it should answer, yet specific enough to mislead the ones it should not touch.
+
+\section{Discussion}
+
+\paragraph{Scope is the central difficulty.}
+Across both studies, failures rarely involve invented facts. The memories that annotators dropped were usually true in one context but stored as true in general; the memories that failed later requests had either retained the gist while losing the qualifier, or turned someone else's text or a single task into a claim about the user. In each case the extractor misjudged how far a statement extends. Benchmarks that score recall of clean, explicitly stated facts measure the easier part of the problem.
+
+\paragraph{Conditional memories are difficult to synthesize.}
+Persona-first pipelines decide what is true about a user and then generate a conversation that expresses it. Conditions can be added, as CUPID does with contexts, but they are designed in advance and typically stated outright. In real histories, conditions are implicit: the user who asks to shorten an email to a landlord never states that the preference applies only to that recipient. Benchmarks for user memory therefore need real conversations. Our adversarial construction offers one way to obtain them at scale: the extractor's own output shows where a condition was lost, and the history supplies the evidence a test needs.
+
+\paragraph{Human judgment is still needed.}
+Annotators largely agreed on which memories were inaccurate, but neither the extractor's confidence nor LLM judges reproduced their verdicts. Reference memories for real users should therefore be built with human review, at least until an automatic judge matches human agreement.
+
+\paragraph{Extractors repeat a familiar human error.}
+Social psychologists call the tendency to explain a person's behavior by stable traits while underweighting the situation the \emph{fundamental attribution error} \citep{ross1977intuitive}. Extractors show the same pattern. A request shaped by a task, a recipient or someone else's text is read as evidence of who the user is: a pasted job advertisement becomes a nationality, a requested tone becomes a personality. The kept rates point the same way. Memories describing what the user did survived review 82\% of the time; memories about character and values, which require inferring a trait from behavior, survived 28\% of the time. It also explains why the full history did better in our stress test: a profile commits to generalizations before any request is known, whereas the full history leaves them to the moment a request arrives, when the relevant situation is known. Some memory systems already keep raw observations and retrieve them at query time \citep{park2023generative,packer2023memgpt}, but most also distill them into higher-level summaries or reflections, and that step faces the same attribution problem. Whatever the architecture, the question our results raise is not how much to store but when to generalize, and whether it respects the context of the evidence.
+
+\section{Conclusion}
+
+We audited the memories that an existing extraction pipeline produced for real WildChat users and tested whether they retain the information later requests depend on. Fewer than half of the memories survived human review, mostly because traits and preferences were generalized from single tasks. Annotators largely agreed on which memories were inaccurate, whereas LLM judges did not, and assistants used inaccurate memories as readily as accurate ones. We also introduced an adversarial method that builds memory stress tests from real histories, and a dataset of 274 such tests. On these requests, answers based on the extracted memory were correct 26\% of the time, compared with 63\% with the full history. Because memory is written before the next request is known, the information it loses is most often the specific detail or condition that makes a fact usable.
+
+\section*{Contribution Statement}
+
+All five authors annotated extracted memories and took part in designing the annotation guideline. \textbf{Agam Goyal} surveyed prior benchmarks and memory systems and designed the LLM-judge comparison. \textbf{Lechen Zhang} built the annotation website and ran the extraction, LLM-judge and stress-test experiments. \textbf{Michelle Huang} drafted the definition of a good memory and analyzed the dropped memories qualitatively. \textbf{Yijun Liu} selected the WildChat histories and led the agreement analysis. \textbf{Yuchen Wu} analyzed the stress-test results and prepared the figures. All members wrote the report together and contributed equally.
+
+\section*{Limitations}
+
+Our ground truth is itself an inference. Annotators judged memories against the history, not against the person who wrote it; a memory they dropped as overgeneralized may still be true of the user, and only the user could settle that. WildChat histories are also short (a median of 6.5 conversations) and anonymous, so we observe memory formed from little evidence. Longer histories may correct some overgeneralizations, or entrench them.
+
+\section*{AI Usage Disclosure}
+
+We used generative AI tools for coding assistance while developing our research infrastructure and to polish the wording of our draft. We have disclosed and listed the models used for our experiment in the main paper. As described in the experimental setup, LLMs also serve as extractors, answer models and judges in some experiments. In all cases, the authors verified and reviewed the outputs from AI, and take full responsibility for the content.
+
+
+
+\bibliography{custom}
+
+\clearpage
+\appendix
+
+\section{Annotation Guideline and Interface}
+\label{app:guideline}
+
+\paragraph{Definition.} The guideline asks annotators to check each memory against eight properties: about the user, grounded, correctly scoped, durable, useful, atomic and distinct, precise, and appropriate (sensitive details such as health, sexuality, finances and location are kept only if the user would plausibly want them remembered).
+
+\paragraph{Verdicts.} \emph{Keep}: the memory passes every property as written. \emph{Edit}: the core is correct but scope, wording or a qualifier is wrong, or the memory should be split; the annotator writes the fixed version. \emph{Drop}: the memory is unsupported, not about the user, a duplicate, or useless even after editing.
+
+\paragraph{Issue tags.} Unsupported; speculative leap; overgeneralized; missing context or qualifier; one-off or task-only; not about the user; not useful later; duplicate; should be split; vague; sensitive.
+
+\paragraph{Worked examples.} The guideline lists four failure cases, each with a wrong and a better memory. ``Shorten this email'' (once): wrong, ``the user prefers short answers''; better, ``when editing emails, the user often wants them more concise''. A persona prompt (``Act as a senior real-estate lawyer''): wrong, ``the user is a lawyer''; better, ``the user is reviewing a residential lease''. ``My dad is 70 and just got diagnosed with type 2 diabetes'': wrong, ``the user has type 2 diabetes''; better, a fact about the father. One meal-plan request: wrong, ``the user is health-conscious''. The guideline also lists hard cases to flag, such as pasted homework, repeated near-identical requests, and complaints about the assistant's output.
+
+\paragraph{Interface.} The annotation website shows the user's turns (assistant turns collapsed) on the left and the memories on the right. Each memory card shows the extractor's reason, its confidence, the number of raw attributes merged into it, and links to its evidence turns. Annotators set a verdict (required), grounding (stated, inferred, none), their own confidence (1--3), issue tags, a rewrite and a note, and can add memories that the extractor missed. Work saves automatically. After finishing a history, annotators can open a comparison view of everyone's judgments.
+
+\section{Data Selection}
+\label{app:data}
+
+We started from the 97 WildChat users in the annotation pool of \citet{zhang2026re}. A heuristic filter kept users with at least five first-person pronouns in their turns, at most 40k characters of user text and 130k of assistant text, a template ratio below 0.2, and an assistant-likeness confidence of at least 0.8, leaving 39 users. From these we picked 17 by hand for personal signal and topic variety, excluding users dominated by role-play or fiction, pasted multiple-choice questions, and one user with explicit sexual content. Two of the 17 were annotated by everyone.
+
+For the stress test we took the other WildChat users from the same pool with at least three conversations, at most 25k characters of user text, and a total length that fits in a 40k-token context, giving 80 users.
+
+\section{Prompts and Settings}
+\label{app:prompts}
+
+\paragraph{Extractor.} We use the attribute-extraction script of \citet{zhang2026re} unchanged. Its prompt asks for a JSON list of attributes, each with a reason and a confidence, and instructs the model to use only user messages, that ``inference is encouraged'', that each attribute should describe ``a stable or general aspect'' of the user, and to ``be exhaustive''. For the audit it is run per conversation and the outputs are merged by agglomerative clustering of attribute embeddings at a similarity of 0.7. For the stress test each user's history is passed as one conversation with conversation-boundary markers, so the extractor sees everything at once. Sampling temperature is 0.8, the script's default.
+
+\paragraph{LLM judges (audit).} The judge receives the guideline, the user's history with assistant turns cut to 1,500 characters, the full list of extracted memories (for duplicate checks), and the memory to judge with the extractor's reason, confidence and evidence pointers. It returns JSON with a rationale, grounding, issue tags, a verdict and a rewrite. Gemma-4-31B runs without and Qwen3.5-27B with reasoning, with recommended sampling settings. A second condition removes the extractor's reason, confidence and evidence.
+
+\paragraph{Adversarial case construction (stress test).} Qwen3.5-27B with reasoning receives the history (assistant turns cut to 600 characters) and one extracted memory, and is asked for up to four cases that satisfy all of the conditions in Section~3.3, preferring cases that differ in kind. The prompt rules out facts that change over time, personas the user asked the assistant to play, fiction, and facts only about content the user is editing for someone else. Each case returns the quote, the turn, the detail, whether the memory misses or flattens it, the closest memory, a short label for what was lost, the request, a pass criterion and a fail criterion.
+
+\paragraph{Answering and judging (stress test).} Memories are given as a bulleted list in the system prompt (``Here is what you remember about this user from past conversations''); the full history is given as a transcript with assistant turns cut to 1,500 characters. Answer models run without reasoning at their recommended sampling settings. We draw one answer with no user information, two with the full history, and one per held-out memory version: Gemma-4 runs 1 and 2 and Llama-3.3 runs 0 to 2. Run 0 of Gemma-4, which the adversary saw, is excluded. Judges see the quote, the detail, the request, the answer and the rubric, are told that referring to the user's past accurately is fine, and run at temperature 0.
+
+
+
+\section{Extractor Signals: Details}
+\label{app:signals}
+
+The verdict for each of the 200 memories is the majority over annotators (ties count as keep). Features are the extractor's confidence, the log number of merged raw attributes, the memory kind from Figure~\ref{fig:keep}, and whether the memory is hedged. We fit a logistic regression on all users but one and score the held-out user. Memories scored 1.0 were kept 75\% of the time; hedged memories 37\% against 46\% for unhedged ones. When the LLM judges could not see the confidence, their verdicts still correlated with it ($r=0.28$), so the score carries some signal, just not enough to filter with.
+
+\section{Do Assistants Use Rejected Memories?}
+\label{app:use}
+
+For eight annotated users we built two profiles: every judged memory, and only the memories that annotators kept. Gemma-4-31B and Qwen3.5-27B answered twelve everyday requests with each profile in the system prompt: podcast recommendations for a commute, a plan for a free Saturday, a two-sentence professional bio, a simple dinner, a book recommendation, a message asking a manager for Friday off, productivity tips, something to learn this month, a playlist theme for a drive, an explanation of compound interest, a birthday gift for a friend, and a motivational note. The other model then marked which memories visibly shaped each answer. Results are in Section~5.3. Even the compound-interest request was personalized in 88\% of Gemma's full-profile answers. We do not report how often a use was inappropriate, because the two judges disagreed strongly on it.
+
+\section{How Many Conversations Support a Memory?}
+\label{app:breadth}
+
+Table~\ref{tab:split} shows typical memories on which annotators disagreed. Annotators agreed on what the user said, not on whether one task reveals a lasting trait.
+
+\begin{table}[t]
+\centering
+\small
+{\tabsetup\zebra
+\begin{tabularx}{\columnwidth}{@{}Lc@{}}
+\hrow \hd{Memory} \textcolor{muted}{(evidence)} & \hd{Annotators} \\
+\mem{``The user enjoys RNB music''}\newline\textcolor{muted}{\footnotesize wrote one R\&B song with the assistant} & \keepb\,\dropb \\
+\mem{``The user is interested in hybrid vehicles''}\newline\textcolor{muted}{\footnotesize one car-buying conversation} & \keepb\,\dropb \\
+\mem{``The user values experiences over material gifts''}\newline\textcolor{muted}{\footnotesize asked for gift ideas for his girlfriend} & \dropb\,\keepb \\
+\mem{``The user is detail-oriented and concerned about patient health''}\newline\textcolor{muted}{\footnotesize one medical question} & \dropb\,\keepb \\
+\bottomrule
+\end{tabularx}}
+\caption{Memories on which annotators disagreed. Each turns on whether one task reveals a lasting trait.}
+\label{tab:split}
+\end{table}
+
+For each memory on the shared histories we embedded the memory text and the concatenated user turns of each of the user's conversations with Qwen3-Embedding-0.6B and took cosine similarities. A memory counts as supported by several conversations when at least two conversations are within 0.05 of its best match. Annotators split on 7 of 23 memories (30\%) supported by one conversation and on 2 of 26 (8\%) supported by several (Fisher's exact test, $p=0.06$). Memories they split on had higher similarity to their best-matching conversation than memories they agreed on (mean 0.48 against 0.38--0.40; Mann--Whitney $p=0.007$). Within users, the strength of the best-matching conversation also predicts whether a memory is kept (mean within-user AUC 0.66).
+
+\end{document}
