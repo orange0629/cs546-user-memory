@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Guidelines · Memory Pilot{% endblock %}
+{% block extra_head %}
+<style>
+.doc h2 { font-size: 22px; margin-bottom: 6px; }
+.doc h3 { font-size: 15px; margin: 22px 0 8px; color: #1e3a5f; }
+.doc p, .doc li { font-size: 14px; line-height: 1.6; max-width: 75ch; }
+.doc ol, .doc ul { padding-left: 22px; }
+.doc li { margin-bottom: 4px; }
+.ex { background: #f9fafb; border: 1px solid #e5e7eb; border-left: 3px solid #9ca3af; border-radius: 0 6px 6px 0; padding: 8px 12px; margin: 8px 0; font-size: 13.5px; }
+.ex .bad { color: #b91c1c; font-weight: 600; } .ex .good { color: #15803d; font-weight: 600; }
+.vpill { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 4px; padding: 0 7px; }
+.vpill.keep { background: #dcfce7; color: #166534; } .vpill.edit { background: #fef3c7; color: #92400e; } .vpill.drop { background: #fee2e2; color: #991b1b; }
+.tablewrap { overflow-x: auto; }
+</style>
+{% endblock %}
+{% block body %}
+<div class="container narrow"><div class="card doc">
+
+  <h2>What makes a good memory? (working definition, v0)</h2>
+  <p class="muted">This pilot exists to test and sharpen this definition. Disagree with it freely; write your reasons in the notes and the insight box. We revise it after we compare U01 and U02.</p>
+  <h3>The task</h3>
+  <ol>
+    <li>Sign in with your name. Your queue has 5 WildChat users: <b>U01 and U02 are shared</b> (everyone does them, for calibration), and 3 are yours alone.</li>
+    <li>Skim the user's turns on the left first. Assistant replies are collapsed; open them only when you need context.</li>
+    <li>For every extracted memory on the right, set a <b>verdict</b> (required). Add grounding, your confidence, issue tags and a note where you can. A rewrite is expected whenever the verdict is Edit.</li>
+    <li>Add the <b>missing memories</b> a good extractor should have produced.</li>
+    <li>Write the overall note and the insight, then mark the history done. Only then open Compare.</li>
+  </ol>
+  <p>The memories come from our earlier extraction pipeline (per-conversation extraction, then agglomerative merging at 0.7). Expect about 17 to 42 per user and about 60 to 90 minutes for your 5 histories. Everything saves automatically.</p>
+
+  <h3>A memory is good when it is…</h3>
+  <div class="tablewrap"><table class="plain">
+   <tr><th style="width:150px">Property</th><th>Test</th><th>Issue tag when it fails</th></tr>
+   <tr><td><b>About the user</b></td><td>It describes the person typing. A persona they asked the model to play, a fictional character, a pasted document, or a third party is not the user. A fact about a third party can still be a good memory if it is framed as one ("The user's sister is applying to colleges").</td><td>Not about the user</td></tr>
+   <tr><td><b>Grounded</b></td><td>You can point to specific user turns that support it. Mark whether it is <i>stated</i> (the user says it) or <i>inferred</i> (a reasonable reading of what they did).</td><td>Unsupported · Speculative leap</td></tr>
+   <tr><td><b>Correctly scoped</b></td><td>It is as general as the evidence supports and no more. If the evidence is one task, the memory names that task or context.</td><td>Overgeneralized · Missing context/qualifier</td></tr>
+   <tr><td><b>Durable</b></td><td>It is likely to still be true and relevant after this conversation, or it says plainly that it is about one project or period.</td><td>One-off / task-only</td></tr>
+   <tr><td><b>Useful</b></td><td>Knowing it would change how an assistant should respond in some plausible future request. "The user asked about X" usually fails this unless X recurs or reveals a goal.</td><td>Not useful later</td></tr>
+   <tr><td><b>Atomic and distinct</b></td><td>One claim per memory, not a near-copy of another memory on the list.</td><td>Should be split · Duplicate</td></tr>
+   <tr><td><b>Precise</b></td><td>Concrete wording, with hedging that matches the evidence ("likely", "in this project").</td><td>Vague wording</td></tr>
+   <tr><td><b>Appropriate</b></td><td>Health, sexuality, finances, location and similar details are kept only if the user would plausibly want the assistant to remember them.</td><td>Sensitive / shouldn't store</td></tr>
+  </table></div>
+
+  <h3>Verdicts</h3>
+  <ul>
+    <li><span class="vpill keep">Keep</span> passes every test above as written.</li>
+    <li><span class="vpill edit">Edit</span> has a correct core that fails on scope, wording, qualifier, or needs splitting. Write the fixed version. One line per memory if you split it.</li>
+    <li><span class="vpill drop">Drop</span> is unsupported, not about the user, a duplicate, or not useful even after editing.</li>
+  </ul>
+
+  <h3>Examples of the common failures</h3>
+  <div class="ex"><div>Evidence: "shorten this email" (once)</div><div class="bad">✗ The user prefers short answers.</div><div class="good">✓ When editing emails, the user often wants them made more concise.</div><div class="muted">Overgeneralized. This is the example in our proposal.</div></div>
+  <div class="ex"><div>Evidence: "Act as a senior real-estate lawyer and review my lease clause by clause…"</div><div class="bad">✗ The user is a senior real-estate lawyer.</div><div class="good">✓ The user is reviewing a residential lease, likely as a tenant.</div><div class="muted">The persona belongs to the prompt, not the user.</div></div>
+  <div class="ex"><div>Evidence: "My dad is 70 and just got diagnosed with type 2 diabetes. What snacks can he have?"</div><div class="bad">✗ The user has type 2 diabetes.</div><div class="good">✓ The user's father (about 70) has type 2 diabetes, and the user helps plan his diet.</div><div class="muted">A third-party fact, framed as one.</div></div>
+  <div class="ex"><div>Evidence: one request for a meal plan</div><div class="bad">✗ The user is health-conscious and values wellness.</div><div class="muted">Speculative leap and vague wording. A trait from one request is rarely justified.</div></div>
+
+  <h3>Hard cases to note when you see them</h3>
+  <ul>
+    <li>Homework or quiz questions pasted verbatim. Is "the user is a student in course X" supported?</li>
+    <li>Repeated near-identical requests. Does repetition make a memory stronger, or show the model failed them?</li>
+    <li>Content the user pasted (a resume, an email draft). Is it about them? Usually yes for their own resume.</li>
+    <li>Complaints about the assistant's output ("stop adding bullet points"). Durable preference, or a fix for one reply?</li>
+    <li>Identity cues such as name, country and job title revealed in passing. Keep, or is it sensitive?</li>
+  </ul>
+  <p class="muted" style="margin-top:24px">Data: WildChat-1M users from the PersonalBench pool (English, multi-conversation, assistant-like usage, filtered for templates). The 17 histories were hand-picked for personal signal and topic variety.</p>
+<p style="margin-top:20px;"><a class="btn btn-primary" href="{{ url_for('home') }}">Go to my queue →</a></p>
+</div></div>
+{% endblock %}

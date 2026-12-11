@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Memory Pilot{% endblock %}</title>
+<style>
+/* Base styles adapted from personalize-annotation/templates/base.html */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; background: #f0f2f5; color: #1a1a1a; min-height: 100vh; line-height: 1.45; }
+a { color: #2a5298; }
+[hidden] { display: none !important; }
+.muted { color: #6b7280; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.topbar { background: #1e3a5f; color: #fff; padding: 8px 20px; display: flex; align-items: center; gap: 16px;
+  position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,.2); height: 42px; }
+.topbar .app-title { white-space: nowrap; font-weight: 700; font-size: 15px; letter-spacing: .3px; }
+.topbar .spacer { flex: 1; }
+.topbar a { color: #a8c8f0; text-decoration: none; font-size: 13px; }
+.topbar a:hover, .topbar a.active { color: #fff; }
+.topbar .annotator-badge { background: #2a5298; padding: 3px 10px; border-radius: 12px; font-size: 12px; }
+
+.container { max-width: 1400px; margin: 0 auto; padding: 16px 20px; }
+.narrow { max-width: 900px; }
+.card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.1); padding: 16px 20px; margin-bottom: 16px; }
+.card-title { font-size: 13px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: .5px;
+  margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #eee; }
+
+.btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 16px; border-radius: 6px; border: none; cursor: pointer;
+  font-size: 13px; font-weight: 500; text-decoration: none; transition: opacity .15s; }
+.btn:hover { opacity: .85; }
+.btn-primary { background: #2a5298; color: #fff; }
+.btn-success { background: #16a34a; color: #fff; }
+.btn-secondary { background: #e5e7eb; color: #374151; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn[disabled], .btn.disabled { opacity: .4; pointer-events: none; }
+
+.save-status { font-size: 12px; padding: 4px 10px; border-radius: 5px; }
+.save-status.saved { background: #dcfce7; color: #166534; }
+.save-status.saving { background: #fef9c3; color: #854d0e; }
+.save-status.error { background: #fee2e2; color: #991b1b; }
+
+.badge { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; margin-left: 6px; }
+.badge-gray { background: #e5e7eb; color: #374151; }
+.badge-blue { background: #dbeafe; color: #1d4ed8; }
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-yellow { background: #fef9c3; color: #854d0e; }
+.badge-pink { background: #fce7f3; color: #9d174d; }
+
+table.plain { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.plain th, table.plain td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #eef0f3; vertical-align: top; }
+table.plain th { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: #6b7280; }
+
+textarea.note-area { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; font-size: 13px; resize: vertical; min-height: 64px; }
+input[type=text], select { font: inherit; }
+@media (max-width: 768px) { .topbar { padding: 6px 12px; gap: 10px; } .container { padding: 10px; } }
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="topbar">
+  <span class="app-title">Memory Pilot v0</span>
+  {% if me %}
+  <a href="{{ url_for('home') }}">My queue</a>
+  <a href="{{ url_for('guide') }}">Guidelines</a>
+  {% endif %}
+  <span class="spacer"></span>
+  {% if me %}<span class="annotator-badge">{{ me }}</span><a href="{{ url_for('logout') }}">Switch user</a>{% endif %}
+</div>
+{% block body %}{% endblock %}
+{% block extra_js %}{% endblock %}
+</body>
+</html>

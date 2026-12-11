@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+{% block title %}{{ uid }} · Memory Pilot{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Layout adapted from personalize-annotation/templates/task1.html */
+.sticky-nav { position: sticky; top: 42px; z-index: 50; background: #f0f2f5; padding: 8px 0 6px; }
+.nav-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nav-info { font-size: 13px; color: #374151; }
+.progress-pill { background: #e5e7eb; border-radius: 20px; padding: 3px 10px; font-size: 12px; color: #374151; }
+.instr-line { font-size: 12.5px; color: #1e3a5f; margin-top: 8px; padding: 7px 10px; border: 1px solid #bfdbfe; border-radius: 6px; background: #eff6ff; }
+
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.col-title { font-size: 13px; font-weight: 700; color: #111827; padding: 6px 0 8px; border-bottom: 1px solid #e5e7eb; margin-bottom: 8px;
+  display: flex; align-items: baseline; gap: 8px; }
+.left-col { align-self: stretch; }
+.sticky-col { position: sticky; top: 162px; }
+.conv-scroll { max-height: calc(100vh - 220px); overflow-y: auto; padding-right: 6px; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #94a3b8 #e2e8f0; }
+
+.conv-flat { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+.conv-flat-title { background: #f3f4f6; padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: #374151; display: flex; gap: 10px; align-items: baseline; }
+.conv-meta { font-weight: 400; color: #6b7280; font-size: 12px; }
+.conv-flat-body { padding: 8px 10px; }
+.msg-details { margin: 5px 0; }
+.msg-details > summary { list-style: none; cursor: pointer; }
+.msg-details > summary::-webkit-details-marker { display: none; }
+.msg { padding: 7px 11px; border-radius: 6px; }
+.msg-role { font-size: 10.5px; font-weight: 700; color: #4b5563; margin-bottom: 3px; display: flex; gap: 8px; align-items: center; }
+.msg-ref { font-family: ui-monospace, Menlo, monospace; font-weight: 500; color: #6b7280; }
+.msg-text { font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.msg-user { background: #dbeafe; border-left: 3px solid #3b82f6; }
+.msg-assistant { background: #f3f4f6; border-left: 3px solid #9ca3af; color: #374151; }
+.msg-assistant .msg-text { font-size: 12.5px; }
+.msg-full { display: none; }
+details[open] .msg-short { display: none; }
+details[open] .msg-full { display: block; }
+.expand-hint { font-style: italic; font-size: 11px; color: #2563eb; background: #dbeafe; border-radius: 3px; padding: 1px 5px; }
+.turn-highlight > .msg, .turn-highlight > summary > .msg { outline: 2px solid #2563eb; outline-offset: 1px; background: #eff6ff !important; }
+
+/* memory cards */
+.attr-item { background: #fff; border: 1px solid #e5e7eb; border-left: 5px solid #d1d5db; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+.attr-item.v-keep { border-left-color: #16a34a; }
+.attr-item.v-edit { border-left-color: #d97706; }
+.attr-item.v-drop { border-left-color: #dc2626; }
+.attr-item.kfocus { box-shadow: 0 0 0 2px #93c5fd; }
+.attr-head { display: flex; gap: 8px; align-items: baseline; }
+.attr-num { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #9ca3af; min-width: 26px; }
+.attr-text { font-weight: 600; font-size: 14.5px; line-height: 1.4; }
+.attr-reason, .attr-evidence { font-size: 12px; color: #374151; background: #f9fafb; border-left: 3px solid #9ca3af; padding: 5px 9px; margin: 8px 0 0; border-radius: 0 4px 4px 0; line-height: 1.5; }
+.sub-h { font-size: 11px; font-weight: 700; color: #374151; margin-bottom: 3px; }
+.sub-h span { font-weight: 400; color: #6b7280; margin-left: 4px; }
+.evidence-turn { margin-top: 4px; padding: 3px 7px; background: #e5e7eb; border-radius: 3px; color: #111827; cursor: pointer; }
+.evidence-turn:hover, .evidence-turn.active { background: #d1d5db; }
+.evidence-loc { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: #4b5563; margin-right: 4px; }
+.attr-conf { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: #e0f2fe; color: #0369a1; }
+
+.ctl-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 10px; }
+.ctl-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #9ca3af; min-width: 74px; }
+.judgment-btn { padding: 5px 14px; border-radius: 5px; border: 1.5px solid #d1d5db; background: #f9fafb; cursor: pointer; font-size: 12.5px; font-weight: 600; }
+.judgment-btn:hover { background: #e5e7eb; }
+.judgment-btn.on[data-v=keep] { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.judgment-btn.on[data-v=edit] { background: #fef3c7; border-color: #d97706; color: #92400e; }
+.judgment-btn.on[data-v=drop] { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+.mini-btn { padding: 2px 9px; border-radius: 4px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 12px; color: #374151; }
+.mini-btn.on { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; font-weight: 600; }
+.chip { padding: 1px 9px; border-radius: 12px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 11.5px; color: #374151; }
+.chip.on { background: #fee2e2; border-color: #f87171; color: #991b1b; }
+.issues-wrap { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; min-width: 0; }
+.rewrite { width: 100%; padding: 6px 8px; border: 1.5px solid #fcd34d; background: #fffbeb; border-radius: 5px; font: inherit; font-size: 13px; resize: vertical; }
+.note { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 5px; font-size: 12.5px; }
+.toggle-more { font-size: 11.5px; color: #2563eb; background: none; border: none; cursor: pointer; padding: 0; }
+
+.section-h { font-size: 13px; font-weight: 700; color: #111827; margin: 22px 0 8px; padding-bottom: 6px; border-bottom: 1px solid #e5e7eb; }
+.added-item { background: #fff; border: 1px solid #e5e7eb; border-left: 5px solid #3b82f6; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+
+@media (max-width: 900px) {
+  .two-col { grid-template-columns: 1fr; }
+  .sticky-col { position: relative; top: auto; }
+  .conv-scroll { max-height: 70vh; }
+  .sticky-nav .instr-line { display: none; }
+}
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+  <div class="sticky-nav">
+    <div class="card" style="padding:10px 16px; margin-bottom:0;">
+      <div class="nav-bar">
+        {% if prev_uid %}<a class="btn btn-secondary btn-sm" href="{{ url_for('item', uid=prev_uid) }}">← {{ prev_uid }}</a>{% else %}<span class="btn btn-secondary btn-sm disabled">←</span>{% endif %}
+        <span class="nav-info"><strong>{{ uid }}</strong>{% if u.shared %}<span class="badge badge-pink">shared</span>{% endif %}
+          {% if not assigned %}<span class="badge badge-yellow">not in your queue</span>{% endif %}
+          · {{ pos + 1 }} of {{ total }}</span>
+        <span class="progress-pill" id="progPill">0/{{ mems|length }} judged</span>
+        {% if next_uid %}<a class="btn btn-primary btn-sm" href="{{ url_for('item', uid=next_uid) }}">{{ next_uid }} →</a>{% else %}<span class="btn btn-secondary btn-sm disabled">→</span>{% endif %}
+        <span style="flex:1;"></span>
+        <a class="btn btn-secondary btn-sm" href="{{ url_for('compare', uid=uid) }}">Compare</a>
+        <button class="btn btn-success btn-sm" type="button" onclick="saveNow()">Save</button>
+        <span id="saveStatus" class="save-status" style="opacity:0;">&nbsp;</span>
+      </div>
+      <div class="instr-line">
+        For each memory: pick <strong>Keep / Edit / Drop</strong>, then mark whether it is <strong>stated</strong> or <strong>inferred</strong>.
+        Tag the problem when it is not Keep, and write the fixed version for Edit. Click an evidence snippet to jump to it.
+        Keys: <span class="mono">j/k</span> next/prev memory, <span class="mono">1/2/3</span> keep/edit/drop, <span class="mono">s</span>/<span class="mono">i</span> stated/inferred.
+        <a href="{{ url_for('guide') }}" target="_blank">Full guidelines</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:12px;">
+    <!-- Left: conversations -->
+    <div class="left-col">
+      <div class="sticky-col">
+        <div class="col-title">Conversation history <span class="muted" style="font-weight:400; font-size:12px;">{{ u.conversations|length }} conversations · {{ u.country or 'unknown country' }}</span></div>
+        <div class="conv-scroll" id="convScroll">{{ conv_html | safe }}</div>
+      </div>
+    </div>
+
+    <!-- Right: memories -->
+    <div>
+      <div class="col-title">Extracted memories <span class="muted" style="font-weight:400; font-size:12px;">from the old pipeline (per-conversation extraction, merged)</span></div>
+
+      <div id="memList">
+      {% for m in mems %}
+        <div class="attr-item" id="mem-{{ m.id }}" data-mid="{{ m.id }}" data-i="{{ loop.index0 }}">
+          <div class="attr-head"><span class="attr-num">#{{ loop.index }}</span><div class="attr-text">{{ m.text }}</div></div>
+
+          {% if m.reason %}
+          <div class="attr-reason"><div class="sub-h">Why the extractor inferred it <span>conf {{ "%.2f"|format(m.confidence|float) }}{% if m.originals|length > 1 %} · merged from {{ m.originals|length }}{% endif %}</span></div>{{ m.reason }}
+            {% if m.originals|length > 1 %}
+            <details style="margin-top:3px;"><summary style="font-size:11px; color:#6b7280; cursor:pointer;">Merged variants</summary>
+              <ul style="margin:3px 0 0 16px;">{% for o in m.originals %}<li>{{ o }}</li>{% endfor %}</ul></details>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if m.ev %}
+          <div class="attr-evidence"><div class="sub-h">Extractor's evidence <span>hover to highlight · click to jump</span></div>
+            {% for e in m.ev %}
+            <div class="evidence-turn" data-c="{{ e.c }}" data-m="{{ e.m }}"><span class="evidence-loc">{{ e.ref }} {{ e.role }}</span>{{ e.text }}</div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="ctl-row">
+            <span class="ctl-label">Verdict</span>
+            <button type="button" class="judgment-btn" data-f="verdict" data-v="keep">✓ Keep</button>
+            <button type="button" class="judgment-btn" data-f="verdict" data-v="edit">✎ Edit</button>
+            <button type="button" class="judgment-btn" data-f="verdict" data-v="drop">✗ Drop</button>
+          </div>
+          <div class="ctl-row">
+            <span class="ctl-label">Grounding</span>
+            <button type="button" class="mini-btn" data-f="grounding" data-v="stated">Stated</button>
+            <button type="button" class="mini-btn" data-f="grounding" data-v="inferred">Inferred</button>
+            <button type="button" class="mini-btn" data-f="grounding" data-v="none">Not supported</button>
+          </div>
+          <div class="ctl-row">
+            <span class="ctl-label">Confidence</span>
+            <button type="button" class="mini-btn" data-f="conf" data-v="1">Low</button>
+            <button type="button" class="mini-btn" data-f="conf" data-v="2">Med</button>
+            <button type="button" class="mini-btn" data-f="conf" data-v="3">High</button>
+          </div>
+          <div class="ctl-row issues-row" hidden>
+            <span class="ctl-label">What's wrong</span>
+            <div class="issues-wrap">{% for k, l in issues %}<button type="button" class="chip" data-issue="{{ k }}">{{ l }}</button>{% endfor %}</div>
+          </div>
+          <div class="ctl-row rewrite-row" hidden>
+            <span class="ctl-label">Rewrite</span>
+            <textarea class="rewrite" rows="2" data-f="rewrite" placeholder="How the memory should read. One line per memory if it should be split."></textarea>
+          </div>
+          <div class="ctl-row">
+            <span class="ctl-label">Note</span>
+            <input type="text" class="note" data-f="note" placeholder="Why? One line is plenty.">
+          </div>
+        </div>
+      {% endfor %}
+      </div>
+
+      <div class="section-h">Missing memories <span class="muted" style="font-weight:400;">· things a good extractor should have produced</span></div>
+      <div id="addedList"></div>
+      <button class="btn btn-secondary btn-sm" type="button" onclick="addMemory()">+ Add a missing memory</button>
+
+      <div class="section-h">This history overall</div>
+      <div class="card" style="padding:12px 14px;">
+        <label class="sub-h" for="overall">Overall notes on this extraction <span>coverage, redundancy, how the memories are worded</span></label>
+        <textarea class="note-area" id="overall" style="margin:4px 0 12px;"></textarea>
+        <label class="sub-h" for="insight">What did this history teach you about good vs. bad memories? <span>hard cases go here</span></label>
+        <textarea class="note-area" id="insight" style="margin-top:4px;"></textarea>
+        <div style="margin-top:12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <label style="display:flex; gap:6px; align-items:center; font-weight:600;"><input type="checkbox" id="done"> Mark this history as done</label>
+          <span id="incompleteWarn" class="badge badge-yellow" style="margin:0;"></span>
+          <span style="flex:1;"></span>
+          {% if next_uid %}<a class="btn btn-primary" href="{{ url_for('item', uid=next_uid) }}">Next: {{ next_uid }} →</a>{% else %}<a class="btn btn-primary" href="{{ url_for('home') }}">Back to my queue</a>{% endif %}
+        </div>
+      </div>
+      <div style="height:120px;"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const UID = {{ uid|tojson }};
+const MEM_IDS = {{ mems|map(attribute='id')|list|tojson }};
+const ISSUE_LABEL = {{ issues|tojson }}.reduce((o,[k,l]) => (o[k]=l, o), {});
+const rec = {{ rec|tojson }};
+rec.judgments = rec.judgments || {}; rec.added = rec.added || [];
+let kfocus = 0;
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const J = mid => rec.judgments[mid] || (rec.judgments[mid] = {});
+const turnEl = (c, m) => $(`[data-c="${c}"][data-m="${m}"].msg-details`);
+const refOf = (c, m) => `C${+c+1}·M${+m+1}`;
+
+/* ── render one memory card from state ── */
+function paint(mid) {
+  const card = $('#mem-' + mid), j = rec.judgments[mid] || {};
+  card.classList.remove('v-keep','v-edit','v-drop'); if (j.verdict) card.classList.add('v-' + j.verdict);
+  $$('[data-f][data-v]', card).forEach(b => b.classList.toggle('on', String(j[b.dataset.f]) === b.dataset.v));
+  $$('.chip', card).forEach(b => b.classList.toggle('on', (j.issues||[]).includes(b.dataset.issue)));
+  $('.issues-row', card).hidden = !(j.verdict === 'edit' || j.verdict === 'drop' || (j.issues||[]).length);
+  $('.rewrite-row', card).hidden = !(j.verdict === 'edit' || j.rewrite);
+  const rw = $('.rewrite', card); if (document.activeElement !== rw) rw.value = j.rewrite || '';
+  const nt = $('.note', card); if (document.activeElement !== nt) nt.value = j.note || '';
+}
+function paintAdded() {
+  $('#addedList').innerHTML = rec.added.map((a, i) => `
+    <div class="added-item" data-ai="${i}">
+      <textarea class="rewrite" style="background:#fff;border-color:#bfdbfe;" rows="2" data-af="text" placeholder="Write it the way a good memory should read">${esc(a.text)}</textarea>
+      <div class="ctl-row"><span class="ctl-label">Grounding</span>
+        <button type="button" class="mini-btn ${a.grounding==='stated'?'on':''}" data-ag="stated">Stated</button>
+        <button type="button" class="mini-btn ${a.grounding==='inferred'?'on':''}" data-ag="inferred">Inferred</button></div>
+      <div class="ctl-row"><span class="ctl-label">Note</span><input type="text" class="note" data-af="note" value="${esc(a.note)}" placeholder="Why did the extractor miss it?">
+        <button type="button" class="toggle-more" style="color:#b91c1c;" data-del="${i}">Remove</button></div>
+    </div>`).join('') || '<p class="muted" style="font-size:13px; margin-bottom:8px;">None yet.</p>';
+}
+function paintProgress() {
+  const k = MEM_IDS.filter(id => rec.judgments[id]?.verdict).length;
+  $('#progPill').textContent = `${k}/${MEM_IDS.length} judged`;
+  const n = MEM_IDS.length - k;
+  $('#incompleteWarn').textContent = n ? `${n} memor${n>1?'ies':'y'} without a verdict` : '';
+  $('#incompleteWarn').style.display = n ? 'inline-block' : 'none';
+}
+function paintAll() { MEM_IDS.forEach(paint); paintAdded(); paintProgress();
+  $('#overall').value = rec.overall || ''; $('#insight').value = rec.insight || ''; $('#done').checked = !!rec.done; }
+
+/* ── saving ── */
+let saveTimer = null, inflight = false, dirty = false;
+function status(cls, msg) { const s = $('#saveStatus'); s.style.opacity = 1; s.className = 'save-status ' + cls; s.textContent = msg; }
+function queueSave() { dirty = true; status('saving', 'Unsaved…'); clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 800); }
+async function saveNow() {
+  clearTimeout(saveTimer);
+  if (inflight) { saveTimer = setTimeout(saveNow, 400); return; }
+  inflight = true; dirty = false; status('saving', 'Saving…');
+  try {
+    const r = await fetch(`/api/save/${UID}`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(rec) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || r.status);
+    if (!dirty) status('saved', '✓ Saved');
+  } catch (e) { dirty = true; status('error', '✗ Not saved (' + e.message + '). Retrying…'); saveTimer = setTimeout(saveNow, 3000); }
+  inflight = false;
+}
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ── highlight + jump ── */
+function clearHL() { $$('.turn-highlight').forEach(d => d.classList.remove('turn-highlight')); }
+function jumpTo(c, m, hl = true) {
+  const el = turnEl(c, m); if (!el) return;
+  clearHL(); if (hl) el.classList.add('turn-highlight');
+  const col = $('#convScroll');
+  if (getComputedStyle(col).overflowY === 'visible' || window.innerWidth <= 900) el.scrollIntoView({block: 'center', behavior: 'smooth'});
+  else col.scrollTop += el.getBoundingClientRect().top - col.getBoundingClientRect().top - 80;
+}
+
+/* ── events ── */
+document.addEventListener('mouseover', e => { const t = e.target.closest('.evidence-turn'); if (t) { clearHL(); turnEl(t.dataset.c, t.dataset.m)?.classList.add('turn-highlight'); } });
+document.addEventListener('mouseout', e => { if (e.target.closest('.evidence-turn') && !e.target.closest('.active')) clearHL(); });
+document.addEventListener('click', e => {
+  const t = e.target;
+  const ev = t.closest('.evidence-turn');
+  if (ev) {
+    $$('.evidence-turn.active').forEach(x => x.classList.remove('active')); ev.classList.add('active');
+    jumpTo(ev.dataset.c, ev.dataset.m); return;
+  }
+  const card = t.closest('.attr-item');
+  if (card) kfocus = +card.dataset.i;
+  if (card && t.dataset.f && t.dataset.v) {
+    const j = J(card.dataset.mid), f = t.dataset.f; j[f] = j[f] === t.dataset.v ? null : t.dataset.v;
+    paint(card.dataset.mid); paintProgress(); queueSave();
+    if (f === 'verdict' && j.verdict === 'edit') { const rw = $('.rewrite', card); if (!rw.value) { rw.value = card.querySelector('.attr-text').textContent.trim(); j.rewrite = rw.value; } rw.focus(); }
+    return;
+  }
+  if (card && t.dataset.issue) {
+    const j = J(card.dataset.mid); j.issues ||= []; const k = j.issues.indexOf(t.dataset.issue);
+    k >= 0 ? j.issues.splice(k, 1) : j.issues.push(t.dataset.issue); paint(card.dataset.mid); queueSave(); return;
+  }
+  const ai = t.closest('.added-item');
+  if (ai) {
+    const i = +ai.dataset.ai;
+    if (t.dataset.ag) { rec.added[i].grounding = rec.added[i].grounding === t.dataset.ag ? null : t.dataset.ag; paintAdded(); queueSave(); }
+    else if (t.dataset.del) { rec.added.splice(i, 1); paintAdded(); queueSave(); }
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target, card = t.closest('.attr-item');
+  if (card && t.dataset.f) { J(card.dataset.mid)[t.dataset.f] = t.value; queueSave(); return; }
+  const ai = t.closest('.added-item');
+  if (ai && t.dataset.af) { rec.added[+ai.dataset.ai][t.dataset.af] = t.value; queueSave(); return; }
+  if (t.id === 'overall' || t.id === 'insight') { rec[t.id] = t.value; queueSave(); }
+  if (t.id === 'done') { rec.done = t.checked; queueSave(); }
+});
+function addMemory() { rec.added.push({text: '', grounding: null, note: ''}); paintAdded(); queueSave();
+  $$('#addedList textarea').at(-1)?.focus(); }
+
+function focusCard(i) {
+  kfocus = Math.max(0, Math.min(MEM_IDS.length - 1, i));
+  $$('.attr-item').forEach((c, k) => c.classList.toggle('kfocus', k === kfocus));
+  $$('.attr-item')[kfocus].scrollIntoView({block: 'center', behavior: 'smooth'});
+}
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveNow(); return; }
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const mid = MEM_IDS[kfocus];
+  if (e.key === 'j') focusCard(kfocus + 1);
+  else if (e.key === 'k') focusCard(kfocus - 1);
+  else if ('123'.includes(e.key)) $(`#mem-${mid} [data-f=verdict][data-v=${['keep','edit','drop'][+e.key-1]}]`).click();
+  else if (e.key === 's') $(`#mem-${mid} [data-f=grounding][data-v=stated]`).click();
+  else if (e.key === 'i') $(`#mem-${mid} [data-f=grounding][data-v=inferred]`).click();
+  else return;
+  e.preventDefault();
+});
+paintAll();
+</script>
+{% endblock %}

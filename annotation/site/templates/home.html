@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}My queue · Memory Pilot{% endblock %}
+{% block body %}
+<div class="container narrow">
+  <div class="card" style="background:#dbeafe; border:2px solid #3b82f6; box-shadow:none;">
+    <strong>Hi {{ me }}.</strong> Read the <a href="{{ url_for('guide') }}">Guidelines</a> first (about 5 minutes).
+    You have 5 histories. <strong>U01 and U02 are shared by everyone</strong> for calibration; the other 3 are yours alone.
+    Your work saves automatically. Open <em>Compare</em> on a history only after you have marked it done.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Your histories</div>
+    <table class="plain">
+      <thead><tr><th>History</th><th>First user message</th><th>Conversations</th><th>Progress</th><th></th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td><a href="{{ url_for('item', uid=r.uid) }}"><strong>{{ r.uid }}</strong></a>{% if r.shared %}<span class="badge badge-pink">shared</span>{% endif %}</td>
+          <td class="muted" style="font-size:12px;">{{ r.first }}{% if r.first|length >= 110 %}…{% endif %}</td>
+          <td>{{ r.n_conv }}</td>
+          <td>{% if r.done %}<span class="badge badge-green" style="margin:0;">done</span>{% else %}<span class="mono">{{ r.k }}/{{ r.n }}</span>{% endif %}</td>
+          <td style="white-space:nowrap;"><a class="btn btn-primary btn-sm" href="{{ url_for('item', uid=r.uid) }}">Annotate</a>
+              <a class="btn btn-secondary btn-sm" href="{{ url_for('compare', uid=r.uid) }}">Compare</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Team progress</div>
+    <table class="plain">
+      <thead><tr><th>Annotator</th><th>Histories done</th><th>Memories judged</th></tr></thead>
+      <tbody>
+      {% for t in team %}
+        <tr><td>{{ t.name }}{% if t.name == me %} <span class="muted">(you)</span>{% endif %}</td><td>{{ t.done }}/5</td><td class="mono">{{ t.k }}/{{ t.n }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Other histories (read-only browsing)</div>
+    <p class="muted" style="font-size:13px; margin-bottom:8px;">You can open anyone's history to read it or to see the comparison. Anything you judge there is saved under your name too.</p>
+    {% for uid in others %}<a class="btn btn-secondary btn-sm" style="margin:0 4px 6px 0;" href="{{ url_for('compare', uid=uid) }}">{{ uid }}</a>{% endfor %}
+  </div>
+</div>
+{% endblock %}

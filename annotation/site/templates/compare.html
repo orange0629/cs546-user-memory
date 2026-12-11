@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Compare {{ uid }} · Memory Pilot{% endblock %}
+{% block extra_head %}
+<style>
+.vpill { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 4px; padding: 0 7px; }
+.vpill.keep { background: #dcfce7; color: #166534; } .vpill.edit { background: #fef3c7; color: #92400e; } .vpill.drop { background: #fee2e2; color: #991b1b; }
+.cmp td { font-size: 12.5px; min-width: 150px; }
+.cmp td.mtext { min-width: 280px; font-size: 13.5px; font-weight: 600; }
+.cmp tr.split td.mtext { box-shadow: inset 4px 0 0 #f59e0b; }
+.rw { font-style: italic; color: #92400e; margin-top: 2px; }
+.small { font-size: 11.5px; color: #6b7280; }
+.tablewrap { overflow-x: auto; }
+.uid-nav a { margin: 0 4px 6px 0; }
+</style>
+{% endblock %}
+{% block body %}
+<div class="container">
+  <div class="card">
+    <div style="display:flex; gap:12px; align-items:baseline; flex-wrap:wrap;">
+      <h2 style="font-size:20px;">{{ uid }}: everyone's judgments</h2>
+      {% if u.shared %}<span class="badge badge-pink">shared</span>{% endif %}
+      <span style="flex:1"></span>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('item', uid=uid) }}">Open {{ uid }}</a>
+    </div>
+    {% if not me_done %}<p class="save-status saving" style="margin-top:8px; display:inline-block;">You haven't marked {{ uid }} done. Finish your own pass first so the others don't anchor you.</p>{% endif %}
+    <p class="muted" style="margin-top:8px; font-size:13px;">
+      {% if n_multi %}Unanimous verdicts on <strong>{{ n_unan }}</strong> of {{ n_multi }} memories judged by 2+ people. Orange bars mark disagreements.{% else %}Agreement shows once two people have judged this history.{% endif %}
+    </p>
+    <div class="uid-nav" style="margin-top:8px;">{% for o in order %}<a class="btn btn-sm {{ 'btn-primary' if o == uid else 'btn-secondary' }}" href="{{ url_for('compare', uid=o) }}">{{ o }}</a>{% endfor %}</div>
+  </div>
+
+  {% if not recs %}
+  <div class="card"><p class="muted">No one has annotated {{ uid }} yet.</p></div>
+  {% else %}
+  <div class="card tablewrap">
+    <table class="plain cmp">
+      <thead><tr><th>Memory</th><th>Agree</th>{% for n, r in recs %}<th>{{ n }}{% if r.done %} ✓{% endif %}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr class="{{ 'split' if row.split }}">
+          <td class="mtext"><span class="small mono">#{{ loop.index }}</span> {{ row.m.text }}</td>
+          <td class="mono">{{ row.agree or '–' }}</td>
+          {% for n, j in row.cells %}
+          <td>
+            {% if j.verdict %}<span class="vpill {{ j.verdict }}">{{ j.verdict }}</span>{% else %}<span class="muted">–</span>{% endif %}
+            {% if j.grounding %}<div class="small">{{ j.grounding }}{% if j.conf %} · conf {{ j.conf }}{% endif %}</div>{% endif %}
+            {% if j.issues %}<div>{% for x in j.issues %}{{ issue_label.get(x, x) }}{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+            {% if j.rewrite %}<div class="rw">→ {{ j.rewrite }}</div>{% endif %}
+            {% if j.note %}<div class="small">{{ j.note }}</div>{% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Missing memories people added</div>
+    {% set ns = namespace(any=false) %}
+    <table class="plain">
+      <thead><tr><th>Who</th><th>Memory</th><th>Grounding</th><th>Note</th></tr></thead>
+      <tbody>
+      {% for n, r in recs %}{% for a in r.added if a.text %}{% set ns.any = true %}
+        <tr><td>{{ n }}</td><td>{{ a.text }}</td><td>{{ a.grounding or '–' }}</td>
+          <td class="small">{{ a.note }}</td></tr>
+      {% endfor %}{% endfor %}
+      </tbody>
+    </table>
+    {% if not ns.any %}<p class="muted" style="font-size:13px;">None yet.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-title">Overall notes and insights</div>
+    {% for n, r in recs %}{% if r.overall or r.insight %}
+      <div style="margin-bottom:12px;"><strong>{{ n }}</strong>
+        {% if r.overall %}<p style="font-size:13.5px; margin-top:3px;">{{ r.overall }}</p>{% endif %}
+        {% if r.insight %}<p style="font-size:13.5px; margin-top:3px;"><em>Insight:</em> {{ r.insight }}</p>{% endif %}
+      </div>
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
