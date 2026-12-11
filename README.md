@@ -1,8 +1,10 @@
-# Understanding Users from Real Conversations — full project archive
+# From One Request to a Lasting Preference — full project archive
 
 > **This is the `archive` branch.** It keeps the complete working history of the project: every pilot,
 > exploratory analysis and intermediate result, plus the report sources and slides.
 > For the clean, minimal release (code and data behind the paper), see the [`main`](../../tree/main) branch.
+
+*Auditing and Stress-Testing LLM Memories of Real Users*
 
 CS546 (UIUC) Group 24 — Agam Goyal, Lechen Zhang, Michelle Huang, Yijun Liu, Yuchen Wu.
 
